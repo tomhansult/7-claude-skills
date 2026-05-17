@@ -1,0 +1,56 @@
+# DXR Claude Skills — Netlify config
+# Forces .md and .zip files to download as attachments instead of being rendered
+# in the browser, so the per-skill SKILL.md / CUSTOMIZE.md download buttons work
+# correctly across all browsers.
+
+[build]
+  publish = "."
+
+# Force downloads for skill markdown files
+[[headers]]
+  for = "/*/SKILL.md"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "text/markdown; charset=utf-8"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*/CUSTOMIZE.md"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "text/markdown; charset=utf-8"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*/demo-fixtures.md"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/*/brand-tokens.json"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Content-Type = "application/json; charset=utf-8"
+
+# Bulk-download ZIP
+[[headers]]
+  for = "/dxr-claude-skills.zip"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"dxr-claude-skills.zip\""
+    Content-Type = "application/zip"
+    Cache-Control = "public, max-age=3600"
+
+# HTML caching
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

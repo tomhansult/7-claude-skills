@@ -1,0 +1,78 @@
+{
+  "name": "DXR Design System",
+  "version": "1.0",
+  "color": {
+    "background": {
+      "base": "#080D19",
+      "surface": "#141D2E",
+      "surfaceHover": "#1A2640"
+    },
+    "text": {
+      "primary": "#F1F5F9",
+      "secondary": "#94A3B8",
+      "muted": "#64748B"
+    },
+    "accent": {
+      "highlight": "#60A5FA",
+      "brandPrimary": "#2563EB",
+      "brandPrimaryHover": "#1D4ED8"
+    },
+    "semantic": {
+      "success": "#22C55E",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    },
+    "forbidden": ["#FFFFFF", "orange", "warm-tones"]
+  },
+  "typography": {
+    "fontFamily": {
+      "heading": "'Poppins', system-ui, sans-serif",
+      "body": "'Inter', system-ui, sans-serif",
+      "mono": "'JetBrains Mono', 'Fira Code', monospace"
+    },
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "scale": {
+      "h1": "64px",
+      "h2": "48px",
+      "h3": "32px",
+      "body": "18px",
+      "small": "14px",
+      "mono": "16px"
+    },
+    "lineHeight": {
+      "heading": 1.15,
+      "body": 1.55
+    }
+  },
+  "spacing": {
+    "grid": 8,
+    "scale": [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20
+  },
+  "shadow": {
+    "card": "0 4px 24px rgba(0,0,0,0.3)",
+    "elevated": "0 8px 48px rgba(37,99,235,0.15)"
+  },
+  "logo": {
+    "mark": "DXR",
+    "placement": ["top-right", "bottom-left"],
+    "size": "small",
+    "neverCenter": true
+  },
+  "compositionRules": {
+    "maxWordsPerHeading": 7,
+    "bulletPrefix": "→",
+    "whitespace": "generous",
+    "animations": "fade-ins-only"
+  }
+}
