@@ -1,108 +1,108 @@
 ---
 name: deploy-shipper
-description: Use this skill to ship a web project (landing page, microsite, internal tool, VSL funnel, dashboard, lead-magnet site) from local repo to production in one command. Handles full pipeline — pre-flight checks → secret scan → build → git commit + push → deploy to Netlify/Vercel/Cloudflare Pages/AWS/Render/Fly.io/Railway → env-var validation → post-deploy smoke test → optional Lighthouse audit → branded receipt posted to Slack/Discord/Teams/Email. Idea → live URL in under 90 seconds, with safety rails so you never deploy a broken build. Triggers on phrases like "ship X live", "deploy X", "ship das", "push X auf netlify", "go live with X", "release X to production", "deploy this", "ship it".
+description: Nutze diesen Skill, um ein Web-Projekt (Landing Page, Microsite, internes Tool, VSL-Funnel, Dashboard, Lead-Magnet-Site) mit einem einzigen Command vom lokalen Repo in Production zu shippen. Übernimmt die komplette Pipeline — Pre-Flight-Checks → Secret-Scan → Build → git commit + push → Deploy auf Netlify/Vercel/Cloudflare Pages/AWS/Render/Fly.io/Railway → Env-Var-Validierung → Post-Deploy-Smoke-Test → optionales Lighthouse-Audit → gebrandetes Receipt in Slack/Discord/Teams/Email. Idee → Live-URL in unter 90 Sekunden, mit Safety Rails, damit du nie einen kaputten Build shippst. Triggert auf Phrasen wie "ship X live", "deploy X", "ship das", "push X auf netlify", "geh mit X live", "release X to production", "deploy das", "ship it".
 ---
 
-# Deploy Shipper (Ben's One-Shot, codified)
+# Deploy Shipper (Bens One-Shot, kodifiziert)
 
-> Idea → live URL in 90 seconds. With safety rails.
+> Idee → Live-URL in 90 Sekunden. Mit Safety Rails.
 
-## The Origin (why this exists)
+## Die Origin Story (warum es das gibt)
 
-Ben (DXR's Head of Paid Ads & Funnel Engineering) ships landing pages, VSL funnels, and microsites *constantly* — every campaign needs a new page, every A/B variant needs a new URL, every offer iterates 3-5 times. The old flow:
+Ben (DXRs Head of Paid Ads & Funnel Engineering) shippt Landing Pages, VSL-Funnels und Microsites *am laufenden Band* — jede Kampagne braucht eine neue Page, jede A/B-Variante eine neue URL, jedes Offer iteriert 3-5 mal. Der alte Flow:
 
-1. Cursor finished the build → working locally ✓
-2. Open Netlify dashboard → click around for 20 seconds → find the right project
-3. Trigger manual deploy → 90 sec wait
-4. URL loads → 404 because env-var was forgotten
-5. Go back to dashboard → set env-var → re-deploy → 90 sec wait
-6. Loads → no SSL yet because custom domain DNS hadn't propagated
-7. Wait 20 minutes → re-test
-8. Discover the og:image is broken because asset path was wrong
-9. Fix, push, re-deploy → 90 sec wait
-10. **Total: 25 minutes of friction, every. single. time.**
+1. Cursor hat den Build fertig → läuft lokal ✓
+2. Netlify-Dashboard öffnen → 20 Sekunden rumklicken → richtiges Projekt finden
+3. Manuellen Deploy triggern → 90 Sek warten
+4. URL lädt → 404 weil Env-Var vergessen
+5. Zurück ins Dashboard → Env-Var setzen → erneut deployen → 90 Sek warten
+6. Lädt → kein SSL weil Custom-Domain-DNS noch nicht propagiert war
+7. 20 Minuten warten → erneut testen
+8. og:image ist kaputt weil Asset-Pfad falsch war
+9. Fixen, pushen, erneut deployen → 90 Sek warten
+10. **Total: 25 Minuten Reibung, jedes. einzelne. Mal.**
 
-Ben's principle: *"1 Dollar in, 40 Dollar out. Und das shippen wir heute, nicht morgen."* But the deployment friction was killing same-day shipping. Ideas would sit 24-48 hours waiting to go live just because the last 10% was annoying.
+Bens Prinzip: *"1 Dollar in, 40 Dollar out. Und das shippen wir heute, nicht morgen."* Aber die Deployment-Reibung hat Same-Day-Shipping killen. Ideen lagen 24-48 Stunden rum, nur weil die letzten 10% nervig waren.
 
-So we built this skill. **One prompt** → all 8 steps happen in sequence → live URL comes back → Slack receipt drops automatically. 25 min → 90 sec. Same-day shipping unblocked.
+Also haben wir diesen Skill gebaut. **Ein Prompt** → alle 8 Steps laufen der Reihe nach → Live-URL kommt zurück → Slack-Receipt droppt automatisch. 25 Min → 90 Sek. Same-Day-Shipping unblocked.
 
-## The Job (what this replaces)
+## Der Job (was das ersetzt)
 
-**Before:**
-- Manual dashboard-clicking for every deploy
-- Env-vars forgotten → 404 → re-deploy
-- Build success ≠ runtime success (no smoke test) → broken pages live for hours
-- Inconsistent commit messages
-- No team visibility ("who shipped what when?") → support questions go to the wrong person
-- Hesitation to ship small fixes ("I'll just batch them tomorrow") → small fixes never ship
+**Vorher:**
+- Manuelles Dashboard-Klicken für jeden Deploy
+- Env-Vars vergessen → 404 → neu deployen
+- Build-Success ≠ Runtime-Success (kein Smoke-Test) → kaputte Pages stundenlang live
+- Inkonsistente Commit-Messages
+- Keine Team-Visibility ("wer hat wann was geshipped?") → Support-Fragen gehen an die falsche Person
+- Zögern bei kleinen Fixes ("batche ich morgen") → kleine Fixes shippen nie
 
-**After:**
-- One prompt → full pipeline runs to completion
-- Pre-flight catches the env-var gap *before* deploy
-- Post-deploy smoke-test fails loud, not silent
-- Auto-generated commit messages from actual change context
-- Slack receipt = team always knows what's live
-- Tiny fixes ship immediately because friction = 0
+**Nachher:**
+- Ein Prompt → komplette Pipeline läuft durch
+- Pre-Flight fängt die Env-Var-Lücke *vor* dem Deploy
+- Post-Deploy-Smoke-Test failt laut, nicht still
+- Auto-generierte Commit-Messages aus dem echten Change-Context
+- Slack-Receipt = Team weiß immer was live ist
+- Kleine Fixes shippen sofort, weil Reibung = 0
 
 **Math:**
-- Avg 4 deploys/week × 25 min friction = **100 min/week reclaimed per developer**
-- Plus: indirect saving — fixes that would have batched/delayed now ship immediately → reduces ad-spend on broken funnels, customer-trust damage on broken pages, etc.
-- Plus: insurance against the "build OK but runtime broken" failure mode that cost Ben a half-day of campaign performance once
+- Im Schnitt 4 Deploys/Woche × 25 Min Reibung = **100 Min/Woche pro Developer zurückgewonnen**
+- Plus: indirekte Ersparnis — Fixes, die sonst gebatched/verzögert worden wären, shippen jetzt sofort → weniger Ad-Spend auf kaputte Funnels, weniger Customer-Trust-Damage auf kaputten Pages, etc.
+- Plus: Versicherung gegen den "Build OK, Runtime kaputt"-Failure-Mode, der Ben mal einen halben Tag Kampagnen-Performance gekostet hat
 
-## When to fire this skill
+## Wann diesen Skill feuern
 
-Trigger this skill when:
-- The build works locally and you're ready to ship to production
-- A hotfix needs to go live and you don't want to think about the dance
-- You're A/B-testing variant pages and need to spin up #5 quickly
-- A staging-environment deploy is needed for QA
+Trigger diesen Skill wenn:
+- Der Build lokal läuft und du bereit bist, in Production zu shippen
+- Ein Hotfix live muss und du keinen Bock auf den Tanz hast
+- Du A/B-Varianten testest und schnell #5 hochziehen musst
+- Ein Staging-Environment-Deploy für QA gebraucht wird
 
-Do **not** fire for:
-- Untested code (use `staging` branch deploy instead)
-- First-ever deploy of a new project (initial setup needs manual provider config)
-- Deploys that require database migrations (use a different skill or do manually)
-- Deploys involving secrets-rotation (manual review needed)
+**Nicht** feuern für:
+- Ungetesteten Code (lieber `staging`-Branch-Deploy nutzen)
+- Allerersten Deploy eines neuen Projekts (Initial-Setup braucht manuelle Provider-Config)
+- Deploys die Database-Migrations brauchen (anderen Skill oder manuell)
+- Deploys mit Secrets-Rotation (manueller Review nötig)
 
-## Inputs (data sources)
+## Inputs (Datenquellen)
 
-| Source | What to read | Purpose |
+| Quelle | Was lesen | Zweck |
 |---|---|---|
-| `package.json` | `scripts.build`, `engines.node` | Detect build command + Node version |
-| `netlify.toml` | Site config, build settings | Detect Netlify as target |
-| `vercel.json` | Project config | Detect Vercel as target |
-| `wrangler.toml` | Cloudflare Pages config | Detect CF Pages as target |
-| `.env.example` | Required env-var keys (without values) | Validate env-var diff |
-| Local environment | Currently-set env-vars | Cross-check against `.env.example` |
-| `git status` | Working tree state | Pre-flight cleanliness |
-| `git branch --show-current` | Current branch | Confirm correct deploy target |
-| `git log -1` | Last commit | Receipt context |
-| Provider CLI (`netlify`, `vercel`, `wrangler`) | Auth state | Required for deploy |
-| Provider API | Project config, env-var state | Validate platform-side env matches local |
+| `package.json` | `scripts.build`, `engines.node` | Build-Command + Node-Version erkennen |
+| `netlify.toml` | Site-Config, Build-Settings | Netlify als Target erkennen |
+| `vercel.json` | Project-Config | Vercel als Target erkennen |
+| `wrangler.toml` | Cloudflare-Pages-Config | CF Pages als Target erkennen |
+| `.env.example` | Required Env-Var-Keys (ohne Values) | Env-Var-Diff validieren |
+| Lokales Environment | Aktuell gesetzte Env-Vars | Cross-Check gegen `.env.example` |
+| `git status` | Working-Tree-State | Pre-Flight-Cleanliness |
+| `git branch --show-current` | Aktueller Branch | Korrektes Deploy-Target bestätigen |
+| `git log -1` | Letzter Commit | Receipt-Context |
+| Provider CLI (`netlify`, `vercel`, `wrangler`) | Auth-State | Required für Deploy |
+| Provider API | Project-Config, Env-Var-State | Validieren ob Plattform-seitige Env mit lokal matcht |
 
-**Demo mode:** Use `demo-fixtures.md` for a mock-deploy walkthrough (when no real repo is available).
+**Demo-Mode:** Nutze `demo-fixtures.md` für einen Mock-Deploy-Walkthrough (wenn kein echtes Repo verfügbar ist).
 
-## The Process (ordered phases — HALT on any failure)
+## Der Process (geordnete Phases — HALT bei jedem Failure)
 
-### Phase 1 — Pre-flight (NEVER skip, 5-10 sec)
+### Phase 1 — Pre-Flight (NIEMALS skippen, 5-10 Sek)
 
-Run in parallel:
-- `git status` → must be clean OR user confirms intentional uncommitted changes
-- `git branch --show-current` → confirm target branch is correct (typically `main` → prod, `staging` → preview)
-- Detect provider by reading `netlify.toml` / `vercel.json` / `wrangler.toml` / `package.json` (`scripts.deploy:*`)
-- Read `.env.example` → list required env-vars
-- Cross-check env-vars with platform (via provider CLI/API) → surface diff
-- Read `package.json` → confirm `scripts.build` exists
-- Scan staged files for secrets (regex patterns: `*key*`, `*secret*`, `*token*`, `*.pem`, `.env` files)
+Parallel laufen lassen:
+- `git status` → muss clean sein ODER User bestätigt absichtliche uncommitted Changes
+- `git branch --show-current` → bestätigen dass Target-Branch korrekt ist (typisch `main` → prod, `staging` → preview)
+- Provider erkennen durch Lesen von `netlify.toml` / `vercel.json` / `wrangler.toml` / `package.json` (`scripts.deploy:*`)
+- `.env.example` lesen → required Env-Vars listen
+- Env-Vars mit Plattform cross-checken (via Provider CLI/API) → Diff zeigen
+- `package.json` lesen → bestätigen dass `scripts.build` existiert
+- Staged Files nach Secrets scannen (Regex-Patterns: `*key*`, `*secret*`, `*token*`, `*.pem`, `.env`-Files)
 
-**HALT if:**
-- Working tree dirty without confirmation
-- No deploy target detected (no provider config file found)
-- Env-var diff non-empty (missing required vars on platform)
-- Secret-scan finds anything in staged files
-- `node_modules` accidentally tracked
-- Build command undefined
+**HALT wenn:**
+- Working-Tree dirty ohne Bestätigung
+- Kein Deploy-Target erkannt (keine Provider-Config-File gefunden)
+- Env-Var-Diff nicht leer (fehlende Required-Vars auf Plattform)
+- Secret-Scan findet was in Staged Files
+- `node_modules` versehentlich getrackt
+- Build-Command undefiniert
 
-Report pre-flight status in a clean block:
+Pre-Flight-Status in einem sauberen Block reporten:
 ```
 🚦 Pre-flight
 ├─ git status        clean ✓
@@ -113,48 +113,48 @@ Report pre-flight status in a clean block:
 └─ build command     `pnpm run build` ✓
 ```
 
-### Phase 2 — Build (locally, 10-60 sec)
+### Phase 2 — Build (lokal, 10-60 Sek)
 
-Run the detected build command. If build fails:
-- Surface the error verbatim
-- Do NOT proceed
-- Save zero deploy attempts on broken builds
+Den erkannten Build-Command laufen lassen. Wenn Build failt:
+- Den Error wortwörtlich zeigen
+- NICHT weitermachen
+- Spart Deploy-Attempts auf kaputten Builds
 
-If build succeeds, report:
+Wenn Build succeeded, reporten:
 ```
 🔨 Build
 └─ pnpm run build    4.2s ✓ (output: dist/, 247KB gzipped)
 ```
 
-### Phase 3 — Commit + Push (only if dirty, 2-5 sec)
+### Phase 3 — Commit + Push (nur wenn dirty, 2-5 Sek)
 
-If there are uncommitted changes that the user confirmed are intentional:
-- Generate a commit message from the actual diff (concise, descriptive — no `WIP` / `update`)
-- `git add -A` (after secret-scan already passed)
+Wenn es uncommitted Changes gibt, die der User als absichtlich bestätigt hat:
+- Commit-Message aus dem echten Diff generieren (konzise, deskriptiv — kein `WIP` / `update`)
+- `git add -A` (nachdem Secret-Scan schon durch ist)
 - `git commit -m "<generated message>"`
 - `git push origin <branch>`
 
-If the tree was already clean, skip this phase.
+Wenn der Tree schon clean war, diese Phase skippen.
 
-### Phase 4 — Deploy (10-60 sec depending on provider)
+### Phase 4 — Deploy (10-60 Sek je nach Provider)
 
-Provider-specific commands:
+Provider-spezifische Commands:
 
 | Provider | Command |
 |---|---|
-| **Netlify** | `netlify deploy --prod --dir=<build-output>` (or git-push trigger if auto-deploy on) |
+| **Netlify** | `netlify deploy --prod --dir=<build-output>` (oder git-push-Trigger wenn Auto-Deploy an) |
 | **Vercel** | `vercel --prod` |
 | **Cloudflare Pages** | `wrangler pages deploy <build-output> --project-name=<name>` |
 | **AWS Amplify** | `amplify publish --yes` |
-| **Render** | git-push triggers; skill polls deploy status via API |
+| **Render** | git-push triggert; Skill pollt Deploy-Status via API |
 | **Fly.io** | `fly deploy` |
 | **Railway** | `railway up` |
 | **Heroku** | `git push heroku main` |
-| **Custom VPS** | `rsync` to remote + `systemctl restart` (custom script per project) |
+| **Custom VPS** | `rsync` zum Remote + `systemctl restart` (Custom-Script pro Projekt) |
 
-Capture the live URL from CLI output. If multiple URLs returned (preview + prod), use prod.
+Live-URL aus CLI-Output capturen. Wenn mehrere URLs zurückkommen (Preview + Prod), Prod nehmen.
 
-Report:
+Reporten:
 ```
 🚀 Deploy → prod
 ├─ provider          netlify
@@ -163,22 +163,22 @@ Report:
 └─ live url          https://offer-q2.dxr.io
 ```
 
-### Phase 5 — Post-deploy smoke test (5-10 sec)
+### Phase 5 — Post-Deploy-Smoke-Test (5-10 Sek)
 
-Critical — never skip. Build success ≠ runtime success.
+Kritisch — nie skippen. Build-Success ≠ Runtime-Success.
 
-- `curl -I <live-url>` → must return 200 (or 30x with valid redirect chain)
-- If project has `/health` or `/api/health` endpoint → hit it too, expect 200 + valid JSON
-- Check page load time (TTFB + DOMContentLoaded if measurable from `curl`)
-- For SPAs: confirm shell HTML loads (`curl <url> | grep -i '<title'` returns something sensible)
-- For pages with og:image: HEAD-check og-image URL → must return 200
+- `curl -I <live-url>` → muss 200 returnen (oder 30x mit valider Redirect-Chain)
+- Wenn Projekt einen `/health`- oder `/api/health`-Endpoint hat → auch den hitten, 200 + valides JSON erwarten
+- Page-Load-Time checken (TTFB + DOMContentLoaded wenn aus `curl` messbar)
+- Bei SPAs: bestätigen dass Shell-HTML lädt (`curl <url> | grep -i '<title'` returnt was Sinnvolles)
+- Bei Pages mit og:image: HEAD-Check og-image-URL → muss 200 returnen
 
-**HALT and alarm if:**
-- 500 / 502 / 503 from main URL
-- Health endpoint fails
-- og:image returns 404 (social sharing will be broken)
+**HALT und Alarm wenn:**
+- 500 / 502 / 503 von Main-URL
+- Health-Endpoint failt
+- og:image returnt 404 (Social-Sharing wird kaputt sein)
 
-Report:
+Reporten:
 ```
 🩺 Smoke-Test
 ├─ HTTP status       200 OK ✓
@@ -188,25 +188,25 @@ Report:
 └─ verdict           ship clean ✓
 ```
 
-### Phase 6 — Optional: Lighthouse audit (15-30 sec)
+### Phase 6 — Optional: Lighthouse-Audit (15-30 Sek)
 
-If user added `--lighthouse` flag or project's package.json includes a `scripts.audit`:
-- Run Lighthouse against the live URL (Performance + Accessibility + Best Practices + SEO)
-- Surface any score < 90 with a note
-- Save report to `./audits/lighthouse-<timestamp>.html`
+Wenn User `--lighthouse`-Flag gesetzt hat oder package.json des Projekts ein `scripts.audit` enthält:
+- Lighthouse gegen Live-URL laufen lassen (Performance + Accessibility + Best Practices + SEO)
+- Jeden Score < 90 mit einem Hinweis surfacen
+- Report nach `./audits/lighthouse-<timestamp>.html` speichern
 
-### Phase 7 — DNS / Custom-domain check (if applicable)
+### Phase 7 — DNS / Custom-Domain-Check (falls anwendbar)
 
-If `<live-url>` is a provider-generated URL but a custom domain is configured:
-- Check DNS resolution for custom domain
-- Test HTTPS on custom domain → expect 200
-- If DNS still propagating: note that prod URL is the provider URL temporarily
+Wenn `<live-url>` eine Provider-generierte URL ist, aber eine Custom Domain konfiguriert ist:
+- DNS-Resolution für Custom Domain checken
+- HTTPS auf Custom Domain testen → 200 erwarten
+- Wenn DNS noch propagiert: anmerken dass Prod-URL temporär die Provider-URL ist
 
-### Phase 8 — Receipt (post to team channel)
+### Phase 8 — Receipt (in Team-Channel posten)
 
-Generate the deploy receipt and post via the configured channel (Slack/Discord/Teams/Email).
+Deploy-Receipt generieren und über den konfigurierten Channel posten (Slack/Discord/Teams/Email).
 
-## Output (the exact receipt template)
+## Output (das exakte Receipt-Template)
 
 ```
 🚀 Shipped · <project-name>
@@ -226,90 +226,90 @@ Generate the deploy receipt and post via the configured channel (Slack/Discord/T
 — deployed via deploy-shipper · <HH:MM>
 ```
 
-For richer channels (Slack with blocks, Discord embeds): render as a structured embed with the live URL clickable.
+Für reichere Channels (Slack mit Blocks, Discord Embeds): als strukturiertes Embed rendern mit klickbarer Live-URL.
 
-## Quality Bar (what "good" looks like)
+## Quality Bar (wie "gut" aussieht)
 
-**Auto-accept a deploy if:**
-- All 5 pre-flight checks pass
-- Build succeeds with no warnings (warnings allowed if pre-existing in repo)
-- Deploy completes with valid live URL captured
-- Smoke-test returns 200 across all checked endpoints
-- og:image (if present) returns 200
-- Total pipeline time < 90 sec
+**Auto-accept einen Deploy wenn:**
+- Alle 5 Pre-Flight-Checks passen
+- Build succeeded ohne Warnings (Warnings okay wenn pre-existing im Repo)
+- Deploy completed mit valider Live-URL captured
+- Smoke-Test returnt 200 über alle gecheckten Endpoints
+- og:image (falls vorhanden) returnt 200
+- Total Pipeline-Time < 90 Sek
 
-**Auto-reject (halt + alarm) if:**
-- Smoke-test fails on main URL
-- Health endpoint fails (if present)
-- Build output bundle > 5MB (probable misconfiguration — ask user)
-- Secret-scan finds something (HARD STOP — never deploy)
+**Auto-reject (Halt + Alarm) wenn:**
+- Smoke-Test failt auf Main-URL
+- Health-Endpoint failt (falls vorhanden)
+- Build-Output-Bundle > 5MB (wahrscheinlich Misconfiguration — User fragen)
+- Secret-Scan findet was (HARD STOP — niemals deployen)
 
-**Ask user if:**
-- Multiple deploy targets detected (e.g., both `netlify.toml` and `vercel.json` exist)
-- Build script not found (`npm run build` doesn't exist) — what's the build command?
-- Custom-domain SSL check fails (deploy was OK but domain isn't ready)
-- Branch is unusual (not `main` / `master` / `staging` / `develop`)
+**User fragen wenn:**
+- Mehrere Deploy-Targets erkannt (z.B. sowohl `netlify.toml` als auch `vercel.json` existieren)
+- Build-Script nicht gefunden (`npm run build` existiert nicht) — was ist der Build-Command?
+- Custom-Domain-SSL-Check failt (Deploy war OK aber Domain nicht ready)
+- Branch ist unusual (nicht `main` / `master` / `staging` / `develop`)
 
-## Anti-Patterns (NEVER do)
+## Anti-Patterns (NIEMALS machen)
 
-- **Never deploy with uncommitted secrets.** Even if user says "trust me" — hard stop on secret-scan finding.
-- **Never force-push to main as part of a deploy.** Force-pushes are not a deploy primitive.
-- **Never skip the smoke-test** because the build succeeded. Build OK ≠ Runtime OK. This is the single most common silent-failure mode.
-- **Never deploy if env-var diff between `.env.example` and platform config is non-empty** without surfacing the diff and getting user confirmation.
-- **Never mark a deploy "done"** until the live URL responds. Status messages like "deployed!" without verification are how broken sites stay broken for hours.
-- **Never run database migrations** as part of this skill. That's a separate operation with its own safety dance.
-- **Never deploy from a branch the user didn't specify** intentionally. Don't assume `main` if they said `staging`.
-- **Never silent-retry.** If something fails, halt and report. Skill is a co-pilot, not a runaway.
+- **Niemals deployen mit uncommitted Secrets.** Auch wenn User "trust me" sagt — Hard Stop bei Secret-Scan-Finding.
+- **Niemals Force-Push auf main als Teil eines Deploys.** Force-Pushes sind kein Deploy-Primitive.
+- **Niemals den Smoke-Test skippen** weil der Build succeeded ist. Build OK ≠ Runtime OK. Das ist der häufigste Silent-Failure-Mode.
+- **Niemals deployen wenn Env-Var-Diff zwischen `.env.example` und Platform-Config nicht leer ist** ohne den Diff zu surfacen und User-Bestätigung zu holen.
+- **Niemals einen Deploy als "done" markieren** bevor die Live-URL respondet. Status-Messages wie "deployed!" ohne Verifikation sind, wie kaputte Sites stundenlang kaputt bleiben.
+- **Niemals Database-Migrations laufen lassen** als Teil dieses Skills. Das ist eine separate Operation mit eigenem Safety-Tanz.
+- **Niemals von einem Branch deployen, den der User nicht spezifiziert hat.** Nicht `main` annehmen wenn er `staging` gesagt hat.
+- **Niemals silent-retry.** Wenn was failt, halten und reporten. Skill ist Co-Pilot, kein Runaway.
 
 ## Edge Cases
 
-| Case | Handle |
+| Case | Handling |
 |---|---|
-| Multi-provider repo (both `netlify.toml` and `vercel.json`) | Ask explicitly which target. Default to whichever has a `<provider>-deploy` field in `scripts`. |
-| Build artifact path unclear | Read `scripts.build` → infer common outputs (`dist/`, `build/`, `.next/`, `.output/public/`, `out/`). Default by framework signature. |
-| DNS / custom domain not yet propagated | Deploy proceeds, smoke-test runs on provider URL. Surface: *"Live at xyz.netlify.app · custom domain still propagating."* |
-| No git remote | HALT. Tell user to `git init` + create remote first. |
-| Build fails locally | HALT. Show error verbatim. Suggest local fix flow. |
-| `node_modules` accidentally tracked in git | HALT. Recommend `.gitignore` fix. |
-| Existing deploy is in progress (provider says "queued") | Wait for completion, then run smoke-test against the new deploy. |
-| Provider CLI not authenticated | HALT. Show auth command: `netlify login` / `vercel login` / `wrangler login`. |
-| Build size suspiciously large (>10MB) | Warn, but don't halt. Suggest investigation post-ship. |
-| Repo has no `.env.example` | Proceed without env-validation, but warn: *"No .env.example found — env-var validation skipped. Add one to enable this safety check."* |
-| Deploy succeeds but receipt-post fails (Slack down, etc.) | Don't roll back deploy. Save receipt to local file `./receipts/<timestamp>.md` for manual post. |
-| `package-lock.json` and `pnpm-lock.yaml` both exist (mixed tooling) | HALT. Tell user to clean up lockfiles before proceeding. |
+| Multi-Provider-Repo (sowohl `netlify.toml` als auch `vercel.json`) | Explizit fragen welches Target. Default zu dem mit `<provider>-deploy`-Field in `scripts`. |
+| Build-Artifact-Pfad unklar | `scripts.build` lesen → gängige Outputs inferrieren (`dist/`, `build/`, `.next/`, `.output/public/`, `out/`). Default per Framework-Signatur. |
+| DNS / Custom Domain noch nicht propagiert | Deploy läuft weiter, Smoke-Test auf Provider-URL. Surfacen: *"Live unter xyz.netlify.app · Custom Domain propagiert noch."* |
+| Kein Git-Remote | HALT. User sagen, erst `git init` + Remote anlegen. |
+| Build failt lokal | HALT. Error wortwörtlich zeigen. Local-Fix-Flow vorschlagen. |
+| `node_modules` versehentlich in Git getrackt | HALT. `.gitignore`-Fix empfehlen. |
+| Existierender Deploy läuft (Provider sagt "queued") | Auf Completion warten, dann Smoke-Test gegen den neuen Deploy. |
+| Provider-CLI nicht authentifiziert | HALT. Auth-Command zeigen: `netlify login` / `vercel login` / `wrangler login`. |
+| Build-Size verdächtig groß (>10MB) | Warnen, aber nicht halten. Post-Ship-Investigation vorschlagen. |
+| Repo hat keine `.env.example` | Ohne Env-Validation weitermachen, aber warnen: *"Keine .env.example gefunden — Env-Var-Validation geskippt. Eine anlegen, um diesen Safety-Check zu aktivieren."* |
+| Deploy succeeded aber Receipt-Post failt (Slack down, etc.) | Deploy nicht rollback. Receipt lokal nach `./receipts/<timestamp>.md` speichern für manuelles Posten. |
+| `package-lock.json` und `pnpm-lock.yaml` existieren beide (mixed Tooling) | HALT. User sagen, Lockfiles aufräumen bevor's weitergeht. |
 
 ## Voice
 
-- **Ben's principle:** ship today, not tomorrow — but **only if it works**. Speed without safety is just a faster way to look unprofessional.
-- **Status updates are tight:** no narration. Pipeline output blocks speak for themselves.
-- **On failure: be loud.** Halt-and-alarm, never silent-skip.
-- **Receipts are clean:** the team-channel post is information-dense + scannable. No marketing copy.
+- **Bens Prinzip:** ship today, not tomorrow — aber **nur wenn's funktioniert**. Speed ohne Safety ist nur ein schnellerer Weg, unprofessionell auszusehen.
+- **Status-Updates sind tight:** keine Narration. Pipeline-Output-Blocks sprechen für sich.
+- **Bei Failure: laut sein.** Halt-and-Alarm, niemals silent-skip.
+- **Receipts sind clean:** der Team-Channel-Post ist informationsdicht + scanbar. Kein Marketing-Copy.
 
-## Integration Hooks (chain with other skills)
+## Integration Hooks (Kette mit anderen Skills)
 
-- **Upstream:** `design-system` renders the landing-page HTML/CSS → `deploy-shipper` ships it
-- **Upstream:** `apify-scraper` provides intel that informs A/B copy → `design-system` renders → `deploy-shipper` ships variants
-- **Downstream:** `eod-recap` references deploys shipped today (auto-pulled from git history + receipt log)
-- **Sibling:** `lighthouse-audit` (if you build one separately) or extend Phase 6
+- **Upstream:** `design-system` rendert das Landing-Page-HTML/CSS → `deploy-shipper` shippt es
+- **Upstream:** `apify-scraper` liefert Intel das in A/B-Copy fließt → `design-system` rendert → `deploy-shipper` shippt Varianten
+- **Downstream:** `eod-recap` referenziert heutige Deploys (auto-gepulled aus Git-History + Receipt-Log)
+- **Sibling:** `lighthouse-audit` (wenn du einen separat baust) oder Phase 6 erweitern
 
 ## Demo Mode
 
-If no real repo + no provider credentials, use `demo-fixtures.md` for a mock-deploy walkthrough. Demo state is flagged explicitly: `[Demo mode — simulating deploy flow]`.
+Wenn kein echtes Repo + keine Provider-Credentials, nutze `demo-fixtures.md` für einen Mock-Deploy-Walkthrough. Demo-State wird explizit geflagged: `[Demo mode — simulating deploy flow]`.
 
-## When to schedule
+## Wann schedulen
 
-**Not a cron candidate** — deploys are event-triggered (when there's something to ship). However:
-- **Schedule-friendly downstream:** if you have a content-calendar that auto-generates pages on a cadence, this skill is the deploy primitive for that pipeline
-- **Auto-fire from CI:** can be invoked from CI/CD pipelines as the post-build deploy step — but only if your CI has the same safety guarantees
+**Kein Cron-Kandidat** — Deploys sind event-getriggert (wenn was zu shippen ist). Allerdings:
+- **Schedule-friendly Downstream:** wenn du einen Content-Kalender hast, der Pages auf einer Kadenz auto-generiert, ist dieser Skill das Deploy-Primitive für die Pipeline
+- **Auto-fire aus CI:** kann aus CI/CD-Pipelines als Post-Build-Deploy-Step invoked werden — aber nur wenn deine CI die gleichen Safety-Garantien hat
 
 ## Success Metrics
 
-- **Pipeline-Duration:** target ≤ 90 sec end-to-end. If > 120 sec, investigate (slow provider? large build?).
-- **Deploy-Failure-Recovery Time:** when a deploy fails smoke-test, how fast does the team find out and fix? Should be minutes, not hours.
-- **Same-Day-Ship Rate:** % of fixes/features that ship the same day they're built. Target: 80%+. (Pre-skill at DXR: 40%.)
-- **Silent-Broken-Production Time:** total minutes/month that production was silently broken (404, 500, missing assets). Target: 0.
-- **Friction-Hesitation:** subjective — does the team think "ugh I'll batch this for later" or "let me ship this real quick"? Survey monthly.
+- **Pipeline-Duration:** Target ≤ 90 Sek End-to-End. Wenn > 120 Sek, investigaten (langsamer Provider? großer Build?).
+- **Deploy-Failure-Recovery-Time:** wenn ein Deploy den Smoke-Test failt, wie schnell findet das Team das raus und fixt es? Sollte Minuten sein, nicht Stunden.
+- **Same-Day-Ship-Rate:** % der Fixes/Features die am gleichen Tag shippen an dem sie gebaut wurden. Target: 80%+. (Pre-Skill bei DXR: 40%.)
+- **Silent-Broken-Production-Time:** Total Minuten/Monat, in denen Production silent kaputt war (404, 500, fehlende Assets). Target: 0.
+- **Friction-Hesitation:** subjektiv — denkt das Team "ugh, batche ich später" oder "lass mich das schnell shippen"? Monatlich surveyen.
 
 ---
 
-**Customize for your agency.** This skill ships supporting Netlify / Vercel / Cloudflare Pages / AWS Amplify / Render / Fly.io / Railway / Heroku, with Slack receipts. To adapt for your stack (your CI, your hosting, your receipt-channel, your additional safety checks like specific QA gates or Lighthouse thresholds): open `CUSTOMIZE.md` in this folder. The conversation starter asks 7 targeted questions and outputs your customized SKILL.md. Takes 3 minutes.
+**Customize für deine Agentur.** Dieser Skill shippt supporting Netlify / Vercel / Cloudflare Pages / AWS Amplify / Render / Fly.io / Railway / Heroku, mit Slack-Receipts. Um ihn an deinen Stack anzupassen (deine CI, dein Hosting, dein Receipt-Channel, deine zusätzlichen Safety-Checks wie spezifische QA-Gates oder Lighthouse-Thresholds): öffne `CUSTOMIZE.md` in diesem Ordner. Der Conversation-Starter stellt 7 gezielte Fragen und outputtet deine customized SKILL.md. Dauert 3 Minuten.

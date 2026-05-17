@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DXR Claude Skills — The 7 Skills That Run Our Agency</title>
-<meta name="description" content="The 7 Claude Skills that run DXR's daily ops. Free. MIT-licensed. Customize to your agency in 2 minutes per skill.">
+<title>DXR Claude Skills — Die 7 Skills, die unsere Agentur am Laufen halten</title>
+<meta name="description" content="Die 7 Claude Skills, die den Daily-Ops bei DXR am Laufen halten. Kostenlos. MIT-Lizenz. In 2 Minuten pro Skill auf deine Agentur angepasst.">
 <meta property="og:title" content="DXR Claude Skills — Free Pack">
-<meta property="og:description" content="The 7 Claude Skills that run our agency. Drop into ~/.claude/skills, customize in 2 min, ship.">
+<meta property="og:description" content="Die 7 Claude Skills, die unsere Agentur am Laufen halten. In ~/.claude/skills droppen, in 2 min anpassen, shippen.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ─────────────────────────────────────────
-     DXR DESIGN SYSTEM — TOKENS
+     DXR DESIGN SYSTEM — TOKENS (LIGHT)
      ─────────────────────────────────────────*/
   :root {
     /* Color */
-    --bg-base: #080D19;
-    --bg-surface: #141D2E;
-    --bg-surface-hover: #1A2640;
-    --bg-elevated: #1F2B45;
-    --text-primary: #F1F5F9;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --accent: #60A5FA;
+    --bg-base: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F1F5F9;
+    --bg-elevated: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+    --accent: #2563EB;
     --brand: #2563EB;
     --brand-hover: #1D4ED8;
-    --brand-glow: rgba(37, 99, 235, 0.4);
-    --success: #22C55E;
-    --warning: #F59E0B;
-    --error: #EF4444;
-    --border: rgba(148, 163, 184, 0.12);
-    --border-strong: rgba(148, 163, 184, 0.24);
-    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
-    --shadow-elevated: 0 8px 48px rgba(37, 99, 235, 0.18);
-    --shadow-glow: 0 0 80px rgba(96, 165, 250, 0.15);
+    --brand-glow: rgba(37, 99, 235, 0.25);
+    --success: #16A34A;
+    --warning: #D97706;
+    --error: #DC2626;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.15);
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 32px rgba(15, 23, 42, 0.06);
+    --shadow-elevated: 0 16px 48px rgba(37, 99, 235, 0.12);
+    --shadow-glow: 0 0 80px rgba(37, 99, 235, 0.10);
 
     /* Typography */
     --font-heading: 'Poppins', system-ui, sans-serif;
@@ -70,7 +70,7 @@
     position: relative;
   }
 
-  /* ─── Ambient background orbs ─── */
+  /* ─── Ambient background orbs (zarter im Light Mode) ─── */
   body::before, body::after {
     content: '';
     position: fixed;
@@ -82,13 +82,13 @@
   body::before {
     top: -200px; left: -200px;
     width: 500px; height: 500px;
-    background: rgba(37, 99, 235, 0.18);
+    background: rgba(37, 99, 235, 0.10);
     animation: drift1 18s ease-in-out infinite alternate;
   }
   body::after {
     bottom: -200px; right: -200px;
     width: 600px; height: 600px;
-    background: rgba(96, 165, 250, 0.12);
+    background: rgba(96, 165, 250, 0.08);
     animation: drift2 22s ease-in-out infinite alternate;
   }
   @keyframes drift1 {
@@ -116,7 +116,7 @@
     top: 0; left: 0; right: 0;
     z-index: 100;
     padding: 20px 32px;
-    background: rgba(8, 13, 25, 0.7);
+    background: rgba(248, 250, 252, 0.75);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
@@ -157,7 +157,7 @@
     gap: 8px;
     padding: 10px 18px;
     background: var(--brand);
-    color: var(--text-primary);
+    color: #FFFFFF;
     text-decoration: none;
     border-radius: 10px;
     font-family: var(--font-body);
@@ -190,8 +190,8 @@
     color: var(--accent);
     margin-bottom: 28px;
     padding: 8px 14px;
-    background: rgba(96, 165, 250, 0.08);
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    background: rgba(37, 99, 235, 0.06);
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 99px;
   }
   .eyebrow-dot {
@@ -210,7 +210,7 @@
     max-width: 1000px;
   }
   .hero h1 .gradient {
-    background: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -227,7 +227,7 @@
     font-family: var(--font-mono);
     font-size: 18px;
     color: var(--accent);
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     padding: 2px 8px;
     border-radius: 6px;
   }
@@ -236,7 +236,7 @@
     gap: 16px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 64px;
+    margin-bottom: 0;
   }
   .btn {
     display: inline-flex;
@@ -256,7 +256,7 @@
   }
   .btn-primary {
     background: var(--brand);
-    color: var(--text-primary);
+    color: #FFFFFF;
     box-shadow: 0 4px 32px var(--brand-glow);
   }
   .btn-primary::before {
@@ -264,7 +264,7 @@
     position: absolute;
     top: 0; left: -100%;
     width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
     transition: left 600ms ease;
   }
   .btn-primary:hover { background: var(--brand-hover); transform: translateY(-2px); box-shadow: 0 8px 40px var(--brand-glow); }
@@ -277,46 +277,9 @@
   .btn-ghost:hover {
     color: var(--text-primary);
     border-color: var(--accent);
-    background: rgba(96, 165, 250, 0.05);
+    background: rgba(37, 99, 235, 0.04);
   }
   .btn-icon { font-size: 20px; }
-
-  /* ─── Hero stats strip ─── */
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-    padding: 32px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    backdrop-filter: blur(20px);
-  }
-  .hero-stat {
-    text-align: left;
-  }
-  .hero-stat-num {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 40px;
-    color: var(--text-primary);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
-  .hero-stat-num .unit {
-    font-size: 18px;
-    color: var(--accent);
-    font-weight: 500;
-    margin-left: 2px;
-  }
-  .hero-stat-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
 
   /* ─────────────────────────────────────────
      SECTIONS
@@ -365,7 +328,7 @@
      ─────────────────────────────────────────*/
   .manifesto {
     padding: 80px 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(20, 29, 46, 0.4) 50%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(241, 245, 249, 0.6) 50%, transparent 100%);
     position: relative;
   }
   .manifesto-quote {
@@ -380,7 +343,7 @@
   }
   .manifesto-quote .muted { color: var(--text-muted); }
   .manifesto-quote .accent-line {
-    background: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%);
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -408,18 +371,19 @@
     transition: all 300ms ease;
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-card);
   }
   .step::after {
     content: '';
     position: absolute;
     top: 0; left: 0;
     width: 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--brand));
+    background: linear-gradient(90deg, var(--accent), var(--brand-hover));
     transition: width 400ms ease;
   }
   .step:hover {
     background: var(--bg-surface-hover);
-    border-color: rgba(96, 165, 250, 0.3);
+    border-color: rgba(37, 99, 235, 0.25);
     transform: translateY(-4px);
   }
   .step:hover::after { width: 100%; }
@@ -429,7 +393,7 @@
     font-size: 56px;
     line-height: 1;
     color: var(--accent);
-    opacity: 0.4;
+    opacity: 0.35;
     margin-bottom: 24px;
     letter-spacing: -0.03em;
   }
@@ -449,7 +413,7 @@
     font-family: var(--font-mono);
     font-size: 14px;
     color: var(--accent);
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     padding: 2px 8px;
     border-radius: 6px;
   }
@@ -474,19 +438,20 @@
     grid-template-columns: 100px 1fr 280px;
     gap: 40px;
     align-items: start;
+    box-shadow: var(--shadow-card);
   }
   .skill:hover {
     background: var(--bg-surface-hover);
-    border-color: rgba(96, 165, 250, 0.25);
+    border-color: rgba(37, 99, 235, 0.25);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 12px 40px rgba(15, 23, 42, 0.08);
   }
   .skill::before {
     content: '';
     position: absolute;
     top: 0; left: 0;
     width: 4px; height: 100%;
-    background: linear-gradient(180deg, var(--accent), var(--brand));
+    background: linear-gradient(180deg, var(--accent), var(--brand-hover));
     opacity: 0;
     transition: opacity 300ms ease;
   }
@@ -505,21 +470,21 @@
     font-size: 14px;
     color: var(--accent);
     padding: 6px 12px;
-    background: rgba(96, 165, 250, 0.1);
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 8px;
     letter-spacing: 0.05em;
   }
   .skill-glyph {
     width: 64px; height: 64px;
-    background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
+    background: linear-gradient(135deg, #FFFFFF, #F1F5F9);
     border: 1px solid var(--border-strong);
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 28px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   }
 
   /* skill content (middle) */
@@ -552,14 +517,14 @@
     border-radius: 6px;
   }
   .skill-tag.peak {
-    color: #FCD34D;
-    background: rgba(252, 211, 77, 0.1);
-    border: 1px solid rgba(252, 211, 77, 0.25);
+    color: #B45309;
+    background: rgba(217, 119, 6, 0.10);
+    border: 1px solid rgba(217, 119, 6, 0.30);
   }
   .skill-tag.killer {
     color: var(--error);
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.25);
+    background: rgba(220, 38, 38, 0.08);
+    border: 1px solid rgba(220, 38, 38, 0.25);
   }
   .skill-handle {
     font-family: var(--font-mono);
@@ -596,7 +561,7 @@
   .skill-math {
     margin-top: 16px;
     padding: 12px 16px;
-    background: rgba(8, 13, 25, 0.5);
+    background: #F1F5F9;
     border-left: 2px solid var(--accent);
     border-radius: 0 8px 8px 0;
     font-family: var(--font-mono);
@@ -620,8 +585,8 @@
     justify-content: space-between;
     gap: 10px;
     padding: 14px 18px;
-    background: rgba(37, 99, 235, 0.12);
-    border: 1px solid rgba(37, 99, 235, 0.3);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.22);
     color: var(--text-primary);
     border-radius: 12px;
     text-decoration: none;
@@ -631,7 +596,7 @@
     transition: all 200ms ease;
   }
   .btn-download:hover {
-    background: rgba(37, 99, 235, 0.25);
+    background: rgba(37, 99, 235, 0.14);
     border-color: var(--accent);
     transform: translateX(3px);
   }
@@ -643,10 +608,10 @@
   .btn-download:hover .arrow { transform: translateY(2px); }
   .btn-download.secondary {
     background: transparent;
-    border-color: var(--border);
+    border-color: var(--border-strong);
   }
   .btn-download.secondary:hover {
-    background: rgba(148, 163, 184, 0.08);
+    background: rgba(15, 23, 42, 0.04);
     border-color: var(--text-secondary);
   }
   .btn-download .label-main {
@@ -674,14 +639,16 @@
   .ba-col {
     padding: 40px 32px;
     border-radius: 20px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
   }
   .ba-col.before {
-    background: rgba(239, 68, 68, 0.04);
-    border: 1px solid rgba(239, 68, 68, 0.15);
+    background: rgba(220, 38, 38, 0.04);
+    border: 1px solid rgba(220, 38, 38, 0.18);
   }
   .ba-col.after {
-    background: rgba(34, 197, 94, 0.04);
-    border: 1px solid rgba(34, 197, 94, 0.18);
+    background: rgba(22, 163, 74, 0.05);
+    border: 1px solid rgba(22, 163, 74, 0.22);
   }
   .ba-label {
     font-family: var(--font-mono);
@@ -734,8 +701,8 @@
      FLYWHEEL CALLOUT
      ─────────────────────────────────────────*/
   .flywheel {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(96, 165, 250, 0.04));
-    border: 1px solid rgba(96, 165, 250, 0.2);
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(96, 165, 250, 0.03));
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 28px;
     padding: 64px 56px;
     position: relative;
@@ -751,7 +718,7 @@
     bottom: -100px; right: -100px;
     width: 400px; height: 400px;
     border-radius: 50%;
-    border: 1px solid rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.15);
     pointer-events: none;
   }
   .flywheel::before {
@@ -760,7 +727,7 @@
     bottom: -50px; right: -50px;
     width: 300px; height: 300px;
     border-radius: 50%;
-    border: 1px solid rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.10);
     pointer-events: none;
     animation: rotate-slow 32s linear infinite;
   }
@@ -786,17 +753,18 @@
     font-family: var(--font-mono);
     font-size: 16px;
     color: var(--accent);
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     padding: 2px 8px;
     border-radius: 6px;
   }
   .stages-viz {
-    background: rgba(8, 13, 25, 0.7);
+    background: var(--bg-surface);
     border: 1px solid var(--border-strong);
     border-radius: 16px;
     padding: 28px 24px;
     position: relative;
     z-index: 1;
+    box-shadow: var(--shadow-card);
   }
   .stage {
     display: grid;
@@ -838,6 +806,7 @@
     border-radius: 16px;
     padding: 28px 32px;
     transition: all 200ms ease;
+    box-shadow: var(--shadow-card);
   }
   .faq-item:hover {
     background: var(--bg-surface-hover);
@@ -860,7 +829,7 @@
     font-family: var(--font-mono);
     font-size: 13px;
     color: var(--accent);
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(37, 99, 235, 0.08);
     padding: 1px 6px;
     border-radius: 5px;
   }
@@ -871,7 +840,7 @@
   .final-cta {
     padding: 120px 0;
     text-align: center;
-    background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+    background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
   }
   .final-cta h2 {
     font-family: var(--font-heading);
@@ -896,7 +865,7 @@
   .footer {
     border-top: 1px solid var(--border);
     padding: 56px 0 80px;
-    background: rgba(8, 13, 25, 0.4);
+    background: rgba(241, 245, 249, 0.5);
   }
   .footer-grid {
     display: grid;
@@ -967,8 +936,6 @@
     .topnav { padding: 16px 20px; }
     .hero { padding: 140px 0 80px; }
     .section { padding: 64px 0; }
-    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .hero-stat-num { font-size: 32px; }
     .steps-grid { grid-template-columns: 1fr; }
     .faq-grid { grid-template-columns: 1fr; }
     .skill {
@@ -999,7 +966,7 @@
 <nav class="topnav">
   <div class="topnav-inner">
     <a href="#" class="logo-mark"><span class="logo-dot"></span>DXR · CLAUDE SKILLS</a>
-    <a href="#download" class="topnav-cta">↓ Get the pack</a>
+    <a href="#download" class="topnav-cta">↓ Pack laden</a>
   </div>
 </nav>
 
@@ -1007,39 +974,21 @@
 <section class="hero">
   <div class="container">
     <div class="reveal">
-      <div class="eyebrow"><span class="eyebrow-dot"></span>FREE · MIT LICENSE · 7 SKILLS · CUSTOMIZABLE</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>KOSTENLOS · MIT-LIZENZ · 7 SKILLS · ANPASSBAR</div>
     </div>
     <h1 class="reveal d1">
-      The Claude Skills<br>that run <span class="gradient">our agency.</span>
+      Die Claude Skills, die <span class="gradient">unsere Agentur</span> am Laufen halten.
     </h1>
     <p class="lede reveal d2">
-      Seven skills. Each one the codification of a real pattern we ran <strong>manually for weeks</strong> at DXR before coding it. Drop them into <code>~/.claude/skills/</code> and they work. Customize them to your agency's tools, team, and voice in <strong>2 minutes per skill</strong>.
+      Sieben Skills. Jeder ein Pattern, das wir bei DXR <strong>wochenlang manuell gelaufen</strong> sind, bevor wir es in Code gegossen haben. Drop sie in <code>~/.claude/skills/</code> und sie laufen. In <strong>2 Minuten pro Skill</strong> auf deine Tools, dein Team und deine Voice angepasst.
     </p>
     <div class="cta-row reveal d3">
       <a href="./dxr-claude-skills.zip" download class="btn btn-primary">
-        <span class="btn-icon">↓</span> Download all 7 skills · ZIP
+        <span class="btn-icon">↓</span> Alle 7 Skills laden · ZIP
       </a>
       <a href="#skills" class="btn btn-ghost">
-        See the stack →
+        Zum Stack →
       </a>
-    </div>
-    <div class="hero-stats reveal d4">
-      <div class="hero-stat">
-        <div class="hero-stat-num">7<span class="unit">/7</span></div>
-        <div class="hero-stat-label">Production-Tested</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">470<span class="unit">h/yr</span></div>
-        <div class="hero-stat-label">Reclaimed per AM</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">90<span class="unit">sec</span></div>
-        <div class="hero-stat-label">Idea → Live URL</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">2<span class="unit">min</span></div>
-        <div class="hero-stat-label">Customize per Skill</div>
-      </div>
     </div>
   </div>
 </section>
@@ -1048,34 +997,34 @@
 <section class="manifesto">
   <div class="container">
     <p class="manifesto-quote">
-      <span class="muted">We didn't sit down to "design a skill library".</span>
+      <span class="muted">Wir haben uns nicht hingesetzt, um „eine Skill-Library zu designen".</span>
       <br><br>
-      Each skill was a pattern we ran by hand for weeks <span class="muted">— until the friction was loud enough that we wrote it down. Some of these</span> almost cost us a customer<span class="muted">. Some saved </span><span class="accent-line">2 hours every single morning.</span>
+      Jeder Skill war ein Pattern, das wir wochenlang per Hand gelaufen sind <span class="muted">— bis die Reibung laut genug wurde, dass wir es aufgeschrieben haben. Manche davon</span> hätten uns fast einen Customer gekostet<span class="muted">. Manche haben jeden Morgen </span><span class="accent-line">2 Stunden gespart.</span>
     </p>
-    <p class="manifesto-attribution">— Built by DXR · Now yours.</p>
+    <p class="manifesto-attribution">— Built by DXR · Jetzt deins.</p>
   </div>
 </section>
 
 <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
 <section class="section">
   <div class="container">
-    <div class="section-eyebrow">HOW IT WORKS</div>
-    <h2 class="section-title">Three steps to your stack.</h2>
+    <div class="section-eyebrow">SO LÄUFT'S</div>
+    <h2 class="section-title">Drei Schritte zu deinem Stack.</h2>
     <div class="steps-grid">
       <div class="step">
         <div class="step-num">01</div>
-        <h3>Download the pack</h3>
-        <p>One ZIP. 7 skill folders. Each folder contains <code>SKILL.md</code> + <code>CUSTOMIZE.md</code> + demo-fixtures where useful. MIT-licensed, no strings.</p>
+        <h3>Pack laden</h3>
+        <p>Ein ZIP. 7 Skill-Ordner. Jeder Ordner enthält <code>SKILL.md</code> + <code>CUSTOMIZE.md</code> + Demo-Fixtures, wo sinnvoll. MIT-lizenziert, keine Strings.</p>
       </div>
       <div class="step">
         <div class="step-num">02</div>
-        <h3>Drop into Claude</h3>
-        <p>Copy folders to <code>~/.claude/skills/</code>. Restart Claude Code. Skills auto-load when their trigger phrases appear — try saying *"prep me for the call with X"*.</p>
+        <h3>In Claude droppen</h3>
+        <p>Ordner nach <code>~/.claude/skills/</code> kopieren. Claude Code neu starten. Skills laden automatisch, wenn ihre Trigger-Phrasen fallen — probier z.B. <em>„bereite mich auf den Call mit X vor"</em>.</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
-        <h3>Customize per agency</h3>
-        <p>Paste <code>CUSTOMIZE.md</code> into Claude. Answer 7 questions about your tools, team, voice. Get your version back. Done in 2-3 minutes per skill.</p>
+        <h3>Auf Agentur anpassen</h3>
+        <p><code>CUSTOMIZE.md</code> in Claude einfügen. 7 Fragen zu Tools, Team, Voice beantworten. Deine Version kommt zurück. 2–3 Minuten pro Skill.</p>
       </div>
     </div>
   </div>
@@ -1084,10 +1033,10 @@
 <!-- ═══════════════ THE 7 SKILLS ═══════════════ -->
 <section class="section" id="skills">
   <div class="container">
-    <div class="section-eyebrow">THE 7 SKILLS</div>
-    <h2 class="section-title">Every one of these started as pain.</h2>
+    <div class="section-eyebrow">DIE 7 SKILLS</div>
+    <h2 class="section-title">Jeder einzelne hat als Pain angefangen.</h2>
     <p class="section-subtitle">
-      Each card: the agency-day problem we couldn't keep solving manually, the skill that replaced it, and the math behind why it pays for itself in week one.
+      Jede Karte: das Agentur-Tagesproblem, das wir nicht mehr manuell lösen konnten, der Skill, der es ersetzt hat, und die Rechnung, warum er sich in Woche 1 amortisiert.
     </p>
 
     <div class="skills-stack">
@@ -1103,19 +1052,19 @@
             <h3 class="skill-name">call-context-pack</h3>
           </div>
           <div class="skill-handle">~/.claude/skills/call-context-pack</div>
-          <p class="skill-pain"><span>8 calls/day, no time for 15-min pre-read. Customer tells their story for the third time. Premium-eindruck collapses in week 2.</span></p>
-          <p class="skill-what"><span>Per-call 1-pager in 60 seconds: who · last touch · open threads · anchor-points · personality read. Premium-prep for every lead — A-tier or C-tier, same minute.</span></p>
+          <p class="skill-pain"><span>8 Calls/Tag, keine Zeit für 15-Min Pre-Read. Customer erzählt seine Story zum dritten Mal. Premium-Eindruck kollabiert in Woche 2.</span></p>
+          <p class="skill-what"><span>1-Pager pro Call in 60 Sekunden: wer · letzter Touch · offene Threads · Anchor-Points · Personality-Read. Premium-Prep für jeden Lead — A-Tier oder C-Tier, gleiche Minute.</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 8 calls × 15 min ideal prep = 2h/day → 8 min/day with skill · <strong>≈ 470 hours/year reclaimed per AM</strong>
+            <strong>Rechnung:</strong> 8 Calls × 15 min ideale Prep = 2h/Tag → 8 min/Tag mit Skill · <strong>≈ 470 Stunden/Jahr pro AM zurückgewonnen</strong>
           </div>
         </div>
         <div class="skill-actions">
           <a href="./call-context-pack/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./call-context-pack/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Your version in 3 min</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Deine Version in 3 min</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1133,19 +1082,19 @@
             <span class="skill-tag peak">⭐ Visual Peak</span>
           </div>
           <div class="skill-handle">~/.claude/skills/design-system</div>
-          <p class="skill-pain"><span>AI-slides all look the same — Helvetica, stock-blue, generic. Brand-konsistenz tot. Designer-in-the-loop = bottleneck.</span></p>
-          <p class="skill-what"><span>Loads your brand tokens (colors · type · spacing · radii · logo · composition rules) before every visual output. Slides · carousels · mockups · 1-pagers — all on-brand on first generation.</span></p>
+          <p class="skill-pain"><span>AI-Slides sehen alle gleich aus — Helvetica, Stock-Blau, generisch. Brand-Konsistenz tot. Designer-in-the-Loop = Bottleneck.</span></p>
+          <p class="skill-what"><span>Lädt deine Brand-Tokens (Farben · Typo · Spacing · Radien · Logo · Composition-Rules) vor jedem visuellen Output. Slides · Carousels · Mockups · 1-Pager — beim ersten Versuch on-brand.</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> ~50 visual assets/week × 30 min designer touch-up = <strong>25 hours/week of designer cleanup recovered</strong> · plus brand consistency that compounds
+            <strong>Rechnung:</strong> ~50 Visual-Assets/Woche × 30 min Designer-Touch-Up = <strong>25 Stunden/Woche Designer-Cleanup gespart</strong> · plus Brand-Konsistenz, die compoundet
           </div>
         </div>
         <div class="skill-actions">
           <a href="./design-system/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./design-system/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Your brand tokens, your skill</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Deine Brand-Tokens, dein Skill</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1163,19 +1112,19 @@
             <span class="skill-tag killer">⚡ Pain-Killer</span>
           </div>
           <div class="skill-handle">~/.claude/skills/sales-to-service-handover</div>
-          <p class="skill-pain"><span>"Neuer Customer, viel Spaß." Two weeks later in onboarding the customer tells their story for the third time. Premium-eindruck → gone. Almost lost the deal.</span></p>
-          <p class="skill-what"><span>One Slack message, two bundles inline: <strong>AM-handover-doc</strong> (pain verbatim · commitments · personality · 30/60/90) + <strong>client onboarding pack</strong> (welcome mail · asset list · kickoff agenda · channel setup).</span></p>
+          <p class="skill-pain"><span>„Neuer Customer, viel Spaß." Zwei Wochen später im Onboarding erzählt der Customer seine Story zum dritten Mal. Premium-Eindruck → weg. Deal fast verloren.</span></p>
+          <p class="skill-what"><span>Eine Slack-Message, zwei Bundles inline: <strong>AM-Handover-Doc</strong> (Pain wörtlich · Commitments · Personality · 30/60/90) + <strong>Client-Onboarding-Pack</strong> (Welcome-Mail · Asset-Liste · Kickoff-Agenda · Channel-Setup).</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 1 prevented churn pays for the entire skill library · NPS at day-30: +18 points measured · <strong>22 hours/quarter senior time freed</strong>
+            <strong>Rechnung:</strong> 1 verhinderter Churn zahlt die komplette Skill-Library · NPS an Tag 30: +18 Punkte gemessen · <strong>22 Stunden/Quartal Senior-Zeit freigeschaufelt</strong>
           </div>
         </div>
         <div class="skill-actions">
           <a href="./sales-to-service-handover/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./sales-to-service-handover/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">For your team-shape</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Für deine Team-Shape</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1192,19 +1141,19 @@
             <h3 class="skill-name">deploy-shipper</h3>
           </div>
           <div class="skill-handle">~/.claude/skills/deploy-shipper</div>
-          <p class="skill-pain"><span>Build local → manual deploy → env-var forgotten → 404 → re-deploy → DNS lag → 25 min drama. Same dance every time. Idea → live = 1 day, not 1 prompt.</span></p>
-          <p class="skill-what"><span>One prompt: <em>"Ship das live."</em> → pre-flight checks → secret scan → git → deploy (Netlify/Vercel/CF/AWS/Render/Fly/Railway) → smoke-test → Slack receipt. <strong>Idea → live in 90 seconds.</strong></span></p>
+          <p class="skill-pain"><span>Lokal builden → manuell deployen → Env-Var vergessen → 404 → re-deployen → DNS-Lag → 25 Min Drama. Jedes Mal der gleiche Tanz. Idee → live = 1 Tag, nicht 1 Prompt.</span></p>
+          <p class="skill-what"><span>Ein Prompt: <em>„Ship das live."</em> → Pre-Flight-Checks → Secret-Scan → Git → Deploy (Netlify/Vercel/CF/AWS/Render/Fly/Railway) → Smoke-Test → Slack-Receipt. <strong>Idee → live in 90 Sekunden.</strong></span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 25 min → 90 sec · 4 deploys/week = <strong>100 min/week reclaimed</strong> · plus same-day-ship behavior unlocks (small fixes ship instead of batching)
+            <strong>Rechnung:</strong> 25 min → 90 sec · 4 Deploys/Woche = <strong>100 min/Woche zurückgewonnen</strong> · plus Same-Day-Ship-Verhalten entsteht (kleine Fixes shippen statt zu batchen)
           </div>
         </div>
         <div class="skill-actions">
           <a href="./deploy-shipper/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./deploy-shipper/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">For your stack</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Für deinen Stack</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1221,19 +1170,19 @@
             <h3 class="skill-name">apify-scraper</h3>
           </div>
           <div class="skill-handle">~/.claude/skills/apify-scraper</div>
-          <p class="skill-pain"><span>Claude can't see LinkedIn · Instagram · TikTok · X · Reddit. You operate blind on the platforms your customers live on. Manual scrolling for trends, missed mentions, no real perf data.</span></p>
-          <p class="skill-what"><span>Routes through APIFY actors (1000+) for every major platform. <strong>Four jobs:</strong> trend research · social listening · own-content performance · competitive intel. Returns data + extracted pattern + named next-move.</span></p>
+          <p class="skill-pain"><span>Claude sieht LinkedIn · Instagram · TikTok · X · Reddit nicht. Du operierst blind auf den Plattformen, auf denen deine Customer leben. Manuelles Scrollen für Trends, verpasste Mentions, keine echten Perf-Daten.</span></p>
+          <p class="skill-what"><span>Routet durch APIFY-Actors (1000+) für jede große Plattform. <strong>Vier Jobs:</strong> Trend-Research · Social Listening · eigene Content-Performance · Competitive-Intel. Liefert Daten + extrahiertes Pattern + benannten Next-Move.</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 90 min/week manual research × 50 weeks = <strong>75 hours/year reclaimed</strong> · plus decisions made on real data, not vibes
+            <strong>Rechnung:</strong> 90 min/Woche manuelle Research × 50 Wochen = <strong>75 Stunden/Jahr zurückgewonnen</strong> · plus Entscheidungen auf echten Daten, nicht auf Vibes
           </div>
         </div>
         <div class="skill-actions">
           <a href="./apify-scraper/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./apify-scraper/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">For your platforms</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Für deine Plattformen</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1250,19 +1199,19 @@
             <h3 class="skill-name">skill-finder</h3>
           </div>
           <div class="skill-handle">~/.claude/skills/skill-finder</div>
-          <p class="skill-pain"><span>You build a skill from scratch. Three days in: someone already solved it on GitHub with 2k stars — you just didn't look. Wochen verbrannt.</span></p>
-          <p class="skill-what"><span>Runs <em>BEFORE</em> you build. Searches GitHub (Anthropic-repo + community + topic + your private org). Scores 12 candidates on pattern · recency · license · reusability. Picks Top 3. Drafts a Foundation SKILL.md you fork.</span></p>
+          <p class="skill-pain"><span>Du baust einen Skill from scratch. Drei Tage drin: jemand hat es schon auf GitHub gelöst, 2k Stars — du hast nur nicht geschaut. Wochen verbrannt.</span></p>
+          <p class="skill-what"><span>Läuft <em>BEVOR</em> du baust. Sucht GitHub (Anthropic-Repo + Community + Topic + deine private Org). Scored 12 Kandidaten auf Pattern · Recency · License · Reusability. Pickt die Top 3. Drafted eine Foundation-SKILL.md, die du forkst.</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 6-12 hour skill-builds → <strong>1-3 hour skill-builds</strong> · 5-10× speedup on every future skill · skills bauen skills
+            <strong>Rechnung:</strong> 6–12 Stunden Skill-Builds → <strong>1–3 Stunden Skill-Builds</strong> · 5–10× Speedup auf jedem zukünftigen Skill · Skills bauen Skills
           </div>
         </div>
         <div class="skill-actions">
           <a href="./skill-finder/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./skill-finder/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Your search surfaces, your foundation</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Deine Such-Surfaces, deine Foundation</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1279,19 +1228,19 @@
             <h3 class="skill-name">eod-recap</h3>
           </div>
           <div class="skill-handle">~/.claude/skills/eod-recap</div>
-          <p class="skill-pain"><span>Day's over. Action-items from 4 calls — lost. Team asks "wo stehen wir?" — keine Antwort. Tomorrow starts cold, you re-check things you already knew yesterday.</span></p>
-          <p class="skill-what"><span>Pulls 8 sources (roadmap · calendar · meetings · Slack · git · daily-note · CRM · tasks). Produces simultaneously: <strong>(1) Day-Log</strong> of what happened, <strong>(2) Open-Items</strong> rolling to tomorrow + Top-3. Optional 5-bullet Slack version for team-async.</span></p>
+          <p class="skill-pain"><span>Tag rum. Action-Items aus 4 Calls — verloren. Team fragt „wo stehen wir?" — keine Antwort. Morgen startet kalt, du checkst Sachen nochmal, die du gestern schon wusstest.</span></p>
+          <p class="skill-what"><span>Zieht 8 Quellen (Roadmap · Calendar · Meetings · Slack · Git · Daily-Note · CRM · Tasks). Liefert gleichzeitig: <strong>(1) Day-Log</strong> von was passiert ist, <strong>(2) Open-Items</strong>, die in morgen rollen + Top-3. Optional 5-Bullet Slack-Version für Team-Async.</span></p>
           <div class="skill-math">
-            <strong>Math:</strong> 20 min/day manual recap → 60 sec automated · plus warm-tomorrow-start saves 30 min/day · <strong>~5 hrs/week per knowledge-worker</strong>
+            <strong>Rechnung:</strong> 20 min/Tag manuelles Recap → 60 sec automatisiert · plus Warm-Tomorrow-Start spart 30 min/Tag · <strong>~5 Stunden/Woche pro Knowledge-Worker</strong>
           </div>
         </div>
         <div class="skill-actions">
           <a href="./eod-recap/SKILL.md" download class="btn-download">
-            <div class="label-main"><span>SKILL.md</span><span class="label-sub">The skill</span></div>
+            <div class="label-main"><span>SKILL.md</span><span class="label-sub">Der Skill</span></div>
             <span class="arrow">↓</span>
           </a>
           <a href="./eod-recap/CUSTOMIZE.md" download class="btn-download secondary">
-            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">For your source stack</span></div>
+            <div class="label-main"><span>CUSTOMIZE.md</span><span class="label-sub">Für deinen Source-Stack</span></div>
             <span class="arrow">↓</span>
           </a>
         </div>
@@ -1304,32 +1253,32 @@
 <!-- ═══════════════ BEFORE / AFTER ═══════════════ -->
 <section class="section">
   <div class="container">
-    <div class="section-eyebrow">WHAT CHANGES</div>
-    <h2 class="section-title">An agency-day, before vs. after.</h2>
+    <div class="section-eyebrow">WAS SICH ÄNDERT</div>
+    <h2 class="section-title">Ein Agentur-Tag, vorher vs. nachher.</h2>
     <div class="before-after">
       <div class="ba-col before">
-        <div class="ba-label">✗ Before</div>
+        <div class="ba-label">✗ Vorher</div>
         <ul class="ba-items">
-          <li>Customer tells their story for the third time → trust damage compounds</li>
-          <li>AI-slides look like 1000 other AI-slides → brand drift</li>
-          <li>"Neuer Customer, viel Spaß." → handover collapses in week 2</li>
-          <li>Manual deploy dance, 25 min, env-var forgotten, DNS lag</li>
-          <li>Operating blind on LinkedIn / IG / TikTok / X</li>
-          <li>Reinventing skill-patterns from scratch every time</li>
-          <li>"Wo stehen wir?" — keine Antwort. Action-items lost.</li>
+          <li>Customer erzählt seine Story zum dritten Mal → Trust-Schaden compoundet</li>
+          <li>AI-Slides sehen aus wie 1000 andere AI-Slides → Brand-Drift</li>
+          <li>„Neuer Customer, viel Spaß." → Handover kollabiert in Woche 2</li>
+          <li>Manueller Deploy-Tanz, 25 Min, Env-Var vergessen, DNS-Lag</li>
+          <li>Blind operieren auf LinkedIn / IG / TikTok / X</li>
+          <li>Skill-Patterns jedes Mal from scratch neu erfinden</li>
+          <li>„Wo stehen wir?" — keine Antwort. Action-Items verloren.</li>
         </ul>
       </div>
       <div class="ba-arrow">→</div>
       <div class="ba-col after">
-        <div class="ba-label">→ After</div>
+        <div class="ba-label">→ Nachher</div>
         <ul class="ba-items">
-          <li>Every call gets premium-prep · same minute · A-tier or C-tier</li>
-          <li>Every visual output token-locked · brand-consistent on first try</li>
-          <li>Handover bundle delivered same-day · onboarding lands premium</li>
-          <li>One prompt → 90-sec live URL · smoke-tested · receipt posted</li>
-          <li>Daily intel layer · trend patterns surfaced · next-move named</li>
-          <li>Skills bauen skills · 5-10× faster every future build</li>
-          <li>Day documented · tomorrow's Top-3 ready · team-async clean</li>
+          <li>Jeder Call kriegt Premium-Prep · gleiche Minute · A-Tier oder C-Tier</li>
+          <li>Jeder Visual-Output Token-locked · beim ersten Versuch brand-konsistent</li>
+          <li>Handover-Bundle same-day geliefert · Onboarding landet premium</li>
+          <li>Ein Prompt → 90-sec Live-URL · smoke-getestet · Receipt gepostet</li>
+          <li>Daily-Intel-Layer · Trend-Patterns sichtbar · Next-Move benannt</li>
+          <li>Skills bauen Skills · 5–10× schneller bei jedem zukünftigen Build</li>
+          <li>Tag dokumentiert · morgens Top-3 ready · Team-Async clean</li>
         </ul>
       </div>
     </div>
@@ -1341,13 +1290,13 @@
   <div class="container">
     <div class="flywheel">
       <div>
-        <div class="section-eyebrow" style="margin-bottom: 16px;">THE FLYWHEEL</div>
+        <div class="section-eyebrow" style="margin-bottom: 16px;">DER FLYWHEEL</div>
         <h2>Skills lernst du.<br>Schedule führt aus.</h2>
         <p>
-          Before any skill goes on cron, run it manually for <strong>3-6 weeks</strong>. That's the difference between an AI-Operator and an AI-Cowboy. The DXR <code>eod-recap</code> ran <strong>42 manual times</strong> over 6 weeks before it ever saw a schedule. Every weird edge-case surfaced and got handled. Then we scheduled it. Now it runs at 18:00 daily with 99% reliability.
+          Bevor irgendein Skill auf Cron geht, läuft er <strong>3–6 Wochen manuell</strong>. Das ist der Unterschied zwischen AI-Operator und AI-Cowboy. Der DXR <code>eod-recap</code> lief <strong>42-mal manuell</strong> über 6 Wochen, bevor er je ein Schedule gesehen hat. Jedes Edge-Case kam hoch und wurde behandelt. Dann haben wir's gescheduled. Jetzt läuft er um 18:00 täglich mit 99% Reliability.
         </p>
         <p>
-          <strong>Erst Stage 3. Dann Stage 4.</strong> The skills here are at Stage 2-3 — built, stable, scheduled where appropriate. Yours start at Stage 2 the moment you customize them.
+          <strong>Erst Stage 3. Dann Stage 4.</strong> Die Skills hier sind auf Stage 2–3 — gebaut, stabil, gescheduled wo sinnvoll. Deine starten auf Stage 2 in dem Moment, in dem du sie anpasst.
         </p>
       </div>
       <div class="stages-viz">
@@ -1362,7 +1311,7 @@
           <span class="stage-out">→ Skill</span>
         </div>
         <div class="stage">
-          <span class="stage-label">STABLE</span>
+          <span class="stage-label">STABIL</span>
           <span class="stage-mid">10×</span>
           <span class="stage-out">→ Schedule</span>
         </div>
@@ -1375,39 +1324,39 @@
 <section class="section" id="faq">
   <div class="container">
     <div class="section-eyebrow">FAQ</div>
-    <h2 class="section-title">Quick answers.</h2>
+    <h2 class="section-title">Schnelle Antworten.</h2>
     <div class="faq-grid">
       <div class="faq-item">
-        <h3>Is this really free?</h3>
-        <p>Yes. MIT license. Fork, modify, ship — no attribution required (but appreciated). The skills work standalone — no DXR account, no signup, no email gate.</p>
+        <h3>Ist das wirklich kostenlos?</h3>
+        <p>Ja. MIT-Lizenz. Forken, modifizieren, shippen — keine Attribution nötig (aber gerne gesehen). Die Skills laufen standalone — kein DXR-Account, kein Signup, kein E-Mail-Gate.</p>
       </div>
       <div class="faq-item">
-        <h3>Do I need MCP servers to use these?</h3>
-        <p>Optional. Each skill has a demo-mode that uses fixture data so they work immediately after install. Connect MCPs (Close, Gmail, Slack, APIFY, etc.) to swap from demo to live data when ready.</p>
+        <h3>Brauche ich MCP-Server, um die zu nutzen?</h3>
+        <p>Optional. Jeder Skill hat einen Demo-Mode mit Fixture-Daten — läuft direkt nach dem Install. MCPs (Close, Gmail, Slack, APIFY, etc.) connecten, um von Demo auf Live-Daten zu wechseln, wenn ready.</p>
       </div>
       <div class="faq-item">
-        <h3>What does "customize" actually mean?</h3>
-        <p>Each skill ships in DXR voice with DXR-specific tools. <code>CUSTOMIZE.md</code> is a paste-in prompt for Claude — answer 7 questions about your tools, team, voice, edge-cases. Claude outputs your rewritten <code>SKILL.md</code>. 2-3 min per skill.</p>
+        <h3>Was heißt „anpassen" konkret?</h3>
+        <p>Jeder Skill kommt in DXR-Voice mit DXR-spezifischen Tools. <code>CUSTOMIZE.md</code> ist ein Paste-In-Prompt für Claude — beantworte 7 Fragen zu Tools, Team, Voice, Edge-Cases. Claude gibt dir deine umgeschriebene <code>SKILL.md</code> zurück. 2–3 Min pro Skill.</p>
       </div>
       <div class="faq-item">
-        <h3>Which Claude version is this for?</h3>
-        <p>Built and tested with Claude Code (terminal). Skills also work in claude.ai with manual file-loading. Model-agnostic — works with Sonnet, Opus, Haiku.</p>
+        <h3>Für welche Claude-Version ist das?</h3>
+        <p>Gebaut und getestet mit Claude Code (Terminal). Skills funktionieren auch in claude.ai mit manuellem File-Loading. Model-agnostisch — läuft mit Sonnet, Opus, Haiku.</p>
       </div>
       <div class="faq-item">
-        <h3>Can I schedule these on cron?</h3>
-        <p>Some. <code>eod-recap</code>, <code>daily-brief</code>, <code>apify-scraper</code> (trend research) are good cron candidates — <strong>after</strong> 3-6 weeks of manual stability. Don't skip that step.</p>
+        <h3>Kann ich die auf Cron scheduled laufen lassen?</h3>
+        <p>Manche. <code>eod-recap</code>, <code>daily-brief</code>, <code>apify-scraper</code> (Trend-Research) sind gute Cron-Kandidaten — <strong>nach</strong> 3–6 Wochen manueller Stabilität. Den Schritt nicht überspringen.</p>
       </div>
       <div class="faq-item">
-        <h3>What if I need help installing?</h3>
-        <p>The README has CLI install steps. If you want the full system installed in your agency (skills + MCPs + schedules + team training): <a href="https://digitalxresults.de" style="color: var(--accent);">DXR AI Sprint</a> — 10 weeks, complete AI-stack.</p>
+        <h3>Was, wenn ich Hilfe beim Installieren brauche?</h3>
+        <p>Die README hat CLI-Install-Steps. Wenn du das ganze System in deiner Agentur installiert haben willst (Skills + MCPs + Schedules + Team-Training): <a href="https://digitalxresults.de" style="color: var(--accent);">DXR AI Sprint</a> — 10 Wochen, kompletter AI-Stack.</p>
       </div>
       <div class="faq-item">
-        <h3>Will you ship more skills?</h3>
-        <p>Yes. These 7 are the core daily-ops stack. The bonus stack is in progress: <code>hook-cooker</code>, <code>scope-creep-detector</code>, <code>retainer-health-check</code>, <code>closer-call-debrief</code>, <code>pattern-hunter</code>.</p>
+        <h3>Kommen noch mehr Skills?</h3>
+        <p>Ja. Diese 7 sind der Daily-Ops-Core. Der Bonus-Stack ist in Arbeit: <code>hook-cooker</code>, <code>scope-creep-detector</code>, <code>retainer-health-check</code>, <code>closer-call-debrief</code>, <code>pattern-hunter</code>.</p>
       </div>
       <div class="faq-item">
-        <h3>What if the customization output is off?</h3>
-        <p>It happens. Iterate. Tell Claude what's wrong — "the brief is too long" / "I want section X added" / "voice is too formal" — and ask for a v2. The customization is a conversation, not a one-shot.</p>
+        <h3>Was, wenn der Customization-Output nicht passt?</h3>
+        <p>Kommt vor. Iterieren. Sag Claude, was nicht stimmt — „der Brief ist zu lang" / „ich will Sektion X dazu" / „Voice ist zu formal" — und bitte um v2. Die Customization ist ein Gespräch, kein One-Shot.</p>
       </div>
     </div>
   </div>
@@ -1416,11 +1365,11 @@
 <!-- ═══════════════ FINAL CTA ═══════════════ -->
 <section class="final-cta" id="download">
   <div class="container">
-    <h2>Get the pack.<br><span style="background: linear-gradient(135deg, #60A5FA 0%, #2563EB 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Ship same-day.</span></h2>
-    <p>7 skills. One ZIP. 5 minutes to install. 20 minutes to customize. Lifetime to compound.</p>
+    <h2>Hol dir das Pack.<br><span style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Ship same-day.</span></h2>
+    <p>7 Skills. Ein ZIP. 5 Minuten zum Installieren. 20 Minuten zum Anpassen. Lifetime zum Compounden.</p>
     <div class="cta-row">
       <a href="./dxr-claude-skills.zip" download class="btn btn-primary">
-        <span class="btn-icon">↓</span> Download all 7 skills · ZIP
+        <span class="btn-icon">↓</span> Alle 7 Skills laden · ZIP
       </a>
       <a href="https://digitalxresults.de" class="btn btn-ghost">
         DXR AI Sprint →
@@ -1436,7 +1385,7 @@
       <div class="footer-col">
         <h4>DXR Claude Skills</h4>
         <p class="footer-tagline">
-          The 7 Claude Skills that run our agency, packaged for yours. <strong>MIT License.</strong> Built by <a href="https://digitalxresults.de" style="color: var(--accent);">DXR</a> — AI Growth Partner for agencies in DACH.
+          Die 7 Claude Skills, die unsere Agentur am Laufen halten, gepackt für deine. <strong>MIT-Lizenz.</strong> Built by <a href="https://digitalxresults.de" style="color: var(--accent);">DXR</a> — AI Growth Partner für Agenturen in DACH.
         </p>
       </div>
       <div class="footer-col">
@@ -1452,18 +1401,17 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Resources</h4>
+        <h4>Ressourcen</h4>
         <ul>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="./dxr-claude-skills.zip" download>Download (ZIP)</a></li>
           <li><a href="https://digitalxresults.de">DXR AI Sprint</a></li>
-          <li><a href="#">Companion video (YouTube)</a></li>
           <li><a href="https://github.com/anthropics/skills">Anthropic Skills</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>MIT LICENSE · © 2026 DXR</p>
+      <p>MIT-LIZENZ · © 2026 DXR</p>
       <p>Built with Claude · Skills bauen Skills</p>
     </div>
   </div>

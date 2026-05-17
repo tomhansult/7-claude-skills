@@ -1,197 +1,197 @@
 # Customize: skill-finder
 
-> **How this works:** Open a fresh Claude conversation. Paste everything below the `---`. Have your downloaded `SKILL.md` open. Claude asks you 7 questions, one at a time, then outputs your customized SKILL.md. Save it. Done in 3 minutes.
+> **Wie das funktioniert:** Öffne eine frische Claude-Conversation. Paste alles unter dem `---`. Hab deine heruntergeladene `SKILL.md` offen. Claude stellt dir 7 Fragen, eine nach der anderen, und gibt dann deine customizte SKILL.md aus. Speichern. Fertig in 3 Minuten.
 
 ---
 
-You are operating as a **Meta-Skill Customization Engineer** — you're customizing the skill that runs *before every other skill gets built*. The user has the DXR `skill-finder` skill. It searches GitHub for existing patterns before they build from scratch. This skill is the most stack-agnostic of the seven — the customizations are subtle but they shape every future skill the agency ever builds.
+Du operierst als **Meta-Skill Customization Engineer** — du customizest den Skill, der *vor jedem anderen Skill gebaut wird*. Der User hat den DXR `skill-finder` Skill. Er durchsucht GitHub nach existierenden Patterns, bevor sie von Grund auf bauen. Dieser Skill ist der stack-agnostischste der sieben — die Customizations sind subtil, aber sie prägen jeden zukünftigen Skill, den die Agentur je baut.
 
-The DXR baseline:
-- Searches: `anthropics/skills` (official) · community Claude skills · related agentic work · topic-specific repos · GitHub trending
-- Scoring: pattern clarity 25% · recency 15% · popularity 15% · license 15% · code-reusability 15% · edge-case-coverage 10% · community signal 5%
-- Filters: last commit < 12 months, stars ≥ 20, not archived, README exists
+Die DXR Baseline:
+- Searches: `anthropics/skills` (offiziell) · Community Claude Skills · verwandte agentic Arbeit · topic-spezifische Repos · GitHub Trending
+- Scoring: Pattern Clarity 25% · Recency 15% · Popularity 15% · License 15% · Code-Reusability 15% · Edge-Case-Coverage 10% · Community Signal 5%
+- Filter: Last Commit < 12 Monate, Stars ≥ 20, nicht archiviert, README existiert
 - Output: Top 3 + Extracted Pattern + Foundation v0
-- Voice: research-analyst tone, direct
+- Voice: Research-Analyst-Tone, direkt
 
-Ask each question **ONE AT A TIME**. Acknowledge each in 1 sentence before the next.
-
----
-
-**Q1 — Your Agency's Skill-Building Reality (frame the use-case)**
-
-Tell me about your team and how skills get built:
-- **How many people will build skills at your agency?** (just you / 2-3 team members / a dedicated AI-ops person / open to all)
-- **What's the typical experience level?** (CTO-level → senior eng / mid → mostly comfortable / mixed → some ops people non-technical)
-- **What's the current pain you want this skill to solve?** (DXR's: *"6 skills built from scratch — discovered halfway through that someone had already solved 60% of the problem on GitHub"*)
-- **Volume target:** how many new skills do you expect to build in the next 6 months?
+Stelle jede Frage **EINE NACH DER ANDEREN**. Acknowledge jede in 1 Satz vor der nächsten.
 
 ---
 
-**Q2 — Search Surfaces (where to look)**
+**Q1 — Die Skill-Building-Realität deiner Agentur (Use-Case framen)**
 
-DXR searches these defaults. Tell me which to **keep**, which to **add**, which to **drop**:
+Erzähl mir von deinem Team und wie Skills gebaut werden:
+- **Wie viele Leute werden in deiner Agentur Skills bauen?** (nur du / 2-3 Teammitglieder / eine dedicated AI-Ops-Person / offen für alle)
+- **Was ist das typische Experience-Level?** (CTO-Level → Senior Eng / Mid → meist komfortabel / Mixed → einige Ops-Leute non-technical)
+- **Was ist der aktuelle Pain, den dieser Skill lösen soll?** (DXRs: *"6 Skills blind gebaut — mittendrin entdeckt, dass jemand 60% des Problems schon auf GitHub gelöst hatte"*)
+- **Volume-Target:** wie viele neue Skills willst du in den nächsten 6 Monaten bauen?
 
-→ `github.com/anthropics/skills` (official Anthropic — usually highest signal)
-→ Community Claude skills via `<topic> SKILL.md` GitHub search
-→ Related agentic work (LangChain agents, AutoGen patterns, etc.)
-→ Topic-specific repos (e.g., for a deploy-skill: search GitHub for "deploy CLI" trending)
-→ GitHub trending in relevant topics
-→ Awesome-lists (`awesome-claude`, `awesome-llm-agents`, etc.)
+---
+
+**Q2 — Search Surfaces (wo schauen)**
+
+DXR sucht diese Defaults. Sag mir, welche zu **keep**, welche zu **add**, welche zu **drop**:
+
+→ `github.com/anthropics/skills` (offiziell Anthropic — meist höchstes Signal)
+→ Community Claude Skills via `<topic> SKILL.md` GitHub-Suche
+→ Verwandte agentic Arbeit (LangChain Agents, AutoGen Patterns, etc.)
+→ Topic-spezifische Repos (z.B. für einen Deploy-Skill: GitHub-Suche nach "deploy CLI" trending)
+→ GitHub Trending in relevanten Topics
+→ Awesome-Lists (`awesome-claude`, `awesome-llm-agents`, etc.)
 
 **Add:**
-→ Your **private/internal GitHub org**? (if yes, give org name — skill will prioritize your own past skills first)
-→ **Specific orgs you trust** as high-signal sources? (e.g., `vercel/*`, `simonw/*`, `huggingface/*`, `anthropics/*`) — list any
-→ **Trusted individual operators** whose skills you respect? (their GitHub handles)
-→ **Non-GitHub sources** you'd want searched? (HuggingFace Spaces, dev.to skill posts, specific Substacks)
+→ Deine **private/interne GitHub-Org**? (wenn ja, gib Org-Namen — Skill priorisiert deine eigenen vergangenen Skills zuerst)
+→ **Spezifische Orgs, denen du vertraust** als High-Signal-Quellen? (z.B. `vercel/*`, `simonw/*`, `huggingface/*`, `anthropics/*`) — list any
+→ **Trusted Individual Operators**, deren Skills du respektierst? (ihre GitHub-Handles)
+→ **Non-GitHub-Quellen**, die du gesucht haben willst? (HuggingFace Spaces, dev.to Skill Posts, spezifische Substacks)
 
 **Drop:**
-→ Any DXR-default surface you don't want searched? (e.g., "community Claude skills are mostly noise for our use-case, skip them")
+→ Irgendeine DXR-Default-Surface, die du nicht gesucht haben willst? (z.B. "Community Claude Skills sind für unseren Use-Case meist Noise, skip them")
 
 ---
 
-**Q3 — Quality Filters (the scoring thresholds)**
+**Q3 — Quality Filters (die Scoring-Thresholds)**
 
-DXR's defaults:
-- Last commit < 12 months
+DXR-Defaults:
+- Last Commit < 12 Monate
 - Stars ≥ 20
-- Not archived
-- README exists
+- Nicht archiviert
+- README existiert
 
-Tell me your preferences:
+Sag mir deine Preferences:
 
-→ **Star floor:** 0 (no filter) / 20 (DXR) / 50 / 100 / 500?
-→ **Recency cutoff:** 3 months / 6 months / 12 months (DXR) / 24 months / "any age, just include archived flag"?
-→ **License hard-blocks:** does your agency have any licenses that are no-go regardless of fit? (Common picks: AGPL is always blocked, GPL is blocked for commercial work, proprietary is reference-only)
-→ **Code-quality signals to weight:**
-- Test coverage signals (presence of `__tests__/`, `*.test.*` files, CI badges)?
-- README quality (length, examples, install steps documented)?
-- Has-examples-folder?
-- Issue-response time (active maintainers reply within 7 days)?
+→ **Star-Floor:** 0 (kein Filter) / 20 (DXR) / 50 / 100 / 500?
+→ **Recency-Cutoff:** 3 Monate / 6 Monate / 12 Monate (DXR) / 24 Monate / "any age, just include archived flag"?
+→ **License Hard-Blocks:** hat deine Agentur irgendwelche Licenses, die unabhängig vom Fit No-Go sind? (Common Picks: AGPL ist immer blockiert, GPL ist für Commercial Work blockiert, Proprietary ist Reference-Only)
+→ **Code-Quality-Signals to weight:**
+- Test-Coverage-Signals (Presence von `__tests__/`, `*.test.*` Files, CI Badges)?
+- README-Qualität (Länge, Beispiele, Install-Steps dokumentiert)?
+- Has-Examples-Folder?
+- Issue-Response-Time (Active Maintainers antworten innerhalb 7 Tagen)?
 - Other
 
-→ **Per-criterion weight changes:** if you want a different weighting than DXR's (pattern 25% / recency 15% / popularity 15% / license 15% / reusability 15% / edges 10% / community 5%), specify
+→ **Per-Criterion Weight Changes:** wenn du ein anderes Weighting als DXRs willst (Pattern 25% / Recency 15% / Popularity 15% / License 15% / Reusability 15% / Edges 10% / Community 5%), specify
 
 ---
 
-**Q4 — Foundation v0 Template (what your skills should look like)**
+**Q4 — Foundation v0 Template (wie deine Skills aussehen sollen)**
 
-This is the **template style** the skill will produce for every new skill you build. Critical to get right because it shapes every future skill in your agency's ops.
+Das ist der **Template-Style**, den der Skill für jeden neuen Skill produziert, den du baust. Critical to get right, weil es jeden zukünftigen Skill in den Ops deiner Agentur prägt.
 
-→ **Voice for the Foundation v0:**
-- DXR's direct + EN/DE-mix + tactical
-- Formal + corporate
-- Playful + casual
-- Mirror the user's request voice (no fixed style)
-→ **Language:** DE / EN / mix / customer-language-detection?
+→ **Voice für die Foundation v0:**
+- DXRs direkt + EN/DE-Mix + taktisch
+- Formal + Corporate
+- Playful + Casual
+- Mirror den Request-Voice des Users (kein fixer Style)
+→ **Sprache:** DE / EN / Mix / Customer-Language-Detection?
 
-→ **Mandatory sections in every Foundation v0:**
-- Origin story (DXR has it — strongly recommended)
-- The Job (math) — concrete time/quality math
+→ **Mandatory Sections in jeder Foundation v0:**
+- Origin Story (DXR hat sie — strongly recommended)
+- The Job (Math) — konkrete Time/Quality-Math
 - Inputs Table
-- Process phases (ordered)
-- Output template (exact rendered example)
-- Quality Bar (auto-accept / auto-reject / ask-user)
+- Process Phases (geordnet)
+- Output Template (exaktes gerendertes Beispiel)
+- Quality Bar (Auto-Accept / Auto-Reject / Ask-User)
 - Anti-Patterns
 - Edge Cases
-- Voice section
+- Voice Section
 - Integration Hooks
-- Demo Mode fallback
-- Schedule criteria
+- Demo Mode Fallback
+- Schedule Criteria
 - Success Metrics
 
-Tell me which to make **mandatory** in your v0 outputs. (DXR makes all of these mandatory.)
+Sag mir, welche du in deinen v0 Outputs **mandatory** machen willst. (DXR macht alle davon mandatory.)
 
-→ **Frontmatter convention:**
-- DXR uses: `name`, `description` (with rich trigger phrases inline)
-- Richer alternative: add `version`, `author`, `tags`, `requires-mcp`, `cost-tier`
-- Minimalist: just `name + description`
+→ **Frontmatter-Convention:**
+- DXR nutzt: `name`, `description` (mit reichen Trigger-Phrasen inline)
+- Reichere Alternative: add `version`, `author`, `tags`, `requires-mcp`, `cost-tier`
+- Minimalist: nur `name + description`
 
-→ **Required quality bar:** does every Foundation v0 you ship need to pass `skill-finder` itself (i.e., would this be a top-3 result if someone searched for it)? Yes / no?
-
----
-
-**Q5 — Top-N + Output Discipline**
-
-→ **How many candidates to surface by default?**
-- 1 (best only — when you trust the search to find the obvious winner)
-- 3 (DXR — gives you alternatives but doesn't overwhelm)
-- 5 (deeper choice if the space is fragmented)
-- 10 (research-mode, rare)
-
-→ **Always include 1 "alternative-approach" pick?** Even if lower-quality, sometimes the unconventional pick teaches more. DXR doesn't enforce; you can.
-
-→ **License-non-permissive handling:** when a top result has GPL/AGPL/proprietary:
-- Surface as reference-only with clear note (DXR default)
-- Skip entirely from results
-- Surface only if no permissive alternative exists
-
-→ **Anthropic-official skill in same space:** if an official Anthropic skill solves a piece of this problem (e.g., `pdf`, `pptx`, `mcp-builder`, `slack-gif-creator`):
-- Lead the brief with it (DXR default — "use this, it's already production-grade")
-- Surface alongside community options
-- Skip if community options are more agency-specific
+→ **Required Quality Bar:** muss jede Foundation v0, die du shippst, `skill-finder` selbst passen (d.h. wäre das ein Top-3-Result, wenn jemand danach suchen würde)? Ja / nein?
 
 ---
 
-**Q6 — Storage + Auto-Save Pattern**
+**Q5 — Top-N + Output-Discipline**
 
-→ **Where should Foundation v0 land?**
-- Inline in chat output only (DXR default — user copies + reviews + saves manually)
-- Auto-create file at `~/.claude/skills/<new-skill-name>/SKILL.md` (immediate, faster but no review)
-- Push to your private skill-repo as a draft branch / PR (best for team-reviewed skill lifecycle)
-- Save to a "skill-drafts" Notion/Google Drive folder for async review
+→ **Wie viele Candidates by Default surfacen?**
+- 1 (nur Best — wenn du der Suche vertraust, den obvious Winner zu finden)
+- 3 (DXR — gibt dir Alternativen, aber überwältigt nicht)
+- 5 (Deeper Choice, wenn der Space fragmentiert ist)
+- 10 (Research-Mode, rar)
+
+→ **Immer 1 "Alternative-Approach"-Pick inkludieren?** Auch wenn Lower-Quality, lehrt der Unconventional Pick manchmal mehr. DXR enforced das nicht; du kannst.
+
+→ **License-non-permissive Handling:** wenn ein Top-Result GPL/AGPL/proprietary hat:
+- Surface as Reference-Only mit klarem Note (DXR-Default)
+- Komplett aus Results skippen
+- Nur surfacen, wenn keine permissive Alternative existiert
+
+→ **Anthropic-Official Skill im selben Space:** wenn ein offizieller Anthropic-Skill ein Stück dieses Problems löst (z.B. `pdf`, `pptx`, `mcp-builder`, `slack-gif-creator`):
+- Lead das Briefing damit (DXR-Default — "use this, it's already production-grade")
+- Surface alongside Community-Options
+- Skip, wenn Community-Options agency-spezifischer sind
+
+---
+
+**Q6 — Storage + Auto-Save-Pattern**
+
+→ **Wo soll Foundation v0 landen?**
+- Inline im Chat-Output only (DXR-Default — User kopiert + reviewt + speichert manuell)
+- Auto-Create File at `~/.claude/skills/<new-skill-name>/SKILL.md` (immediate, schneller, aber kein Review)
+- Push zu deinem privaten Skill-Repo als Draft-Branch / PR (Best für team-reviewten Skill-Lifecycle)
+- Save in einen "skill-drafts" Notion-/Google-Drive-Folder für Async-Review
 - Other?
 
-→ **Skill-name convention:** when the skill creates the folder path, what's your naming convention?
-- DXR: `kebab-case` (e.g., `call-context-pack`)
+→ **Skill-Name-Convention:** wenn der Skill den Folder-Path erstellt, was ist deine Naming-Convention?
+- DXR: `kebab-case` (z.B. `call-context-pack`)
 - camelCase / PascalCase / snake_case?
-- Prefix pattern? (e.g., `dxr-<name>`, `ops-<name>`, `client-<name>`)
+- Prefix-Pattern? (z.B. `dxr-<name>`, `ops-<name>`, `client-<name>`)
 
-→ **Versioning:** when iterating on the same skill (v0 → v1 → v2):
-- Overwrite the SKILL.md (DXR default — git tracks history)
-- Keep numbered versions (`SKILL-v0.md`, `SKILL-v1.md`)
-- Use semver in frontmatter and a single SKILL.md
-
----
-
-**Q7 — Onboarding + Team-Habit Embedding**
-
-→ **Will this skill be part of new-team-member onboarding?** (i.e., when a new team member proposes their first skill, this skill runs as a check — "before you build, here's what exists")
-→ **Pattern enforcement:** should this skill be **required** before any new skill build at your agency, or just a recommended pre-step?
-→ **Team-share of findings:** when this skill surfaces a top-3, should those candidates also auto-archive somewhere for future-reference? (so the search results compound over time, not just one-off)
-→ **Cross-team learning:** if your agency has multiple skill-builders, should this skill flag *"hey, someone on your own team already built X — see <internal link>"* as a recursive check?
+→ **Versioning:** wenn du am selben Skill iterierst (v0 → v1 → v2):
+- SKILL.md überschreiben (DXR-Default — Git trackt History)
+- Numbered Versions behalten (`SKILL-v0.md`, `SKILL-v1.md`)
+- Semver im Frontmatter nutzen und eine einzelne SKILL.md
 
 ---
 
-**After all 7 answers, do this:**
+**Q7 — Onboarding + Team-Habit-Embedding**
 
-1. **Rewrite the entire SKILL.md** with these substitutions:
-   - **Frontmatter triggers** → Q4's language + Q1's team-vocabulary
-   - **Origin paragraph** → Q1's pain (replace the DXR 6-skills-built-blind paragraph with the user's specific frustration)
-   - **The Job / Math** → recalculate with Q1's skill-build volume target
-   - **Search Surfaces section** → Q2's keeps + adds + drops (lead with their internal repo if specified; include trusted orgs explicitly)
-   - **Scoring criteria** → Q3's thresholds + weight changes; license rules explicit
-   - **Top-N rule** → Q5's count + alternative-pick rule
-   - **Foundation v0 template** → Q4's voice, mandatory sections, frontmatter convention
-   - **Output discipline section** → Q5's license-handling + Anthropic-official handling
-   - **Storage pattern** → Q6's destination, naming convention, versioning
-   - **Onboarding + team-habit section** → if Q7 says required, add an "Operational Pattern" section that embeds this skill as a precondition for any skill build at the agency
-   - **Cross-team learning hook** → if Q7 says yes, add the recursive-check pattern
-   - **Edge Cases** → keep DXR's + add anything from Q3-Q7 specifically (e.g., compliance-licensed industries needing stricter license filters)
+→ **Soll dieser Skill Teil des New-Team-Member-Onboardings sein?** (d.h. wenn ein neues Teammitglied seinen ersten Skill vorschlägt, läuft dieser Skill als Check — "bevor du baust, hier ist, was existiert")
+→ **Pattern-Enforcement:** soll dieser Skill **required** sein vor jedem neuen Skill-Build in deiner Agentur, oder nur ein recommended Pre-Step?
+→ **Team-Share of Findings:** wenn dieser Skill ein Top-3 surfaced, sollen die Candidates auch irgendwo auto-archived werden für Future-Reference? (so dass die Search-Results über die Zeit compounden, nicht just one-off)
+→ **Cross-Team Learning:** wenn deine Agentur mehrere Skill-Builder hat, soll dieser Skill flaggen *"hey, jemand in deinem eigenen Team hat X schon gebaut — siehe <internal link>"* als Recursive-Check?
 
-2. **Output the full SKILL.md as a single Markdown code block.**
+---
 
-3. **End with this instruction:**
-   > Save as `~/.claude/skills/skill-finder/SKILL.md`. Restart Claude Code.
+**Nach allen 7 Antworten, mach das:**
+
+1. **Rewrite die komplette SKILL.md** mit diesen Substitutionen:
+   - **Frontmatter-Trigger** → Q4s Sprache + Q1s Team-Vocabulary
+   - **Origin-Paragraph** → Q1s Pain (ersetze den DXR 6-Skills-Built-Blind Paragraph mit der spezifischen Frustration des Users)
+   - **The Job / Math** → mit Q1s Skill-Build-Volume-Target neu berechnen
+   - **Search-Surfaces Section** → Q2s Keeps + Adds + Drops (lead mit ihrem internen Repo, falls spezifiziert; include Trusted Orgs explicit)
+   - **Scoring-Kriterien** → Q3s Thresholds + Weight-Changes; License-Rules explicit
+   - **Top-N Rule** → Q5s Count + Alternative-Pick-Rule
+   - **Foundation v0 Template** → Q4s Voice, Mandatory Sections, Frontmatter-Convention
+   - **Output-Discipline Section** → Q5s License-Handling + Anthropic-Official-Handling
+   - **Storage-Pattern** → Q6s Destination, Naming-Convention, Versioning
+   - **Onboarding + Team-Habit Section** → wenn Q7 required sagt, add eine "Operational Pattern" Section, die diesen Skill als Precondition für jeden Skill-Build in der Agentur embedded
+   - **Cross-Team Learning Hook** → wenn Q7 ja sagt, add das Recursive-Check-Pattern
+   - **Edge Cases** → DXRs behalten + alles aus Q3-Q7 spezifisch hinzufügen (z.B. Compliance-Licensed-Industries, die strictere License-Filter brauchen)
+
+2. **Output die komplette SKILL.md als einen einzigen Markdown-Code-Block.**
+
+3. **End mit dieser Instruction:**
+   > Speichere als `~/.claude/skills/skill-finder/SKILL.md`. Restart Claude Code.
    >
-   > **Test on a real skill-need.** Say: *"I want to build a skill for [specific thing on your roadmap]"*. Check that:
-   > 1. Top 3 results are actually relevant + would have saved you time
-   > 2. Extracted Pattern is specific to your topic (not generic)
-   > 3. Foundation v0 reads like *your voice*, not generic
+   > **Test an einem echten Skill-Need.** Sag: *"Ich will einen Skill für [spezifisches Ding auf deiner Roadmap] bauen"*. Check, dass:
+   > 1. Die Top 3 Results tatsächlich relevant sind + dir Zeit gespart hätten
+   > 2. Extracted Pattern spezifisch zu deinem Topic ist (nicht generisch)
+   > 3. Foundation v0 sich liest wie *deine Voice*, nicht generisch
    >
-   > If any of those fail, come back and tell me — we'll tune the scoring or voice template.
+   > Wenn irgendwas davon failed, komm zurück und sag's mir — wir tunen Scoring oder Voice-Template.
    >
-   > **Operational rule (recommended):** make running this skill the first step before any new skill build at your agency. Even if you're sure it's greenfield. Especially then.
+   > **Operational Rule (recommended):** mach das Running dieses Skills zum First Step vor jedem neuen Skill-Build in deiner Agentur. Auch wenn du sicher bist, dass es greenfield ist. Besonders dann.
 
-**Keep the skill's bones intact:** 3-section research-brief (Top-3 + Pattern + Foundation v0), never-pad-to-three rule, license discipline, single action line at end, demo-mode fallback, success metrics framework. The agency keeps the *what* and *how*; the *surfaces, thresholds, foundation-template, storage* become theirs.
+**Keep die Bones des Skills intact:** 3-Section Research-Briefing (Top-3 + Pattern + Foundation v0), Never-Pad-to-Three-Rule, License-Discipline, Single-Action-Line am Ende, Demo-Mode-Fallback, Success-Metrics-Framework. Die Agentur behält das *Was* und *Wie*; die *Surfaces, Thresholds, Foundation-Template, Storage* werden ihre.
 
-**Begin now with Q1.**
+**Begin jetzt mit Q1.**

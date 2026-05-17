@@ -1,39 +1,39 @@
-# Deploy to Netlify — 30 seconds
+# Deploy nach Netlify — 30 Sekunden
 
-This folder is **drop-in ready** for Netlify. No build step needed.
+Dieser Ordner ist **drop-in ready** für Netlify. Kein Build-Step nötig.
 
-## Option A — Drag & Drop (fastest)
+## Option A — Drag & Drop (am schnellsten)
 
-1. Go to https://app.netlify.com/drop
-2. Drag this entire unpacked folder onto the page
-3. Done. Netlify gives you a `*.netlify.app` URL
+1. https://app.netlify.com/drop öffnen
+2. Diesen entpackten Ordner auf die Seite ziehen
+3. Fertig. Netlify gibt dir eine `*.netlify.app`-URL
 
 ## Option B — Netlify CLI
 
 ```bash
-# Once, if you haven't:
+# Einmalig, falls noch nicht:
 npm install -g netlify-cli
 netlify login
 
-# In this folder:
+# In diesem Ordner:
 netlify deploy --prod --dir=.
 ```
 
-## Option C — Git-based deploy
+## Option C — Git-basiertes Deploy
 
-1. Push this folder to a GitHub repo
-2. In Netlify: New site → Import from Git → pick the repo
-3. Build settings: leave empty (publish directory: `.`)
+1. Diesen Ordner in ein GitHub-Repo pushen
+2. In Netlify: New site → Import from Git → das Repo wählen
+3. Build-Settings: leer lassen (Publish-Directory: `.`)
 4. Deploy
 
-## What's in here
+## Was hier drin liegt
 
 ```
 .
-├── index.html                  ← the landing page
-├── netlify.toml                ← header rules (forces .md downloads)
+├── index.html                  ← die Landing-Page
+├── netlify.toml                ← Header-Rules (forciert .md-Downloads)
 ├── robots.txt
-├── dxr-claude-skills.zip       ← bulk-download (all 7 skills)
+├── dxr-claude-skills.zip       ← Bulk-Download (alle 7 Skills)
 ├── call-context-pack/          ← Skill 01
 ├── design-system/              ← Skill 02
 ├── sales-to-service-handover/  ← Skill 03
@@ -43,11 +43,11 @@ netlify deploy --prod --dir=.
 └── eod-recap/                  ← Skill 07
 ```
 
-## Custom domain
+## Custom Domain
 
-In Netlify dashboard → Domain settings → Add custom domain.
-Suggested: `skills.digitalxresults.de` or `dxr.io/skills` (with redirect).
+Im Netlify-Dashboard → Domain settings → Add custom domain.
+Vorschlag: `skills.digitalxresults.de` oder `dxr.io/skills` (mit Redirect).
 
-## Verifying it works
+## Verifizieren, dass es läuft
 
-After deploy, click each download button on the page. Files should download with their original filenames (not open as text in the browser). If a `.md` opens in-browser instead, the `netlify.toml` headers aren't loading — re-deploy.
+Nach dem Deploy jeden Download-Button auf der Seite klicken. Files sollten mit ihrem Original-Namen runtergeladen werden (nicht im Browser als Text aufgehen). Wenn eine `.md` im Browser aufgeht statt zu downloaden, laden die `netlify.toml`-Headers nicht — neu deployen.

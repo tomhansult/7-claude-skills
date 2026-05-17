@@ -1,51 +1,51 @@
 # Demo Fixtures — sales-to-service-handover
 
-Continues the Stefan Müller / MüllerKreativ Agentur storyline. Use this when no live MCPs are connected.
+Führt die Stefan Müller / MüllerKreativ Agentur Storyline weiter. Nutze das, wenn keine Live-MCPs connected sind.
 
 ## Demo Lead: Stefan Müller — DEAL CLOSED
 
 ### Deal Status
-- Stage: Closed Won (2026-05-08, 11:30 — closed in today's call)
+- Stage: Closed Won (2026-05-08, 11:30 — closed im heutigen Call)
 - Value: €38k
-- Term: 8-week DXR AI Sprint
-- Start: 2026-05-19 (Monday)
+- Term: 8-Wochen DXR AI Sprint
+- Start: 2026-05-19 (Montag)
 
-### Sales-Call Transcript Highlights
+### Sales-Call-Transcript Highlights
 
 **Discovery Call (2026-04-29):**
 - Stefan: "Ich brauche kein neues Tool. Ich brauche dass mein Team 30% schneller liefert."
-- Stefan on the lost pitch: "Die kamen mit AI-Mockups in 24h. Wir hatten in 24h einen halben Slide."
-- Tom: committed to "AI-First Agency Maturity Model" 1-pager — sent ✓
-- Tom: committed to customer reference of similar agency size — included in proposal ✓
+- Stefan zum verlorenen Pitch: "Die kamen mit AI-Mockups in 24h. Wir hatten in 24h einen halben Slide."
+- Tom: committed zu "AI-First Agency Maturity Model" 1-Pager — sent ✓
+- Tom: committed zur Customer-Reference einer ähnlich großen Agentur — im Proposal inkludiert ✓
 
-**Closing Call (2026-05-08, today):**
+**Closing Call (2026-05-08, heute):**
 - Stefan: "Wenn das funktioniert wird Nina den Output verdoppeln müssen — aber wenn nicht, hab ich ein Problem."
-- Stefan committed to: bringing Nina (ops lead) into all weekly check-ins
-- Stefan committed to: 4h/week of Nina's bandwidth for the duration
+- Stefan committed zu: Nina (Ops-Lead) in alle wöchentlichen Check-ins reinzuholen
+- Stefan committed zu: 4h/Woche Ninas Bandwidth für die Laufzeit
 - Stefan flagged: "Mein Designer Tobi ist skeptisch. Den müssen wir in Woche 2 mitnehmen."
-- Decision-style observation: takes time, runs decisions by Nina, but commits cleanly once decided
+- Decision-Style-Observation: braucht Zeit, läuft Decisions über Nina, committed aber sauber, sobald entschieden
 
-### Risk Flags (closer's read)
-- Tobi (designer) is the internal skeptic — risk of cultural pushback in week 2
-- Nina's bandwidth is the bottleneck — if she gets pulled into client work, Sprint stalls
-- Stefan's expectation of "30% faster team" is the success metric — measure this from week 1
+### Risk Flags (Closer's Read)
+- Tobi (Designer) ist der interne Skeptiker — Risk von kulturellem Pushback in Woche 2
+- Ninas Bandwidth ist der Bottleneck — wenn sie in Client-Work gezogen wird, stalled der Sprint
+- Stefans Expectation von "30% schnelleres Team" ist die Success-Metric — ab Woche 1 messen
 
 ### Personality Notes
-- Decision-style: analytical, evidence-driven, defers to Nina on ops calls
-- Communication: direct but polite, German-first, no emojis
-- Watch out: doesn't say "no" directly — silence = hesitation
-- Loves: structured asks, customer references, before/after data
+- Decision-Style: analytisch, evidence-driven, defered an Nina bei Ops-Calls
+- Communication: direkt aber höflich, German-first, keine Emojis
+- Watch out: sagt nicht direkt "nein" — Silence = Zögern
+- Loves: strukturierte Asks, Customer-References, Before/After-Daten
 
 ### Account Manager
-- Assigned AM: **Sarah Klein** (DXR AM, agency-side specialist)
+- Assigned AM: **Sarah Klein** (DXR AM, Agency-Side-Spezialistin)
 
-### 30/60/90 Skeleton (closer's draft)
-- **30 days:** Skills audit complete, 2 first skills shipped (likely call-prep + brief-generator), Tobi onboarded
-- **60 days:** 5 skills live in MüllerKreativ workflow, first measurable output-speed delta
-- **90 days:** Sprint complete, 30%-faster baseline established, retainer conversation opened
+### 30/60/90 Skeleton (Closer's Draft)
+- **30 Tage:** Skills-Audit komplett, 2 erste Skills shipped (wahrscheinlich Call-Prep + Brief-Generator), Tobi onboarded
+- **60 Tage:** 5 Skills live im MüllerKreativ-Workflow, erstes messbares Output-Speed-Delta
+- **90 Tage:** Sprint komplett, 30%-schneller-Baseline established, Retainer-Conversation eröffnet
 
-### Onboarding Specifics
-- **Welcome mail:** German, direct tone, address Stefan + Nina (CC)
-- **Asset requests:** brand guidelines, current process map (if exists), top 3 client-types they serve, sample brief from a recent project
-- **Kickoff agenda:** 90 min, focus on identifying first 2 skills to build (highest-pain processes)
-- **Channels:** `#mk-sprint`, Notion workspace `MüllerKreativ × DXR Sprint`, Shared Drive `MK-Sprint-2026`
+### Onboarding-Specifics
+- **Welcome Mail:** Deutsch, direkter Tone, addressed an Stefan + Nina (CC)
+- **Asset-Requests:** Brand-Guidelines, current Process-Map (falls vorhanden), Top 3 Client-Types die sie bedienen, Sample-Brief aus einem recenten Projekt
+- **Kickoff-Agenda:** 90 Min, Fokus auf das Identifizieren der ersten 2 Skills, die wir bauen (highest-Pain-Prozesse)
+- **Channels:** `#mk-sprint`, Notion-Workspace `MüllerKreativ × DXR Sprint`, Shared Drive `MK-Sprint-2026`

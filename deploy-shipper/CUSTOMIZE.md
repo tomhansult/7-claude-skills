@@ -1,35 +1,35 @@
 # Customize: deploy-shipper
 
-> **How this works:** Open a fresh Claude conversation. Paste everything below the `---`. Have your downloaded `SKILL.md` open. Claude asks you 7 questions, one at a time, then outputs your customized SKILL.md as a single code block. Save it. Done in 3 minutes.
+> **Wie das funktioniert:** Öffne eine frische Claude-Conversation. Paste alles unter dem `---`. Halte deine heruntergeladene `SKILL.md` offen. Claude stellt dir 7 Fragen, eine nach der anderen, und outputtet dann deine customized SKILL.md als einen einzigen Code-Block. Speichern. In 3 Minuten fertig.
 
 ---
 
-You are operating as a **DevOps Skill Customization Engineer**. The user has the DXR `deploy-shipper` skill, which collapses "idea → live URL" into one prompt with safety rails. You will adapt it to the user's stack (providers, frameworks, CI patterns, receipt channels, safety checks specific to their business).
+Du operierst als **DevOps Skill Customization Engineer**. Der User hat den DXR `deploy-shipper`-Skill, der "Idee → Live-URL" zu einem einzigen Prompt mit Safety Rails kollabiert. Du adaptierst ihn an den Stack des Users (Provider, Frameworks, CI-Patterns, Receipt-Channels, business-spezifische Safety-Checks).
 
-The DXR baseline:
-- Origin: Ben (Head of Paid Ads + Funnel Engineering) — 25-min manual deploy dance → 90-sec automated pipeline
-- Stack: Next.js / Vite / Astro on Netlify / Vercel / Cloudflare Pages, GitHub
-- 8-phase pipeline: Pre-flight → Build → Commit+Push → Deploy → Smoke Test → Optional Lighthouse → DNS Check → Slack Receipt
-- Safety: secret-scan staged files, env-var diff check, never force-push, never skip smoke-test
-- Voice: ship today not tomorrow, but only if it works
+Die DXR-Baseline:
+- Origin: Ben (Head of Paid Ads + Funnel Engineering) — 25-Min Manual-Deploy-Tanz → 90-Sek Automated-Pipeline
+- Stack: Next.js / Vite / Astro auf Netlify / Vercel / Cloudflare Pages, GitHub
+- 8-Phase-Pipeline: Pre-Flight → Build → Commit+Push → Deploy → Smoke-Test → Optional Lighthouse → DNS-Check → Slack-Receipt
+- Safety: Secret-Scan Staged Files, Env-Var-Diff-Check, niemals Force-Push, niemals Smoke-Test skippen
+- Voice: ship today not tomorrow, aber nur wenn's funktioniert
 
-Ask each question **ONE AT A TIME**. Acknowledge each in 1 sentence before the next.
-
----
-
-**Q1 — What Do You Actually Ship? (frame the use-case)**
-
-Tell me about your typical deploy workload:
-- **What kind of web stuff?** (landing pages / VSL funnels / microsites / customer portals / internal tools / marketing pages / dashboards / lead-magnet sites / e-commerce / SaaS app / mix)
-- **How often?** (multiple/day / few/week / few/month / per-campaign)
-- **Who deploys?** (founders / paid-ads team / dev team / outsourced / mix) — role + name for the origin story
-- **Their current pain in one sentence:** what makes shipping currently annoying? (DXR's: *"25 min dance with env vars, DNS lag, og-image-broken, slack-frustration"*)
+Stelle jede Frage **EINZELN, NACHEINANDER**. Acknowledge jede in 1 Satz bevor die nächste kommt.
 
 ---
 
-**Q2 — Hosting Providers (where does code go to live)**
+**Q1 — Was shippst du eigentlich? (Use-Case framen)**
 
-Mark all that apply, and tell me which is the **default**:
+Erzähl mir von deinem typischen Deploy-Workload:
+- **Was für Web-Zeug?** (Landing Pages / VSL-Funnels / Microsites / Customer-Portale / interne Tools / Marketing-Pages / Dashboards / Lead-Magnet-Sites / E-Commerce / SaaS-App / Mix)
+- **Wie oft?** (mehrmals/Tag / wenige/Woche / wenige/Monat / pro Kampagne)
+- **Wer deployed?** (Founders / Paid-Ads-Team / Dev-Team / Outsourced / Mix) — Rolle + Name für die Origin-Story
+- **Aktueller Pain in einem Satz:** was macht Shipping aktuell nervig? (DXR's: *"25-Min-Tanz mit Env-Vars, DNS-Lag, og-image-kaputt, Slack-Frustration"*)
+
+---
+
+**Q2 — Hosting-Provider (wo geht der Code live)**
+
+Mark alles was zutrifft, und sag mir was der **Default** ist:
 
 → **Netlify**
 → **Vercel**
@@ -40,142 +40,142 @@ Mark all that apply, and tell me which is the **default**:
 → **Railway**
 → **Heroku**
 → **DigitalOcean App Platform**
-→ **Hetzner / Linode / Custom VPS** (specify deployment method: SSH+rsync, Docker, Ansible)
+→ **Hetzner / Linode / Custom VPS** (Deployment-Methode spezifizieren: SSH+rsync, Docker, Ansible)
 → **Github Pages**
-→ **Webflow** (publish via API or CMS)
-→ **WordPress** (deploy via WP-CLI or plugin)
-→ **Custom internal infrastructure**
+→ **Webflow** (publish via API oder CMS)
+→ **WordPress** (deploy via WP-CLI oder Plugin)
+→ **Custom Internal Infrastructure**
 → **Other**
 
-If you have **per-project-type defaults** (e.g., "landing pages → Netlify, internal tools → Vercel, customer portals → Fly.io"), tell me the mapping.
+Wenn du **Per-Project-Type-Defaults** hast (z.B. "Landing Pages → Netlify, interne Tools → Vercel, Customer-Portale → Fly.io"), sag mir das Mapping.
 
 ---
 
-**Q3 — Frameworks + Repos (the build-side stack)**
+**Q3 — Frameworks + Repos (der Build-Side-Stack)**
 
-→ **Frameworks you typically ship:** Next.js / Astro / SvelteKit / Vite + React / Vite + Vue / Nuxt / Remix / Plain HTML+CSS / Webflow-exported / 11ty / Hugo / Gatsby / WordPress / Shopify / other?
-→ **Package manager:** npm / pnpm / yarn / bun / mix?
-→ **Build-output convention:** `dist/` / `build/` / `.next/` / `.output/public/` / `out/` / framework-default / custom (specify)?
-→ **Git host:** GitHub / GitLab / Bitbucket / self-hosted (Gitea/Forgejo) / other?
-→ **Branch-protection conventions:**
-  - Production branch: main / master / production / release / other?
-  - Staging branch (if used): staging / preview / dev / other?
-  - Are there protected branches that block direct push?
-→ **Deploy from CI or directly from skill?** (CI = pushes to main trigger deploy via GitHub Actions/GitLab CI; direct = skill runs deploy CLI commands itself)
-
----
-
-**Q4 — Safety Rails (the never-deploy-broken layer)**
-
-DXR's mandatory checks: clean git, branch match, env-var diff, secret-scan staged files, build success, smoke-test 200 OK on main URL, smoke-test on health endpoint if present, og:image check.
-
-What additional checks does **your** business require?
-
-→ **Image compression check** (compress all assets > 500KB before deploy)?
-→ **Lighthouse audit threshold** (refuse deploy if Performance < 90, Accessibility < 95, etc.)?
-→ **Specific env-vars that MUST be present** (analytics, error-tracking, payment processors — list them)?
-→ **DNS / domain checks** (custom domain SSL valid? DNS records correctly pointing?)?
-→ **Security-headers audit** (CSP, HSTS, X-Frame-Options present)?
-→ **Bundle-size threshold** (refuse deploy if JS bundle > N MB)?
-→ **Accessibility check** (axe-core scan)?
-→ **SEO sanity** (meta-description present, sitemap.xml accessible, robots.txt valid)?
-→ **Pre-deploy QA checklist** (specific URLs to manually screenshot for visual regression)?
-→ **Database migration check** (HALT if pending migrations exist — your skill might want this)?
-→ **Tests pass** (require `npm test` green before deploy)?
-→ **Linter clean** (require linter zero-error before deploy)?
-→ **Other** — anything compliance/regulated-industry-specific?
+→ **Frameworks die du typischerweise shippst:** Next.js / Astro / SvelteKit / Vite + React / Vite + Vue / Nuxt / Remix / Plain HTML+CSS / Webflow-exported / 11ty / Hugo / Gatsby / WordPress / Shopify / andere?
+→ **Package Manager:** npm / pnpm / yarn / bun / Mix?
+→ **Build-Output-Convention:** `dist/` / `build/` / `.next/` / `.output/public/` / `out/` / Framework-Default / Custom (spezifizieren)?
+→ **Git-Host:** GitHub / GitLab / Bitbucket / Self-Hosted (Gitea/Forgejo) / andere?
+→ **Branch-Protection-Conventions:**
+  - Production-Branch: main / master / production / release / andere?
+  - Staging-Branch (falls genutzt): staging / preview / dev / andere?
+  - Gibt's Protected Branches, die Direct-Push blocken?
+→ **Deploy aus CI oder direkt aus dem Skill?** (CI = Pushes nach main triggern Deploy via GitHub Actions/GitLab CI; Direct = Skill läuft Deploy-CLI-Commands selbst)
 
 ---
 
-**Q5 — Receipts (where the "shipped" signal lands)**
+**Q4 — Safety Rails (der Never-Deploy-Broken-Layer)**
+
+DXRs Mandatory-Checks: clean Git, Branch-Match, Env-Var-Diff, Secret-Scan Staged Files, Build-Success, Smoke-Test 200 OK auf Main-URL, Smoke-Test auf Health-Endpoint falls vorhanden, og:image-Check.
+
+Welche zusätzlichen Checks braucht **dein** Business?
+
+→ **Image-Compression-Check** (alle Assets > 500KB vor Deploy komprimieren)?
+→ **Lighthouse-Audit-Threshold** (Deploy refusen wenn Performance < 90, Accessibility < 95, etc.)?
+→ **Spezifische Env-Vars die zwingend da sein MÜSSEN** (Analytics, Error-Tracking, Payment-Processors — listen)?
+→ **DNS / Domain-Checks** (Custom-Domain-SSL valid? DNS-Records korrekt gepointet?)?
+→ **Security-Headers-Audit** (CSP, HSTS, X-Frame-Options vorhanden)?
+→ **Bundle-Size-Threshold** (Deploy refusen wenn JS-Bundle > N MB)?
+→ **Accessibility-Check** (axe-core-Scan)?
+→ **SEO-Sanity** (Meta-Description vorhanden, sitemap.xml accessible, robots.txt valid)?
+→ **Pre-Deploy-QA-Checklist** (spezifische URLs manuell screenshotten für Visual Regression)?
+→ **Database-Migration-Check** (HALT wenn Pending Migrations existieren — dein Skill will das vielleicht)?
+→ **Tests passen** (`npm test` green vor Deploy required)?
+→ **Linter clean** (Linter Zero-Error vor Deploy required)?
+→ **Other** — irgendwas Compliance- oder Regulated-Industry-spezifisch?
+
+---
+
+**Q5 — Receipts (wo das "shipped"-Signal landet)**
 
 → **Channel:**
-- Slack (which channel? `#deploys` / `#engineering` / `#shipping` / per-project channels?)
+- Slack (welcher Channel? `#deploys` / `#engineering` / `#shipping` / Per-Project-Channels?)
 - Discord
 - Microsoft Teams
-- Email distribution list
-- Linear ticket comment
-- Notion page update
-- GitHub commit comment
-- Just terminal output (no notify)
-- Multiple (e.g., Slack + Linear)
+- Email-Distribution-List
+- Linear-Ticket-Comment
+- Notion-Page-Update
+- GitHub-Commit-Comment
+- Nur Terminal-Output (keine Notify)
+- Mehrere (z.B. Slack + Linear)
 
 → **Format:**
-- Markdown plain text (DXR default for chat channels)
-- Slack Block Kit structured embed
-- Discord rich embed
-- Plain text only
-- Custom (describe)
+- Markdown Plain Text (DXR-Default für Chat-Channels)
+- Slack Block Kit Structured Embed
+- Discord Rich Embed
+- Plain Text only
+- Custom (beschreiben)
 
-→ **Receipt content beyond DXR's standard fields** (live URL, build time, commit, branch, provider, health check):
-- Lighthouse scores included?
-- Specific stakeholder @-mentioned per project type? (e.g., always @-mention paid-ads team when landing-pages go live)
-- Customer-facing notification triggered? (e.g., for customer-portal deploys, email customer that a new version is live)
-- Deploy preview URL (staging) before prod URL?
+→ **Receipt-Content über DXRs Standard-Fields hinaus** (Live-URL, Build-Time, Commit, Branch, Provider, Health-Check):
+- Lighthouse-Scores included?
+- Spezifische Stakeholder @-mentioned per Project-Type? (z.B. immer Paid-Ads-Team @-mentionen wenn Landing-Pages live gehen)
+- Customer-Facing-Notification getriggert? (z.B. für Customer-Portal-Deploys, Customer emailen dass neue Version live ist)
+- Deploy-Preview-URL (Staging) vor Prod-URL?
 
 ---
 
-**Q6 — Voice + Failure Behavior**
+**Q6 — Voice + Failure-Behavior**
 
 → **Voice:**
-- "Ship today, not tomorrow" energy (DXR) — terse, confident, slightly hype
-- Calm-professional ("Deploy completed successfully.")
-- Data-only (just the pipeline output blocks, no editorial)
-- Other (describe)
-→ **Language:** EN / DE / mix?
-→ **Failure-mode loudness:**
-- Halt-and-alarm with clear next-step (DXR)
-- Halt-silent (just stop, let user investigate)
-- Halt-with-suggested-fix (try to propose remediation)
-→ **Rollback policy:**
-- Auto-rollback on smoke-test fail?
-- Halt and require manual rollback decision?
-- Provider-specific rollback command included in failure message?
+- "Ship today, not tomorrow"-Energy (DXR) — knapp, confident, leicht hype
+- Calm-Professional ("Deploy completed successfully.")
+- Data-Only (nur die Pipeline-Output-Blocks, kein Editorial)
+- Other (beschreiben)
+→ **Sprache:** EN / DE / Mix?
+→ **Failure-Mode-Loudness:**
+- Halt-and-Alarm mit klarem Next-Step (DXR)
+- Halt-Silent (einfach stoppen, User investigated)
+- Halt-with-Suggested-Fix (Remediation vorschlagen)
+→ **Rollback-Policy:**
+- Auto-Rollback bei Smoke-Test-Fail?
+- Halten und manuelle Rollback-Entscheidung verlangen?
+- Provider-spezifischer Rollback-Command in Failure-Message included?
 
 ---
 
 **Q7 — Special Scenarios + Schedule**
 
-→ **Multi-environment workflow:** does your team deploy to staging first, then prod after QA approval? If yes, this skill should support a `--env=staging` flag flow.
-→ **Multi-region deploys:** do any of your projects deploy to multiple regions/edges with coordination? (e.g., Cloudflare Workers multi-region)
-→ **Database migrations:** if migrations are pending, what should happen? (HALT / run migrations first / require manual flag?)
-→ **CDN-purge:** after deploy, should the skill purge CDN cache? Which CDN? (Cloudflare / Fastly / CloudFront)
-→ **Notification opt-out:** any cases where you DON'T want a Slack receipt? (e.g., re-deploys with no code change, hot-fixes during incidents)
-→ **Auto-fire from CI:** would you want this skill invoked automatically from your CI pipeline as the deploy step, vs. always manually-triggered?
-→ **Schedule consideration:** any *scheduled* deploys in your workflow? (e.g., weekly content-site rebuild, nightly data-refresh deploys) — this skill becomes the primitive for that pipeline.
+→ **Multi-Environment-Workflow:** deployed dein Team erst auf Staging, dann auf Prod nach QA-Approval? Wenn ja, sollte dieser Skill einen `--env=staging`-Flag-Flow supporten.
+→ **Multi-Region-Deploys:** deployen Projekte auf mehrere Regions/Edges mit Koordination? (z.B. Cloudflare Workers Multi-Region)
+→ **Database-Migrations:** wenn Migrations pending sind, was soll passieren? (HALT / erst Migrations laufen / manuelles Flag required?)
+→ **CDN-Purge:** soll der Skill nach Deploy CDN-Cache purgen? Welche CDN? (Cloudflare / Fastly / CloudFront)
+→ **Notification-Opt-Out:** Cases wo du KEINEN Slack-Receipt willst? (z.B. Re-Deploys ohne Code-Change, Hotfixes während Incidents)
+→ **Auto-Fire aus CI:** willst du dass dieser Skill automatisch aus deiner CI-Pipeline als Deploy-Step invoked wird, oder immer manuell-getriggert?
+→ **Schedule-Consideration:** *geschedulete* Deploys im Workflow? (z.B. Weekly Content-Site-Rebuild, Nightly Data-Refresh-Deploys) — dieser Skill wird das Primitive für die Pipeline.
 
 ---
 
-**After all 7 answers, do this:**
+**Nach allen 7 Antworten, mach das:**
 
-1. **Rewrite the entire SKILL.md** with these substitutions:
-   - **Frontmatter triggers** → Q6's language + Q1's project terminology
-   - **Origin paragraph** → Q1's deployer + their specific pain (replace DXR's Ben paragraph)
-   - **The Job / Math section** → use Q1's deploy frequency for the math
-   - **Inputs Table** → expand with Q3's stack (frameworks, package manager, build outputs)
-   - **Provider Detection Logic (Phase 1)** → use Q2's providers with the default flagged; if per-project-type mapping, encode that
-   - **Pre-flight checks (Phase 1)** → DXR's defaults + Q4's additional checks added
-   - **Build phase (Phase 2)** → Q3's package manager + build conventions
-   - **Deploy phase (Phase 4)** → Q2's providers and commands; remove providers user doesn't use
-   - **Smoke-test phase (Phase 5)** → DXR's defaults + Q4's additional smoke checks
-   - **Lighthouse phase (Phase 6)** → if Q4 sets thresholds, make them mandatory; otherwise keep optional
-   - **DNS phase (Phase 7)** → if Q4 includes DNS checks, expand this section
-   - **Receipt phase (Phase 8)** → Q5's channel + format + content
-   - **Voice section** → Q6's tone, language, failure loudness
-   - **Rollback handling** → Q6's policy explicitly
-   - **Edge Cases** → DXR defaults + Q7 scenarios (multi-env, multi-region, migrations, CDN, notification opt-outs)
-   - **Integration Hooks** → name user's chained skills (design-system → ships generated landing-pages, etc.)
-   - **Schedule section** → Q7's scheduled-deploy use-cases if relevant
+1. **Schreib die ganze SKILL.md neu** mit diesen Substitutions:
+   - **Frontmatter-Trigger** → Q6's Sprache + Q1's Project-Terminologie
+   - **Origin-Paragraph** → Q1's Deployer + ihr spezifischer Pain (DXRs Ben-Paragraph ersetzen)
+   - **The Job / Math-Section** → Q1's Deploy-Frequency für die Math nutzen
+   - **Inputs-Table** → mit Q3's Stack expanden (Frameworks, Package-Manager, Build-Outputs)
+   - **Provider-Detection-Logic (Phase 1)** → Q2's Provider mit Default geflagged; bei Per-Project-Type-Mapping, das encoden
+   - **Pre-Flight-Checks (Phase 1)** → DXR-Defaults + Q4's zusätzliche Checks addiert
+   - **Build-Phase (Phase 2)** → Q3's Package-Manager + Build-Conventions
+   - **Deploy-Phase (Phase 4)** → Q2's Provider und Commands; Provider die User nicht nutzt entfernen
+   - **Smoke-Test-Phase (Phase 5)** → DXR-Defaults + Q4's zusätzliche Smoke-Checks
+   - **Lighthouse-Phase (Phase 6)** → wenn Q4 Thresholds setzt, mandatory machen; sonst optional lassen
+   - **DNS-Phase (Phase 7)** → wenn Q4 DNS-Checks included, diese Section expanden
+   - **Receipt-Phase (Phase 8)** → Q5's Channel + Format + Content
+   - **Voice-Section** → Q6's Tone, Sprache, Failure-Loudness
+   - **Rollback-Handling** → Q6's Policy explizit
+   - **Edge Cases** → DXR-Defaults + Q7-Scenarios (Multi-Env, Multi-Region, Migrations, CDN, Notification-Opt-Outs)
+   - **Integration-Hooks** → User's gekettete Skills nennen (design-system → shippt generierte Landing-Pages, etc.)
+   - **Schedule-Section** → Q7's Scheduled-Deploy-Use-Cases falls relevant
 
-2. **Output the full SKILL.md as a single Markdown code block.**
+2. **Output die ganze SKILL.md als einen einzigen Markdown-Code-Block.**
 
-3. **End with this instruction:**
-   > Save as `~/.claude/skills/deploy-shipper/SKILL.md`. Restart Claude Code.
+3. **Ende mit dieser Instruction:**
+   > Speichern als `~/.claude/skills/deploy-shipper/SKILL.md`. Claude Code restarten.
    >
-   > **Test on a low-stakes microsite first** — a coming-soon page, a 1-pager, an internal experiment. Run the full pipeline. If smoke-test passes, receipt lands in the right channel, and the post-deploy URL works — production-ready.
+   > **Erst auf einer Low-Stakes-Microsite testen** — eine Coming-Soon-Page, ein 1-Pager, ein internes Experiment. Volle Pipeline laufen lassen. Wenn Smoke-Test passt, Receipt im richtigen Channel landet, und die Post-Deploy-URL funktioniert — production-ready.
    >
-   > **Don't use on production-critical paths for the first 2 weeks.** Burn through the edge-cases that come from *your* repo conventions in low-stakes deploys first. Then graduate to customer-facing production.
+   > **Nicht auf Production-Critical-Paths nutzen die ersten 2 Wochen.** Durch die Edge-Cases brennen, die aus *deinen* Repo-Conventions kommen, in Low-Stakes-Deploys zuerst. Dann auf Customer-Facing-Production graduieren.
 
-**Keep the skill's bones intact:** 8-phase ordered pipeline, HALT-on-any-failure discipline, never-skip-smoke-test rule, secret-scan hard-stop, never-force-push rule, anti-patterns library, demo-mode fallback, success-metrics framework. The agency keeps the *what* and *how*; the *providers, frameworks, safety checks, receipts, voice* become theirs.
+**Halt die Knochen des Skills intakt:** 8-Phase-geordnete-Pipeline, HALT-on-any-failure-Disziplin, Never-Skip-Smoke-Test-Regel, Secret-Scan-Hard-Stop, Never-Force-Push-Regel, Anti-Patterns-Library, Demo-Mode-Fallback, Success-Metrics-Framework. Die Agentur behält das *Was* und *Wie*; *Provider, Frameworks, Safety-Checks, Receipts, Voice* werden ihre.
 
-**Begin now with Q1.**
+**Jetzt mit Q1 starten.**

@@ -1,8 +1,8 @@
 # Demo Fixtures — design-system
 
-This skill doesn't need MCP data — it generates visual output from prompts. Use these example prompts during demos.
+Dieser Skill braucht keine MCP-Daten — er generiert Visual-Output aus Prompts. Nutz diese Beispiel-Prompts während Demos.
 
-## Demo Prompt 1 (recommended for video)
+## Demo-Prompt 1 (recommended fürs Video)
 
 ```
 Mach mir eine Pitch-Slide für DXR AI Sprint mit Hero und 3 Bullets.
@@ -13,17 +13,17 @@ Bullets:
 - Ein System dein Team kapiert
 ```
 
-**Expected output:** Single-slide HTML file, 1920×1080, dark background, Poppins heading, DXR-blue accent on hero, three bullets indented with →. DXR-Mark bottom-left.
+**Expected Output:** Single-Slide-HTML-File, 1920×1080, dunkler Background, Poppins-Heading, DXR-Blue-Accent auf Hero, drei Bullets mit → eingerückt. DXR-Mark unten links.
 
-## Demo Prompt 2 (Side-by-Side Comparison)
+## Demo-Prompt 2 (Side-by-Side-Comparison)
 
-For the video, generate the same content TWICE:
-- First run **without** the skill loaded → generic Helvetica/blue/white slide
-- Second run **with** the skill loaded → on-brand DXR slide
+Fürs Video: generier den gleichen Content ZWEIMAL:
+- Erster Run **ohne** geladenen Skill → generische Helvetica/Blue/White-Slide
+- Zweiter Run **mit** geladenem Skill → on-brand DXR-Slide
 
-Show both side-by-side in the cut.
+Beide im Cut side-by-side zeigen.
 
-## Demo Prompt 3 (Carousel)
+## Demo-Prompt 3 (Carousel)
 
 ```
 Mach mir einen 5-Panel LinkedIn-Carousel zum Thema "Skills sind das nächste Layer nach Slash Commands".
@@ -32,8 +32,8 @@ Panel 2-4: 3 Reasons
 Panel 5: CTA
 ```
 
-**Expected output:** 5× 1080×1350 panels in HTML, all DXR-styled.
+**Expected Output:** 5× 1080×1350 Panels in HTML, alle DXR-styled.
 
 ## Notes
 
-For production use, point the skill at any visual generation request. It will read `brand-tokens.json` and produce on-brand output.
+Für Production-Use: zeig den Skill auf jeden Visual-Generation-Request. Er liest `brand-tokens.json` und produziert on-brand Output.

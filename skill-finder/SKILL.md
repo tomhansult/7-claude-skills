@@ -1,187 +1,187 @@
 ---
 name: skill-finder
-description: Use this skill BEFORE building a new Claude skill from scratch. Searches GitHub (Anthropic's official skills repo, community Claude skills, related agentic-work repos, topic-specific solutions) for repositories that already solve the problem you're about to solve. Scores the candidates by recency, popularity, license, and pattern clarity. Extracts the strongest pattern. Drafts a Foundation SKILL.md you fork, customize, and ship — saving you weeks of reinventing wheels. Triggers on phrases like "I want to build a skill for X", "ich brauch einen skill der Y macht", "skill foundation für Z", "find me a skill that does W", "ist sowas schon gebaut für V", "what skills exist for U", "research existing skills for T".
+description: Nutze diesen Skill BEVOR du einen neuen Claude Skill von Grund auf baust. Durchsucht GitHub (Anthropics offizielles Skills-Repo, Community Claude Skills, verwandte agentic-work Repos, topic-spezifische Lösungen) nach Repositories, die das Problem schon gelöst haben, das du gleich lösen willst. Scort die Candidates nach Recency, Popularity, License und Pattern-Klarheit. Extrahiert das stärkste Pattern. Drafted eine Foundation SKILL.md, die du forkst, anpasst und shippst — spart dir Wochen an Reinventing-the-Wheel. Triggert bei Phrasen wie "ich will einen Skill für X bauen", "ich brauch einen skill der Y macht", "skill foundation für Z", "find mir einen Skill der W macht", "ist sowas schon gebaut für V", "welche Skills gibt's für U", "research existing skills für T".
 ---
 
-# Skill Finder (The Pre-Step for Every Skill)
+# Skill Finder (Der Pre-Step für jeden Skill)
 
 > Don't reinvent. Fork. Skills bauen Skills.
 
-## The Origin (why this exists)
+## The Origin (warum es das gibt)
 
-The first six DXR skills were built without this one. Every single time, halfway through the build, we'd discover that someone had already solved 60% of the problem on GitHub. Weeks of work that should have been hours. Patterns we re-derived that already had 2k stars and a clean SKILL.md somewhere.
+Die ersten sechs DXR Skills wurden ohne diesen hier gebaut. Jedes einzelne Mal haben wir mittendrin im Build entdeckt, dass jemand 60% des Problems schon auf GitHub gelöst hatte. Wochen an Arbeit, die Stunden hätten sein sollen. Patterns, die wir neu hergeleitet haben, obwohl sie irgendwo schon mit 2k Stars und einer sauberen SKILL.md lagen.
 
-The pattern was the same: the problem felt unique enough to start fresh, but it never actually was. *"Build a skill that drafts call-prep briefs"* → 5 existing solutions, all forkable. *"Build a skill that posts to multiple social platforms"* → 8 existing solutions, two of them excellent. *"Build a skill for managing customer onboarding"* → 4 existing solutions, plus Anthropic's official `pdf` and `mcp-builder` skills that solve adjacent pieces.
+Das Pattern war immer dasselbe: das Problem fühlte sich einzigartig genug an, um neu anzufangen, war es aber nie wirklich. *"Baue einen Skill, der Call-Prep Briefings drafted"* → 5 existierende Lösungen, alle forkable. *"Baue einen Skill, der auf mehrere Social Platforms posted"* → 8 existierende Lösungen, zwei davon exzellent. *"Baue einen Skill für Customer Onboarding"* → 4 existierende Lösungen, plus Anthropics offizielle `pdf` und `mcp-builder` Skills, die angrenzende Teile lösen.
 
-So we built this skill as the **pre-step**. Before any new skill: `skill-finder` runs first. It searches the surfaces, scores candidates, extracts patterns, and drafts a Foundation SKILL.md. The Foundation isn't your final skill — it's the starting point that has the edge-cases someone else already discovered baked in.
+Also haben wir diesen Skill als **Pre-Step** gebaut. Vor jedem neuen Skill: `skill-finder` läuft zuerst. Er durchsucht die Surfaces, scort Candidates, extrahiert Patterns und drafted eine Foundation SKILL.md. Die Foundation ist nicht dein finaler Skill — sie ist der Startpunkt, in den die Edge-Cases, die jemand anders schon entdeckt hat, eingebaut sind.
 
-**Skills bauen Skills.** Operating-system thinking, not one-off code.
+**Skills bauen Skills.** Operating-System-Denken, kein One-Off-Code.
 
-## The Job (what this replaces)
+## The Job (was das ersetzt)
 
-**Before:**
-- New skill idea → start writing SKILL.md from scratch
-- 3 days in: discover existing skill that solves 60% of your problem on GitHub
-- Either restart (lose 3 days) or push through (carry technical debt forever)
-- Re-derive edge cases that someone else already documented
-- Multiple agency teams building variants of the same skill in parallel, never aware of each other
+**Vorher:**
+- Neue Skill-Idee → SKILL.md von Grund auf schreiben
+- 3 Tage später: existierenden Skill auf GitHub entdecken, der 60% deines Problems löst
+- Entweder neu starten (3 Tage verloren) oder durchziehen (Technical Debt für immer mitschleppen)
+- Edge-Cases neu herleiten, die jemand anders schon dokumentiert hat
+- Mehrere Agentur-Teams bauen parallel Varianten desselben Skills, ohne voneinander zu wissen
 
-**After:**
-- New skill idea → `skill-finder` runs first (30-60 sec)
-- Top 3 existing solutions surfaced with their patterns extracted
-- Foundation SKILL.md v0 drafted — combines best patterns + your context
-- You fork → customize → ship (1 hour vs. 3 days)
-- Knowledge of public ecosystem becomes table-stakes, not luck
+**Nachher:**
+- Neue Skill-Idee → `skill-finder` läuft zuerst (30-60 Sek.)
+- Top 3 existierende Lösungen surfaced mit ihren Patterns extracted
+- Foundation SKILL.md v0 drafted — kombiniert beste Patterns + deinen Kontext
+- Du forkst → customizest → shippst (1 Stunde statt 3 Tage)
+- Wissen über das Public Ecosystem wird Table-Stakes, nicht Glück
 
 **Math:**
-- Avg new-skill development without skill-finder: 6-12 hours, lots of dead-ends
-- With skill-finder: 30-60 sec research + 1-3 hour customization
-- **5-10× speedup on skill-creation lifecycle**
-- Compounds: each new skill ships faster + with fewer bugs (because existing edge-cases already known)
+- Avg neue Skill-Entwicklung ohne skill-finder: 6-12 Stunden, viele Sackgassen
+- Mit skill-finder: 30-60 Sek. Research + 1-3 Stunden Customization
+- **5-10× Speedup im Skill-Creation-Lifecycle**
+- Compoundet: jeder neue Skill shippt schneller + mit weniger Bugs (weil existierende Edge-Cases schon bekannt)
 
-## When to fire this skill
+## Wann diesen Skill feuern
 
-Trigger this skill whenever:
-- User says *"I want to build a skill for X"* — before any other skill-creation work
-- User says *"ich brauch einen skill der Y macht"*
-- A pattern is repeated 5+ times and the user is considering codifying it
-- An existing skill is breaking on an edge case — search for similar skills that may have already solved it
+Triggere diesen Skill immer wenn:
+- User sagt *"ich will einen Skill für X bauen"* — vor jeder anderen Skill-Creation-Arbeit
+- User sagt *"ich brauch einen skill der Y macht"*
+- Ein Pattern 5+ Mal wiederholt wird und der User überlegt, es zu codifizieren
+- Ein existierender Skill an einem Edge-Case bricht — suche nach ähnlichen Skills, die das eventuell schon gelöst haben
 
-Do **not** fire for:
-- General Claude-feature questions ("what can Claude do?")
-- Skill *usage* questions (how to invoke an existing skill) — that's a separate concern
-- Vague problems not yet framed as a skill ("I want better AI workflows")
+**Nicht** feuern für:
+- Allgemeine Claude-Feature-Fragen ("was kann Claude?")
+- Skill-*Usage*-Fragen (wie man einen existierenden Skill aufruft) — das ist ein separates Thema
+- Vage Probleme, die noch nicht als Skill formuliert sind ("ich will bessere AI-Workflows")
 
-## Inputs (data sources)
+## Inputs (Datenquellen)
 
-| Source | What to search | Notes |
+| Source | Was suchen | Notes |
 |---|---|---|
-| **GitHub: `anthropics/skills`** | Anthropic's official public skills repo | First-class — well-maintained, production-tested |
-| **GitHub: `<topic> SKILL.md` in:file** | Community Claude skills | Filter for recent + popular |
-| **GitHub: `<topic> claude agent`** | Related agentic work | Broader pattern source |
-| **GitHub: trending repos in agent/AI tag** | Recent activity | Catch the newest patterns |
-| **GitHub: topic-specific repos** | e.g., "deploy CLI tools" for a deploy skill | Pattern source even if not Claude-specific |
-| **User's own org's repos** | Internal/private skills | If user provides their org name |
-| **Awesome-lists / curated indexes** | `awesome-claude`, `awesome-llm-agents` | Higher signal-to-noise than raw search |
+| **GitHub: `anthropics/skills`** | Anthropics offizielles Public-Skills-Repo | First-Class — gut gepflegt, production-tested |
+| **GitHub: `<topic> SKILL.md` in:file** | Community Claude Skills | Filter auf recent + popular |
+| **GitHub: `<topic> claude agent`** | Verwandte agentic Arbeit | Breitere Pattern-Quelle |
+| **GitHub: trending Repos im agent/AI Tag** | Recent Activity | Fang die neuesten Patterns ab |
+| **GitHub: topic-spezifische Repos** | z.B. "deploy CLI tools" für einen Deploy-Skill | Pattern-Quelle, auch wenn nicht Claude-spezifisch |
+| **User's eigene Org-Repos** | Interne/private Skills | Wenn User Org-Namen angibt |
+| **Awesome-Lists / curated Indizes** | `awesome-claude`, `awesome-llm-agents` | Höheres Signal-to-Noise als Raw Search |
 
-**Demo mode:** Use `demo-fixtures.md` for sample search results when offline.
+**Demo Mode:** Nutze `demo-fixtures.md` für Sample-Search-Results, wenn offline.
 
-## The Process (ordered phases)
+## The Process (geordnete Phasen)
 
-### Phase 1 — Sharpen the topic (5 sec)
+### Phase 1 — Topic schärfen (5 Sek.)
 
-User says *"I want a skill for X"*. If X is vague (*"better marketing"*, *"automate stuff"*), ask exactly one clarifying question to narrow it. Otherwise proceed.
+User sagt *"ich will einen Skill für X"*. Wenn X vage ist (*"besseres Marketing"*, *"automate stuff"*), stelle genau eine Klärungsfrage, um es einzugrenzen. Sonst weiter.
 
-Reformulate into a tight, searchable topic:
-- *"I want a skill that drafts pre-call briefs from CRM + email"* → searchable as `call prep CRM SKILL.md`, `pre-meeting brief generator`, `sales call context Claude skill`
-- Always check `anthropics/skills` first for adjacent official skills (`pdf`, `mcp-builder`, `pptx`, `slack-gif-creator` may have overlapping patterns)
+In tightes, suchbares Topic reformulieren:
+- *"Ich will einen Skill, der Pre-Call-Briefings aus CRM + E-Mail drafted"* → suchbar als `call prep CRM SKILL.md`, `pre-meeting brief generator`, `sales call context Claude skill`
+- Immer zuerst `anthropics/skills` checken für angrenzende offizielle Skills (`pdf`, `mcp-builder`, `pptx`, `slack-gif-creator` können überlappende Patterns haben)
 
-### Phase 2 — Search the surfaces (10-20 sec, parallel)
+### Phase 2 — Surfaces durchsuchen (10-20 Sek., parallel)
 
-Run search queries against:
-1. `github.com/anthropics/skills` (official) — first priority
-2. `github.com/search?q=<topic>+SKILL.md` (community)
-3. `github.com/search?q=<topic>+claude+agent` (related agentic work)
-4. Topic-specific (e.g., for a deploy skill: search GitHub for "deploy CLI" + recent activity)
-5. User's private GitHub org if specified
-6. Curated awesome-lists
+Such-Queries laufen gegen:
+1. `github.com/anthropics/skills` (offiziell) — höchste Priorität
+2. `github.com/search?q=<topic>+SKILL.md` (Community)
+3. `github.com/search?q=<topic>+claude+agent` (verwandte agentic Arbeit)
+4. Topic-spezifisch (z.B. für einen Deploy-Skill: GitHub-Suche nach "deploy CLI" + Recent Activity)
+5. Users private GitHub-Org, falls angegeben
+6. Curated Awesome-Lists
 
-Filter for:
-- Last commit within 12 months (default — adjustable in customization)
-- Stars ≥ 20 (default floor — adjustable)
-- Not archived
-- README/SKILL.md exists (not just code)
+Filter auf:
+- Last Commit innerhalb 12 Monate (Default — anpassbar in Customization)
+- Stars ≥ 20 (Default-Floor — anpassbar)
+- Nicht archiviert
+- README/SKILL.md existiert (nicht nur Code)
 
-### Phase 3 — Score each candidate (10-20 sec)
+### Phase 3 — Jeden Candidate scoren (10-20 Sek.)
 
-For each candidate, score on a 10-point scale:
+Für jeden Candidate, auf 10-Punkte-Skala scoren:
 
-| Criterion | Weight | Signal |
+| Kriterium | Weight | Signal |
 |---|---|---|
-| **Pattern clarity** | 25% | SKILL.md is well-structured, sections present, intent obvious |
-| **Recency** | 15% | Last commit within 6mo > 12mo > older |
-| **Popularity** | 15% | Stars + forks + traffic |
-| **License-friendliness** | 15% | MIT/Apache > BSD > GPL > AGPL/proprietary (which can be referenced but not copied) |
-| **Code reusability** | 15% | Self-contained, no exotic dependencies |
-| **Edge-case coverage** | 10% | Issues + PRs show edge-cases discovered + fixed |
-| **Community signal** | 5% | Active issues, recent PRs, contributor count |
+| **Pattern Clarity** | 25% | SKILL.md ist gut strukturiert, Sektionen present, Intent obvious |
+| **Recency** | 15% | Last Commit innerhalb 6mo > 12mo > älter |
+| **Popularity** | 15% | Stars + Forks + Traffic |
+| **License-Friendliness** | 15% | MIT/Apache > BSD > GPL > AGPL/proprietary (kann referenziert, nicht kopiert werden) |
+| **Code Reusability** | 15% | Self-contained, keine exotischen Dependencies |
+| **Edge-Case Coverage** | 10% | Issues + PRs zeigen entdeckte + gefixte Edge-Cases |
+| **Community Signal** | 5% | Aktive Issues, recent PRs, Contributor-Count |
 
-Read the README and the actual SKILL.md (or equivalent) of each — never score from title alone.
+Lies die README und die echte SKILL.md (oder Äquivalent) von jedem — niemals nur nach Titel scoren.
 
-### Phase 4 — Pick the top 3
+### Phase 4 — Pick die Top 3
 
-Select the 3 highest-scoring candidates. **Never pad to 3 if genuinely fewer.** If only 1-2 strong candidates exist, surface them and state clearly: *"Only N strong candidates. Pattern is genuinely greenfield."* Foundation v0 then gets built from general agentic conventions + the user's context.
+Wähle die 3 höchstgescorten Candidates. **Niemals auf 3 auffüllen, wenn ehrlich weniger da sind.** Wenn nur 1-2 starke Candidates existieren, surface sie und sag klar: *"Nur N starke Candidates. Pattern ist ehrlich greenfield."* Foundation v0 wird dann aus allgemeinen agentic Conventions + Users Kontext gebaut.
 
-### Phase 5 — Extract the strongest pattern
+### Phase 5 — Das stärkste Pattern extrahieren
 
-Across the top 3 (or fewer), distill what they share + where they diverge:
+Über die Top 3 (oder weniger) destillieren, was sie teilen + wo sie divergieren:
 
-- **Common skeleton:** what sections do all of them have?
-- **Trigger phrase patterns:** how do they frame the description?
-- **Input shape:** what data do they require?
-- **Output shape:** what do they produce?
-- **Edge-case handling:** which weird cases do they cover?
-- **Anti-patterns called out:** what do they explicitly avoid?
+- **Common Skeleton:** welche Sections haben alle?
+- **Trigger-Phrase-Patterns:** wie framen sie die Description?
+- **Input-Shape:** welche Daten brauchen sie?
+- **Output-Shape:** was produzieren sie?
+- **Edge-Case-Handling:** welche weirden Cases decken sie ab?
+- **Anti-Patterns, die explizit genannt werden:** was vermeiden sie explizit?
 
-This becomes the "Extracted Pattern" section of the output.
+Das wird die "Extracted Pattern" Section des Outputs.
 
-### Phase 6 — Draft Foundation SKILL.md v0
+### Phase 6 — Foundation SKILL.md v0 drafted
 
-Use the extracted pattern + user's stated context + general best-practices to draft a starting SKILL.md. This is **v0** — not the final. The user will fork, customize trigger phrases, swap in their tools, adjust voice.
+Nutze das extracted Pattern + Users Kontext + allgemeine Best Practices, um eine Starter-SKILL.md zu drafted. Das ist **v0** — nicht final. Der User wird forken, Trigger-Phrases customizen, seine Tools einsetzen, Voice anpassen.
 
-The Foundation v0 should have:
-- Frontmatter (name + description with placeholder triggers)
-- Origin paragraph (placeholder for user's pain story)
-- What it produces (extracted shape)
-- Process (ordered phases drawn from the best of the 3)
-- Edge cases (the union of edge cases from the 3)
-- Anti-patterns (the strongest anti-patterns from the 3)
-- Voice (placeholder for user)
-- Demo mode (recommended convention)
+Die Foundation v0 sollte haben:
+- Frontmatter (name + description mit Placeholder-Triggern)
+- Origin-Paragraph (Placeholder für Users Pain-Story)
+- What it produces (extracted Shape)
+- Process (geordnete Phasen, aus den besten der 3 gezogen)
+- Edge Cases (Union der Edge-Cases aus den 3)
+- Anti-Patterns (die stärksten Anti-Patterns aus den 3)
+- Voice (Placeholder für User)
+- Demo Mode (empfohlene Convention)
 
-## Output (the 3-section research brief)
+## Output (das 3-Section Research-Briefing)
 
 ```markdown
 ## 🔎 Top 3 Existing Solutions
 
 ### 1. [Repo name] · [stars]⭐ · [license] · [last-commit-date]
 **Link:** https://github.com/[owner]/[repo]
-**What it does:** [1-line summary, specific]
-**Key pattern:** [the strongest pattern this repo demonstrates — be specific, not generic]
-**Edge-cases handled:** [2-3 notable edge-cases this repo covers]
-**Weakness:** [1 thing this repo doesn't do that you might need]
+**Was es macht:** [1-Zeilen-Summary, spezifisch]
+**Key Pattern:** [das stärkste Pattern, das dieses Repo demonstriert — spezifisch, nicht generisch]
+**Edge-Cases handled:** [2-3 notable Edge-Cases, die dieses Repo deckt]
+**Weakness:** [1 Sache, die dieses Repo nicht macht, die du eventuell brauchst]
 **Score:** 8.2/10
 
 ### 2. [Repo name] · ...
-[same structure]
+[gleiche Struktur]
 
 ### 3. [Repo name] · ...
-[same structure]
+[gleiche Struktur]
 
 ---
 
 ## 🧩 Extracted Pattern
 
-**Common skeleton across the top 3:**
-→ [Section X is universal — they all have it]
-→ [Section Y is consistent — pattern is to do Z]
+**Common Skeleton über die Top 3:**
+→ [Section X ist universell — alle haben sie]
+→ [Section Y ist consistent — Pattern ist Z zu tun]
 
-**Trigger phrase pattern:**
-→ [What language they use in the description field — e.g., "Use this skill when..."]
-→ [Pattern: triggers include both EN and DE phrases / both verb-led and noun-led queries]
+**Trigger-Phrase-Pattern:**
+→ [Welche Sprache sie im Description-Feld nutzen — z.B. "Use this skill when..."]
+→ [Pattern: Trigger umfassen sowohl EN als auch DE Phrasen / sowohl Verb-led als auch Noun-led Queries]
 
-**Input shape:**
-→ [What data the skill needs — list]
-→ [How they handle missing inputs — fallback chain]
+**Input-Shape:**
+→ [Welche Daten der Skill braucht — Liste]
+→ [Wie sie mit fehlenden Inputs umgehen — Fallback-Chain]
 
-**Output shape:**
-→ [Common output structure — markdown sections, code blocks, etc.]
+**Output-Shape:**
+→ [Common Output-Struktur — Markdown-Sections, Code-Blocks, etc.]
 
-**Edge-case handling:**
-→ [The 3-5 edge cases worth lifting verbatim]
+**Edge-Case-Handling:**
+→ [Die 3-5 Edge-Cases, die es wert sind, wortwörtlich zu übernehmen]
 
-**Anti-patterns (worth keeping):**
-→ [The "never do X" rules from the top 3]
+**Anti-Patterns (worth keeping):**
+→ [Die "niemals X" Rules aus den Top 3]
 
 ---
 
@@ -190,133 +190,133 @@ The Foundation v0 should have:
 ```markdown
 ---
 name: <your-skill-name>
-description: [draft description with placeholder triggers — user customizes]
+description: [Draft-Description mit Placeholder-Triggern — User customizet]
 ---
 
 # <Your Skill Title> (<Co-Star>'s Pattern, codified)
 
-> [Placeholder one-liner — describe the value]
+> [Placeholder-One-Liner — beschreibe den Value]
 
 ## Origin
-[Placeholder — write your team's pain story here. Example pain from top-3 research: <one line>.]
+[Placeholder — schreib hier die Pain-Story deines Teams. Beispiel-Pain aus Top-3 Research: <eine Zeile>.]
 
-## What this skill does
-[Drafted from extracted pattern — user adjusts]
+## Was dieser Skill macht
+[Aus extracted Pattern gedrafted — User passt an]
 
 ## Inputs
-[Drafted from extracted pattern]
+[Aus extracted Pattern gedrafted]
 
 ## The Process
-[Phase-by-phase, drafted from extracted pattern]
+[Phase-by-Phase, aus extracted Pattern gedrafted]
 
-## Output (the template)
-[Drafted from extracted pattern]
+## Output (das Template)
+[Aus extracted Pattern gedrafted]
 
 ## Quality Bar
-[Drafted from extracted pattern]
+[Aus extracted Pattern gedrafted]
 
-## Anti-Patterns (NEVER do)
-[Lifted from top 3]
+## Anti-Patterns (NIEMALS machen)
+[Aus Top 3 gezogen]
 
 ## Edge Cases
-[Lifted from top 3 + your own context placeholders]
+[Aus Top 3 gezogen + eigene Kontext-Placeholders]
 
 ## Voice
 [Placeholder]
 
 ## Demo Mode
-[Recommended convention]
+[Empfohlene Convention]
 ```
 
 ---
 
-**Next move:** Fork pattern from `[top-1 repo]` for trigger phrasing + input handling. Adapt voice + tools to your context. Test 3× manually before committing. Re-run `skill-finder` for the *next* skill before building it.
+**Next Move:** Fork Pattern von `[Top-1 Repo]` für Trigger-Phrasing + Input-Handling. Voice + Tools an deinen Kontext adapten. 3× manuell testen vor dem Commit. Re-run `skill-finder` für den *nächsten* Skill, bevor du ihn baust.
 
-*[Demo mode — using fixture results]* (only if demo)
+*[Demo Mode — using fixture results]* (nur bei Demo)
 ```
 
-## Quality Bar (what "good" looks like)
+## Quality Bar (wie "gut" aussieht)
 
-**Auto-accept the brief if:**
-- 3 candidates surfaced with all metadata (stars, license, last-commit, link) — or fewer with clear acknowledgment
-- Each candidate has: 1-line summary, key pattern, edge-cases, weakness
-- Extracted Pattern is specific (not "they all have a description field")
-- Foundation v0 is complete: frontmatter + all major sections drafted
-- Single Next-Move action line at the end
+**Auto-Accept das Briefing wenn:**
+- 3 Candidates surfaced mit allen Metadaten (Stars, License, Last-Commit, Link) — oder weniger mit klarer Acknowledgment
+- Jeder Candidate hat: 1-Zeilen-Summary, Key Pattern, Edge-Cases, Weakness
+- Extracted Pattern ist spezifisch (nicht "alle haben ein Description-Feld")
+- Foundation v0 ist komplett: Frontmatter + alle Major Sections gedrafted
+- Einzelne Next-Move-Action-Line am Ende
 
-**Auto-reject (regenerate) if:**
-- 3 candidates surfaced but one is clearly weak just to fill the slot
-- Extracted Pattern is generic ("they use markdown")
-- Foundation v0 has obvious gaps (missing sections)
-- Top-1 has incompatible license but skill copied code anyway
-- No Next-Move action
+**Auto-Reject (Regenerate) wenn:**
+- 3 Candidates surfaced, aber einer ist klar weak, nur um den Slot zu füllen
+- Extracted Pattern ist generisch ("sie nutzen Markdown")
+- Foundation v0 hat obvious Gaps (fehlende Sections)
+- Top-1 hat inkompatible License, aber Skill hat trotzdem Code kopiert
+- Keine Next-Move-Action
 
-**Ask user if:**
-- Topic is vague (Phase 1)
-- Zero candidates found (confirm: is this really greenfield, or did the search miss?)
-- Multiple licenses non-permissive (confirm reference-only vs. fork-able)
+**User fragen wenn:**
+- Topic vage ist (Phase 1)
+- Zero Candidates gefunden (confirm: ist das wirklich greenfield, oder hat die Suche was verpasst?)
+- Mehrere Licenses non-permissive (confirm Reference-Only vs. Fork-able)
 
-## Anti-Patterns (NEVER do)
+## Anti-Patterns (NIEMALS machen)
 
-- **Never dump links without patterns.** Every link must come with a 1-line "what's the key pattern here".
-- **Never copy code verbatim if license is non-permissive.** Surface license per candidate. If GPL/AGPL/proprietary → reference pattern only, do not fork.
-- **Never pick 10 candidates.** Three. Best three. If fewer exist, say so.
-- **Never write the user's final SKILL.md.** Foundation v0 only. Their skill = their voice + their context.
-- **Never skip reading the actual SKILL.md/README.** Title isn't enough. Read the content.
-- **Never recommend an archived repo.** Active only.
-- **Never miss the official Anthropic skill if one exists** for adjacent pattern. Lead with it.
+- **Niemals Links ohne Patterns dumpen.** Jeder Link muss mit einer 1-Zeilen "was ist das Key Pattern hier" kommen.
+- **Niemals Code wortwörtlich kopieren, wenn License non-permissive.** License pro Candidate surfacen. Wenn GPL/AGPL/proprietary → nur Pattern referenzieren, nicht forken.
+- **Niemals 10 Candidates picken.** Drei. Best three. Wenn weniger existieren, sag's.
+- **Niemals die finale SKILL.md des Users schreiben.** Foundation v0 only. Sein Skill = seine Voice + sein Kontext.
+- **Niemals das Lesen der echten SKILL.md/README skippen.** Titel reicht nicht. Lies den Content.
+- **Niemals ein archiviertes Repo empfehlen.** Active only.
+- **Niemals den offiziellen Anthropic-Skill verpassen, wenn einer existiert** für angrenzendes Pattern. Lead damit.
 
 ## Edge Cases
 
 | Case | Handle |
 |---|---|
-| Zero strong matches | Don't pad. Surface 1-2 if they exist, or state: *"Pattern is genuinely greenfield. Foundation v0 built from agentic conventions + your context."* |
-| All candidates non-permissive license | Reference patterns only. Do not copy code. Build Foundation v0 from pattern-knowledge, not code. |
-| Topic too vague | Ask exactly one disambiguation question before searching. Don't search vague queries. |
-| Anthropic-official skill exists for exact topic | Lead with it. Don't keep searching wider before flagging it. *"`anthropics/skills/<skill>` already does exactly this — start there."* |
-| Topic is a meta-skill (skill for managing skills) | Surface `mcp-builder` from Anthropic's official + the meta-pattern from this very skill. |
-| Multiple competing patterns (no clear winner) | Surface all 3, name the trade-off explicitly. User picks. |
-| Repo looks abandoned but pattern is gold | Include it with a note: *"Repo inactive since X, but pattern is strong. Worth lifting + maintaining locally."* |
-| User's internal/private repos relevant | Include them with a note that they're internal-only. |
-| User asks during an existing skill-build (mid-flight) | Run skill-finder retroactively. Sometimes catches an existing solution worth abandoning the current attempt for. |
+| Zero Strong Matches | Nicht padden. Surface 1-2, wenn sie existieren, oder state: *"Pattern ist ehrlich greenfield. Foundation v0 aus agentic Conventions + deinem Kontext gebaut."* |
+| Alle Candidates non-permissive License | Nur Patterns referenzieren. Kein Code kopieren. Foundation v0 aus Pattern-Knowledge bauen, nicht aus Code. |
+| Topic zu vage | Genau eine Disambiguation-Frage stellen vor dem Suchen. Keine vagen Queries suchen. |
+| Anthropic-Official Skill für exaktes Topic existiert | Lead damit. Nicht weiter wider suchen, bevor du es flaggst. *"`anthropics/skills/<skill>` macht genau das schon — start there."* |
+| Topic ist ein Meta-Skill (Skill für Managing Skills) | Surface `mcp-builder` aus Anthropics offiziellem + das Meta-Pattern aus genau diesem Skill. |
+| Mehrere konkurrierende Patterns (kein klarer Winner) | Surface alle 3, name den Trade-Off explicit. User picked. |
+| Repo wirkt abandoned, aber Pattern ist Gold | Include mit Note: *"Repo inaktiv seit X, aber Pattern ist stark. Worth lifting + lokal maintainen."* |
+| User's interne/private Repos relevant | Include mit Note, dass sie internal-only sind. |
+| User fragt während eines laufenden Skill-Builds (Mid-Flight) | Skill-Finder retroaktiv laufen lassen. Manchmal findet er eine existierende Lösung, für die es sich lohnt, den aktuellen Versuch abzubrechen. |
 
 ## Voice
 
-- **Research-analyst tone.** Lead with the picks, end with the action.
-- **No filler.** No "I found these interesting...". Just: candidate, pattern, score.
-- **Direct.** No hedging when a pattern is clear. No false-certainty when it isn't.
-- **EN/DE-mix natural** if user works in mixed env.
+- **Research-Analyst-Tone.** Lead mit den Picks, end mit der Action.
+- **Kein Filler.** Kein "ich hab das hier Interessantes gefunden...". Nur: Candidate, Pattern, Score.
+- **Direkt.** Kein Hedging, wenn ein Pattern klar ist. Keine False-Certainty, wenn's nicht klar ist.
+- **EN/DE-Mix natürlich** wenn User in Mixed-Env arbeitet.
 
-## Integration Hooks (chain with other skills)
+## Integration Hooks (Chain mit anderen Skills)
 
-- **Pre-step for EVERY new skill build** — this is the skill that runs before every other skill ever gets built
-- **Recursive:** if extracted pattern includes routing to other skills, suggest those too
-- **Downstream:** Foundation v0 from this skill is the input for the user's customization → final SKILL.md commit
-- **Schedule-pair:** Not a cron. Always event-triggered (when user has a new skill idea).
+- **Pre-Step für JEDEN neuen Skill-Build** — das ist der Skill, der vor jedem anderen Skill läuft, der je gebaut wird
+- **Rekursiv:** wenn extracted Pattern Routing zu anderen Skills enthält, suggest die auch
+- **Downstream:** Foundation v0 aus diesem Skill ist der Input für die Customization des Users → finaler SKILL.md Commit
+- **Schedule-Pair:** Kein Cron. Immer Event-Triggered (wenn der User eine neue Skill-Idee hat).
 
 ## Demo Mode
 
-If no GitHub API access (rate-limited or offline), use `demo-fixtures.md` for sample search results. Demo state flagged: `[Demo mode — using fixture results]`.
+Wenn kein GitHub-API-Access (Rate-Limited oder offline), nutze `demo-fixtures.md` für Sample-Search-Results. Demo-State geflaggt: `[Demo mode — using fixture results]`.
 
-## When to schedule
+## Wann schedulen
 
-**Not a cron candidate.** Pure event-triggered.
+**Kein Cron-Kandidat.** Pure Event-Triggered.
 
-But: can be embedded in **agency-onboarding flow** — when a new team member proposes their first skill, this skill runs as a check ("before you build, let me show you what exists"). Embeds best practice as a habit.
+Aber: kann in den **Agency-Onboarding-Flow** embedded werden — wenn ein neues Teammitglied seinen ersten Skill vorschlägt, läuft dieser Skill als Check ("bevor du baust, lass mich dir zeigen, was existiert"). Embedded Best Practice als Habit.
 
 ## Success Metrics
 
-- **Fork-Rate:** % of times user actually forks a pattern from search results (vs. starting from scratch anyway). Target: 70%+.
-- **Skill-Build Speed:** time from "I want to build X" to v1 SKILL.md committed. Target: 1-3 hours (down from 6-12).
-- **Edge-Case Discovery Rate post-launch:** how often does the user hit an edge case in production that wasn't in their Foundation v0? Should trend toward zero (because the search-extracted edges are baked in).
-- **Unique-vs-Existing Ratio:** % of new skill builds that ARE genuinely greenfield vs. forks. Healthy: 30% greenfield, 70% forks-with-customization.
+- **Fork-Rate:** % der Male, in denen der User tatsächlich ein Pattern aus Search-Results forkt (vs. trotzdem von Null starten). Target: 70%+.
+- **Skill-Build Speed:** Zeit von "ich will X bauen" bis v1 SKILL.md commited. Target: 1-3 Stunden (runter von 6-12).
+- **Edge-Case Discovery Rate post-Launch:** wie oft trifft der User in Production auf einen Edge-Case, der nicht in seiner Foundation v0 war? Sollte Richtung Null trenden (weil die Search-extracted Edges schon eingebaut sind).
+- **Unique-vs-Existing Ratio:** % der neuen Skill-Builds, die ehrlich greenfield sind vs. Forks. Healthy: 30% greenfield, 70% Forks-with-Customization.
 
 ---
 
-**Customize for your agency.** This skill is the most stack-agnostic of the seven — the customizations are subtle but meaningful:
-- Add your private GitHub org as a search surface
-- Set your team's scoring thresholds (stars floor, recency cutoff, license rules)
-- Define your Foundation v0 template style (your voice, your mandatory sections, your frontmatter conventions)
-- Configure where Foundation v0 gets saved (inline only? auto-create file? push as PR?)
+**Customize für deine Agentur.** Dieser Skill ist der stack-agnostischste der sieben — die Customizations sind subtil aber meaningful:
+- Füg deine private GitHub-Org als Search-Surface hinzu
+- Setze die Scoring-Thresholds deines Teams (Stars-Floor, Recency-Cutoff, License-Rules)
+- Define den Style deines Foundation v0 Templates (deine Voice, deine Mandatory Sections, deine Frontmatter-Conventions)
+- Konfiguriere, wo Foundation v0 gespeichert wird (nur inline? Auto-Create File? Push als PR?)
 
-Open `CUSTOMIZE.md` for the 7-question conversation starter. 3 minutes.
+Öffne `CUSTOMIZE.md` für den 7-Fragen-Conversation-Starter. 3 Minuten.

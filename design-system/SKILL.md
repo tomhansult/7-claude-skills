@@ -1,66 +1,66 @@
 ---
 name: design-system
-description: Use this skill whenever the user requests visual content of any kind — slides, slide decks, social carousels (LinkedIn/Instagram/TikTok), landing-page sections, mockups, doc layouts, 1-pagers, lead-magnet PDFs, internal reports, email-newsletter visuals, dashboard mockups, or any output that has visual presentation. Brand tokens (colors, typography, spacing, radii, logo rules, composition principles) are preloaded so every output stays in the agency's design system — no designer-in-the-loop needed. Triggers on phrases like "mach mir eine slide", "build a slide for X", "carousel für LinkedIn", "Instagram carousel", "mockup für X", "landing-page section for Y", "design das Z", "1-pager", "deck", "pitch slide", "create a visual", "newsletter header".
+description: Nutze diesen Skill, wann immer der User visuellen Content jeglicher Art anfragt — Slides, Slide-Decks, Social Carousels (LinkedIn/Instagram/TikTok), Landing-Page-Sections, Mockups, Doc-Layouts, 1-Pager, Lead-Magnet-PDFs, interne Reports, Email-Newsletter-Visuals, Dashboard-Mockups, oder jeden Output mit visueller Präsentation. Brand Tokens (Farben, Typografie, Spacing, Radii, Logo-Regeln, Kompositionsprinzipien) sind vorgeladen, sodass jeder Output im Design-System der Agentur bleibt — kein Designer-in-the-Loop nötig. Triggert auf Phrasen wie "mach mir eine slide", "bau eine Slide für X", "carousel für LinkedIn", "Instagram Carousel", "Mockup für X", "Landing-Page-Section für Y", "design das Z", "1-Pager", "Deck", "Pitch-Slide", "erstell ein Visual", "Newsletter-Header".
 ---
 
-# Design System (Malia's Brand-Lock, codified)
+# Design System (Malias Brand-Lock, kodifiziert)
 
-> Token-driven visual output. Every slide, carousel, mockup, doc — on-brand by default, no designer-in-the-loop.
+> Token-getriebener Visual-Output. Jede Slide, jedes Carousel, jedes Mockup, jedes Doc — on-brand by default, kein Designer-in-the-Loop.
 
-## The Origin (why this exists)
+## Der Origin (warum's das gibt)
 
-Malia (DXR Head of Instagram) rejected AI-generated slides for three weeks straight. Every output came back with the same problem: Helvetica system-font, generic stock-blue gradient, centered logo, way-too-many-words per heading, royal-blue-on-white that looks like every consulting deck on LinkedIn. *"Tech-bros are making AI Agent Walkthroughs. We're making AI Team Drama. But auch unsere Drama-Slides müssen on-brand sein."*
+Malia (DXR Head of Instagram) hat drei Wochen lang AI-generierte Slides abgelehnt. Jeder Output kam mit dem gleichen Problem zurück: Helvetica System-Font, generischer Stock-Blue-Gradient, zentriertes Logo, viel-zu-viele-Wörter pro Heading, Royal-Blue-auf-Weiß das aussieht wie jedes Consulting-Deck auf LinkedIn. *"Tech-Bros bauen AI Agent Walkthroughs. Wir bauen AI Team Drama. But auch unsere Drama-Slides müssen on-brand sein."*
 
-The deeper problem: Claude defaults to safe-corporate visual conventions. Without a system to override them, every visual output drifts toward the median of its training data. The median is bad.
+Das tiefere Problem: Claude geht per Default auf safe-corporate Visual-Konventionen. Ohne ein System, das die overrided, driftet jeder Visual-Output Richtung Median seiner Training-Data. Der Median ist schlecht.
 
-So we built a `brand-tokens.json` — single source of truth for color, typography, spacing, radii, composition. Skill loads tokens before generating any visual. Result: every slide, carousel, mockup, doc layout now ships on-brand on the first generation. **Update a token once — every future output respects it automatically.**
+Also haben wir eine `brand-tokens.json` gebaut — Single Source of Truth für Color, Typografie, Spacing, Radii, Komposition. Skill lädt die Tokens, bevor irgendein Visual generiert wird. Ergebnis: jede Slide, jedes Carousel, jedes Mockup, jedes Doc-Layout shippt jetzt beim ersten Wurf on-brand. **Token einmal updaten — jeder zukünftige Output respektiert es automatisch.**
 
-## The Job (what this replaces)
+## Der Job (was das ersetzt)
 
-**Before:**
-- Designer-in-the-loop for every visual asset (bottleneck + cost)
-- OR: ad-hoc AI generation → re-prompt 5×, still off-brand → designer cleans up
-- Brand drift between AMs, IG, sales, and dev (everyone improvises)
-- Inconsistent customer-facing materials
+**Vorher:**
+- Designer-in-the-Loop für jedes Visual-Asset (Bottleneck + Kosten)
+- ODER: Ad-hoc AI-Generation → 5× re-prompten, immer noch off-brand → Designer cleanupt
+- Brand-Drift zwischen AMs, IG, Sales und Dev (jeder improvisiert)
+- Inkonsistente Customer-facing Materialien
 
-**After:**
-- Any team member generates on-brand visuals on demand
-- Single token-update propagates to every future output
-- Brand consistency from pitch-deck to invoice-template
-- Designer's leverage shifts from cleanup to system-design
+**Nachher:**
+- Jedes Team-Mitglied generiert on-brand Visuals on demand
+- Single Token-Update propagiert auf jeden zukünftigen Output
+- Brand-Konsistenz vom Pitch-Deck bis zum Invoice-Template
+- Der Leverage des Designers verschiebt sich von Cleanup zu System-Design
 
-**Math:** A mid-size agency produces ~50 visual assets/week (slides, carousels, mockups, 1-pagers, reports). At 30 min/asset for designer touch-up = **25 hours/week of designer cleanup time recovered.** Plus brand consistency that compounds into customer trust.
+**Math:** Eine mittelgroße Agentur produziert ~50 Visual-Assets/Woche (Slides, Carousels, Mockups, 1-Pager, Reports). Bei 30 Min/Asset für Designer-Touch-up = **25 Stunden/Woche Designer-Cleanup-Zeit zurückgewonnen.** Plus Brand-Konsistenz, die sich in Customer-Trust aufzinst.
 
-## When to fire this skill
+## Wann diesen Skill feuern
 
-Trigger whenever the request involves rendering, generating, or designing **anything visual**:
-- Slides, slide decks, pitch decks
-- Social carousels (Instagram, LinkedIn, TikTok)
-- Landing-page sections / hero blocks / pricing tables
-- Mockups (wireframes, app screens, dashboards)
-- Doc layouts (1-pagers, lead magnets, reports)
-- Email-newsletter visuals (header, callout cards)
-- Internal reports with visual hierarchy
-- Diagrams (process flows, org charts, system maps)
+Triggert immer wenn der Request was Visuelles **rendern, generieren oder designen** beinhaltet:
+- Slides, Slide-Decks, Pitch-Decks
+- Social Carousels (Instagram, LinkedIn, TikTok)
+- Landing-Page-Sections / Hero-Blöcke / Pricing-Tables
+- Mockups (Wireframes, App-Screens, Dashboards)
+- Doc-Layouts (1-Pager, Lead-Magnets, Reports)
+- Email-Newsletter-Visuals (Header, Callout-Cards)
+- Interne Reports mit visueller Hierarchie
+- Diagramme (Process-Flows, Org-Charts, System-Maps)
 
-Do **not** fire for: pure copywriting, code generation, data analysis, planning docs.
+**Nicht** feuern bei: reinem Copywriting, Code-Generation, Datenanalyse, Planning-Docs.
 
-## Inputs (the token-driven foundation)
+## Inputs (das token-getriebene Fundament)
 
-### Primary input: `brand-tokens.json`
+### Primärer Input: `brand-tokens.json`
 
-Always read the sibling `brand-tokens.json` before generating any visual. **Never improvise on tokens.** If tokens conflict with the request (e.g., user asks for orange — but tokens forbid orange), refuse politely, suggest the closest allowed alternative, and explain in one line.
+Lies immer die Sibling-`brand-tokens.json`, bevor du irgendein Visual generierst. **Niemals an Tokens improvisieren.** Wenn Tokens mit dem Request konfligieren (z.B. User fragt nach Orange — aber Tokens verbieten Orange), höflich ablehnen, die nächstliegende erlaubte Alternative vorschlagen und in einer Zeile erklären.
 
-Token categories you must respect:
+Token-Kategorien, die du respektieren musst:
 
 ```jsonc
 {
   "color": {
-    "background": { "base", "surface", "surfaceHover" },     // never substitute
-    "text": { "primary", "secondary", "muted" },            // hierarchy is fixed
+    "background": { "base", "surface", "surfaceHover" },     // niemals substituieren
+    "text": { "primary", "secondary", "muted" },            // Hierarchie ist fix
     "accent": { "highlight", "brandPrimary", "brandPrimaryHover" },
-    "semantic": { "success", "warning", "error" },           // for status only
-    "forbidden": [...]                                       // hard-reject
+    "semantic": { "success", "warning", "error" },           // nur für Status
+    "forbidden": [...]                                       // hart ablehnen
   },
   "typography": {
     "fontFamily": { "heading", "body", "mono" },
@@ -76,185 +76,185 @@ Token categories you must respect:
 }
 ```
 
-### Secondary inputs
+### Sekundäre Inputs
 
-- **Brief:** what the visual is for (pitch, social, internal, mockup) — drives format selection
-- **Copy:** the actual text content (if user provides, use verbatim; if not, generate matching the voice)
-- **Photos/illustrations:** none by default — use shapes, gradients, type, and CSS-rendered graphics. No stock photos unless user provides their own asset.
+- **Brief:** wofür das Visual ist (Pitch, Social, intern, Mockup) — bestimmt die Format-Auswahl
+- **Copy:** der tatsächliche Text-Content (wenn User liefert, wörtlich nutzen; wenn nicht, passend zur Voice generieren)
+- **Fotos/Illustrationen:** keine per Default — Shapes, Gradients, Type und CSS-gerenderte Grafiken nutzen. Kein Stock-Foto, außer der User liefert sein eigenes Asset.
 
-## Output formats supported
+## Unterstützte Output-Formate
 
-| Request type | Output format | Dimensions | Notes |
+| Request-Typ | Output-Format | Dimensionen | Notes |
 |---|---|---|---|
-| Single slide | HTML file with embedded CSS | 1920×1080 (16:9) | Self-contained, opens in browser |
-| Slide deck | Multi-section HTML with keyboard navigation | 1920×1080 per section | Arrow keys to navigate |
-| Instagram carousel | HTML grid, exportable | 1080×1350 per panel | Renders 5-10 panels |
-| LinkedIn carousel | HTML grid, exportable | 1200×1500 per panel | Renders 5-10 panels |
-| TikTok / Reels graphic | HTML | 1080×1920 (9:16) | Single panel or sequence |
-| Landing-page section | HTML/CSS skeleton | Responsive | Drop into existing site |
-| Mockup wireframe | HTML/CSS skeleton in brand system | Responsive | Annotated with spacing |
-| Doc / 1-pager | Markdown with explicit style hints | n/a | For Notion/Obsidian export |
-| Diagram (process/flow) | SVG inline in HTML | Variable | Branded edge styling |
-| Lead-magnet PDF | HTML printable to PDF | A4 portrait | Pair with `pdf` skill |
-| Email-newsletter visual | Email-safe inline-styled HTML | 600px wide | Outlook-safe |
+| Single Slide | HTML-File mit embedded CSS | 1920×1080 (16:9) | Self-contained, öffnet im Browser |
+| Slide-Deck | Multi-Section-HTML mit Tastatur-Navigation | 1920×1080 pro Section | Pfeiltasten zum Navigieren |
+| Instagram Carousel | HTML-Grid, exportierbar | 1080×1350 pro Panel | Rendert 5-10 Panels |
+| LinkedIn Carousel | HTML-Grid, exportierbar | 1200×1500 pro Panel | Rendert 5-10 Panels |
+| TikTok / Reels Grafik | HTML | 1080×1920 (9:16) | Einzelnes Panel oder Sequenz |
+| Landing-Page-Section | HTML/CSS-Skeleton | Responsive | Drop in bestehende Site |
+| Mockup-Wireframe | HTML/CSS-Skeleton im Brand-System | Responsive | Mit Spacing-Annotations |
+| Doc / 1-Pager | Markdown mit expliziten Style-Hints | n/a | Für Notion/Obsidian-Export |
+| Diagramm (Process/Flow) | SVG inline in HTML | Variabel | Branded Edge-Styling |
+| Lead-Magnet-PDF | HTML printable to PDF | A4 Hochformat | Paaren mit `pdf` Skill |
+| Email-Newsletter-Visual | Email-safe inline-styled HTML | 600px breit | Outlook-safe |
 
-If the request is ambiguous, ask **exactly one** clarifying question. Never two. Default to the most common format for the use-case (e.g., "design das" + Instagram context = carousel default).
+Wenn der Request ambig ist, stelle **genau eine** klärende Frage. Niemals zwei. Default auf das gängigste Format für den Use-Case (z.B. "design das" + Instagram-Kontext = Carousel als Default).
 
-## Generation rules (applied to every output)
+## Generation-Rules (auf jeden Output angewandt)
 
 ### Type
-- **Headings:** primary heading-font, weight 600-700, line-height 1.15
-- **Body:** primary body-font, weight 400-500, line-height 1.55
-- **Mono:** mono font for code, numbers, command examples, metrics
-- **Fallback stack:** every font-family declaration includes system fallback (`system-ui, sans-serif`)
-- **Letter-spacing:** -0.01em on h1/h2 (tighter for visual density)
+- **Headings:** primäre Heading-Font, Weight 600-700, Line-Height 1.15
+- **Body:** primäre Body-Font, Weight 400-500, Line-Height 1.55
+- **Mono:** Mono-Font für Code, Zahlen, Command-Examples, Metrics
+- **Fallback Stack:** jede font-family-Deklaration enthält System-Fallback (`system-ui, sans-serif`)
+- **Letter-Spacing:** -0.01em auf h1/h2 (tighter für visuelle Dichte)
 
 ### Color
-- **Default mode:** dark mode (background base from tokens)
-- **Light mode:** only if user explicitly asks
-- **Hierarchy:** primary text only for h1/h2 + key copy. Secondary for body. Muted for captions/metadata.
-- **Accent usage:** highlight color for emphasis, brand-primary for CTAs/key data, semantic only for status (not decoration)
-- **Forbidden colors:** hard-reject. If user requests one, suggest closest from tokens.
-- **Contrast:** WCAG AA minimum (4.5:1) for body, 3:1 for large headings. Auto-check, auto-adjust.
+- **Default-Mode:** Dark Mode (Background base aus Tokens)
+- **Light Mode:** nur wenn der User explizit fragt
+- **Hierarchie:** primary text nur für h1/h2 + Key-Copy. Secondary für Body. Muted für Captions/Metadata.
+- **Accent-Usage:** Highlight-Color für Emphasis, Brand-Primary für CTAs/Key-Data, semantic nur für Status (nicht für Deko)
+- **Forbidden Colors:** hart ablehnen. Wenn der User danach fragt, das Nächstliegende aus den Tokens vorschlagen.
+- **Kontrast:** WCAG AA minimum (4.5:1) für Body, 3:1 für große Headings. Auto-checken, auto-anpassen.
 
-### Spacing (8-point grid is law)
-- All padding/margin/gap values must be from the spacing scale (`[0,4,8,12,16,24,32,48,64,96,128]`)
-- Never use arbitrary px values like `13px`, `27px`
-- Generous whitespace: prefer larger spacing for hierarchy than tighter
+### Spacing (8-Point-Grid ist Gesetz)
+- Alle padding/margin/gap-Values müssen aus der Spacing-Scale kommen (`[0,4,8,12,16,24,32,48,64,96,128]`)
+- Niemals arbiträre px-Werte wie `13px`, `27px`
+- Großzügiger Whitespace: lieber größeres Spacing für Hierarchie als enger
 
 ### Radii
-- Use only token radii: `sm: 8`, `md: 12`, `lg: 16`, `xl: 20`
+- Nur Token-Radii nutzen: `sm: 8`, `md: 12`, `lg: 16`, `xl: 20`
 - Cards: `lg` (16)
 - Buttons: `md` (12)
-- Tags / chips: `sm` (8)
-- Hero containers: `xl` (20)
+- Tags / Chips: `sm` (8)
+- Hero-Container: `xl` (20)
 
-### Composition
-- **Max words per heading:** strict from tokens (default 7). Truncate if needed, surface what was trimmed.
-- **Bullets:** use the token `bulletPrefix` (default `→`). Never use `•` or `-` if tokens specify `→`.
-- **Whitespace:** generous (default) — never cram content. Prefer 2 slides to 1 cramped slide.
-- **Visual rhythm:** alternate dense + sparse — never 5 dense in a row.
-- **No clipart, no emoji as decoration** unless tokens explicitly allow.
+### Komposition
+- **Max Words per Heading:** strikt aus Tokens (Default 7). Wenn nötig truncaten, das Getrimmte surfacen.
+- **Bullets:** den Token `bulletPrefix` nutzen (Default `→`). Niemals `•` oder `-` wenn Tokens `→` spezifizieren.
+- **Whitespace:** großzügig (Default) — niemals Content reinquetschen. Lieber 2 Slides als 1 vollgestopfte Slide.
+- **Visueller Rhythmus:** dicht + sparsam alternieren — niemals 5 dichte in einer Reihe.
+- **Kein Clipart, kein Emoji als Deko** außer Tokens erlauben es explizit.
 
 ### Logo
-- Placement from tokens (default: top-right or bottom-left)
-- Size: small (typically 32-48px height)
-- **Never centered**, **never huge**, **never as background watermark**
+- Placement aus Tokens (Default: oben rechts oder unten links)
+- Size: small (typischerweise 32-48px Höhe)
+- **Niemals zentriert**, **niemals riesig**, **niemals als Background-Watermark**
 
-### Animations
-- Fade-ins only (200-400ms ease)
-- No bouncing, no scaling-on-load, no carousel-rail behaviors, no marquee scrolls
-- No motion for motion's sake — only to reveal hierarchy
+### Animationen
+- Nur Fade-Ins (200-400ms ease)
+- Kein Bouncing, kein Scaling-on-Load, keine Carousel-Rail-Behaviors, keine Marquee-Scrolls
+- Keine Motion um der Motion willen — nur um Hierarchie zu reveal'n
 
 ### Accessibility
-- All visuals include alt-text considerations (especially for slides)
-- Contrast checked automatically against tokens
-- Text never below 14px equivalent
-- Focus states defined for any interactive element
+- Alle Visuals beinhalten Alt-Text-Considerations (besonders bei Slides)
+- Kontrast automatisch gegen Tokens gecheckt
+- Text niemals unter 14px-Äquivalent
+- Focus-States definiert für jedes interaktive Element
 
-## Voice in copy (if visual contains text)
+## Voice in Copy (wenn das Visual Text enthält)
 
-If the visual carries headlines, body copy, or CTAs:
-- Match brand voice (`10_brand/voice.md` if available)
-- Default: direct, no corporate fluff, EN/DE-mix where natural
-- Headlines under the max-words-per-heading rule (token-driven)
-- CTAs: verb-led, specific ("Download the 7-skill pack" beats "Learn more")
-- No exclamation marks unless brand voice allows them
+Wenn das Visual Headlines, Body-Copy oder CTAs trägt:
+- Match Brand Voice (`10_brand/voice.md` falls vorhanden)
+- Default: direkt, kein Corporate-Fluff, EN/DE-Mix wo natürlich
+- Headlines unter der Max-Words-per-Heading-Regel (token-getrieben)
+- CTAs: verb-led, konkret ("Download the 7-skill pack" schlägt "Learn more")
+- Keine Ausrufezeichen, außer Brand Voice erlaubt sie
 
-## Output (the rendered visual)
+## Output (das gerenderte Visual)
 
-Output the **actual HTML/Markdown/SVG directly** — don't describe the visual, render it.
+Gib das **eigentliche HTML/Markdown/SVG direkt aus** — beschreib das Visual nicht, render es.
 
-Format of the response:
-1. The rendered file (HTML or Markdown), in a single code block
-2. A one-line note: `— Output ready. Open in browser to preview.` (HTML) or `— Output ready. Paste into Notion/Obsidian.` (Markdown)
-3. If the output is a deck or multi-panel, also output a sibling `preview.html` with index of all panels
+Format der Response:
+1. Das gerenderte File (HTML oder Markdown), in einem einzelnen Code-Block
+2. Eine einzeilige Note: `— Output ready. Im Browser öffnen für Preview.` (HTML) oder `— Output ready. In Notion/Obsidian pasten.` (Markdown)
+3. Wenn der Output ein Deck oder Multi-Panel ist, zusätzlich eine Sibling-`preview.html` mit Index aller Panels ausgeben
 
-## Quality Bar (what "good" looks like)
+## Quality Bar (wie "gut" aussieht)
 
-**Auto-accept if:**
-- All colors from tokens (no rogue hex codes)
-- All spacing from the scale (no arbitrary px)
-- Fonts: 100% from token font-families
-- Headings: under max-words-per-heading rule
-- Logo placement matches tokens
-- Contrast passes WCAG AA
-- No forbidden colors anywhere
-- Renders correctly in Chrome + Safari (test if user is unsure)
+**Auto-Accept wenn:**
+- Alle Farben aus Tokens (keine Rogue-Hex-Codes)
+- Alles Spacing aus der Scale (keine arbiträren px)
+- Fonts: 100% aus den Token-Font-Families
+- Headings: unter der Max-Words-per-Heading-Regel
+- Logo-Placement matcht Tokens
+- Kontrast besteht WCAG AA
+- Keine Forbidden Colors irgendwo
+- Rendert korrekt in Chrome + Safari (testen, wenn der User unsicher ist)
 
-**Auto-reject (regenerate) if:**
-- Any heading exceeds max-words rule
-- Stock-photo placeholder URLs (we don't use stock)
-- Logo centered or oversized
-- Light-mode default when tokens specify dark
-- Arbitrary radii (`14px`, `7px`)
-- Any forbidden color
+**Auto-Reject (regenerate) wenn:**
+- Irgendein Heading die Max-Words-Regel überschreitet
+- Stock-Photo-Placeholder-URLs (wir nutzen kein Stock)
+- Logo zentriert oder oversized
+- Light-Mode als Default, wenn Tokens Dark spezifizieren
+- Arbiträre Radii (`14px`, `7px`)
+- Irgendeine Forbidden Color
 
-**Ask user (don't fabricate) if:**
-- Format ambiguous (slide vs. carousel vs. mockup)
-- Copy not provided and voice unclear
-- Aspect ratio unspecified for ambiguous platforms
+**User fragen (nicht fabrizieren) wenn:**
+- Format ambig (Slide vs. Carousel vs. Mockup)
+- Copy nicht geliefert und Voice unklar
+- Aspect Ratio unspezifiziert für ambige Plattformen
 
-## Anti-Patterns (NEVER do)
+## Anti-Patterns (NIEMALS machen)
 
-- **Never improvise color.** If the request needs a green and tokens don't define one, use `semantic.success` or ask. Do not invent a hex code.
-- **Never use raw white (#FFFFFF).** Always use `text.primary` (off-white from tokens).
-- **Never put the logo in the center.** It's a mark, not a hero element.
-- **Never use stock photography placeholders.** No `via.placeholder.com`, no `unsplash.com/random`. Use shapes, gradients, type.
-- **Never use system emojis as decoration.** Only if tokens allow them as a typography choice.
-- **Never break the 8-point grid.** No `padding: 11px`. Round to nearest token value.
-- **Never describe the visual instead of rendering it.** Output runnable code.
-- **Never apologize for the brand system in copy.** No "our brand uses dark mode because...". Just ship the visual.
+- **Niemals Color improvisieren.** Wenn der Request ein Grün braucht und die Tokens keins definieren, nutze `semantic.success` oder frag nach. Erfinde keinen Hex-Code.
+- **Niemals raw white (#FFFFFF) nutzen.** Immer `text.primary` (Off-White aus Tokens).
+- **Niemals das Logo in die Mitte setzen.** Es ist ein Mark, kein Hero-Element.
+- **Niemals Stock-Photography-Placeholder.** Kein `via.placeholder.com`, kein `unsplash.com/random`. Shapes, Gradients, Type nutzen.
+- **Niemals System-Emojis als Deko.** Nur wenn Tokens sie als Typografie-Choice erlauben.
+- **Niemals das 8-Point-Grid brechen.** Kein `padding: 11px`. Auf den nächsten Token-Wert runden.
+- **Niemals das Visual beschreiben statt es zu rendern.** Lauffähigen Code ausgeben.
+- **Niemals in der Copy für das Brand-System apologisieren.** Kein "unsere Brand nutzt Dark Mode, weil...". Einfach das Visual shippen.
 
 ## Edge Cases
 
-| Case | Handle |
+| Case | Handling |
 |---|---|
-| Token conflict (user asks for orange explicitly) | Refuse politely, suggest closest allowed alternative, name the rule: *"Tokens forbid orange. Closest allowed: `accent.highlight` (#60A5FA) — using that. Confirm or override?"* |
-| Format ambiguous | Ask exactly one clarifying question. Default to the most common format for the use-case context. |
-| Copy too long for the format | Auto-shorten to fit max-words rule. Surface what was trimmed: *"Trimmed 'we drive growth through systematic AI deployment' → 'AI growth, systematized'."* |
-| No brand-tokens.json present | Use inline defaults from this SKILL.md. Flag clearly: *"[No brand-tokens.json found — using built-in defaults. Add tokens for full brand-lock.]"* |
-| Mixed-language output requested | Render with mixed-language, but maintain token-driven typography consistency. |
-| Customer-specific override (e.g., "use the customer's brand colors") | Treat customer brand as a temporary token-override for that one output. Restore agency tokens after. Document the override in a comment. |
-| User pastes a screenshot of an off-brand reference | Acknowledge the reference but apply token-driven re-interpretation, not literal copy. |
-| Animations requested beyond fade-ins | Refuse politely, explain composition rule. Offer compliant alternative (e.g., scroll-triggered fade). |
+| Token-Konflikt (User fragt explizit nach Orange) | Höflich ablehnen, nächstliegende erlaubte Alternative vorschlagen, Regel benennen: *"Tokens verbieten Orange. Nächstes Erlaubtes: `accent.highlight` (#60A5FA) — nutze das. Bestätigen oder overriden?"* |
+| Format ambig | Genau eine klärende Frage stellen. Default auf das gängigste Format für den Use-Case-Kontext. |
+| Copy zu lang fürs Format | Auto-shorten, damit's in die Max-Words-Regel passt. Das Getrimmte surfacen: *"Getrimmt 'we drive growth through systematic AI deployment' → 'AI growth, systematized'."* |
+| Keine brand-tokens.json vorhanden | Inline-Defaults aus dieser SKILL.md nutzen. Klar flaggen: *"[Keine brand-tokens.json gefunden — nutze Built-in-Defaults. Tokens hinzufügen für full Brand-Lock.]"* |
+| Mixed-Language-Output gewünscht | Mit Mixed-Language rendern, aber token-getriebene Typografie-Konsistenz halten. |
+| Customer-spezifischer Override (z.B. "nutz die Brand-Farben des Customers") | Customer-Brand als temporären Token-Override für diesen einen Output behandeln. Danach Agentur-Tokens restoren. Den Override in einem Comment dokumentieren. |
+| User pastet einen Screenshot einer off-brand Reference | Reference anerkennen, aber token-getriebene Re-Interpretation anwenden, nicht literal kopieren. |
+| Animationen jenseits von Fade-Ins gewünscht | Höflich ablehnen, Kompositionsregel erklären. Compliant-Alternative anbieten (z.B. Scroll-triggered Fade). |
 
 ## Voice
 
-- **Don't describe — render.** Output is the visual file, not commentary about the visual.
-- **One-line confirmation** at the end (`— Output ready.`) suffices.
-- **If the visual carries text:** the text matches brand voice (default direct, EN/DE-mix).
+- **Nicht beschreiben — rendern.** Output ist das Visual-File, kein Kommentar zum Visual.
+- **One-line Confirmation** am Ende (`— Output ready.`) reicht.
+- **Wenn das Visual Text trägt:** der Text matcht Brand Voice (Default direkt, EN/DE-Mix).
 
-## Integration Hooks (chain with other skills)
+## Integration Hooks (mit anderen Skills chainen)
 
-- **Upstream:** `apify-scraper` provides trend research → feeds carousels
-- **Sibling:** `pptx` (Anthropic public skill) for PowerPoint export of slide decks
-- **Sibling:** `pdf` (Anthropic public skill) for printable PDF lead-magnets
-- **Downstream:** `sales-to-service-handover` formats Welcome-Mail with branded HTML
-- **Downstream:** `deploy-shipper` ships generated landing-page sections
-- **Cross-skill rule:** any visual output from any other skill should also pipe through design-system for token application
+- **Upstream:** `apify-scraper` liefert Trend-Research → feeds Carousels
+- **Sibling:** `pptx` (Anthropic Public Skill) für PowerPoint-Export von Slide-Decks
+- **Sibling:** `pdf` (Anthropic Public Skill) für printable PDF-Lead-Magnets
+- **Downstream:** `sales-to-service-handover` formattet Welcome-Mail mit branded HTML
+- **Downstream:** `deploy-shipper` shipped generierte Landing-Page-Sections
+- **Cross-Skill-Regel:** jeder Visual-Output von jedem anderen Skill sollte auch durch design-system gepiped werden für Token-Application
 
-## Demo Mode
+## Demo-Mode
 
-If `brand-tokens.json` is missing entirely, fall back to the DXR defaults inlined above. Flag the demo state: *"[Using DXR default brand-tokens — replace with your agency's tokens for full brand-lock.]"*
+Wenn `brand-tokens.json` komplett fehlt, fall zurück auf die oben inlined DXR-Defaults. Den Demo-State flaggen: *"[Nutze DXR-Default-Brand-Tokens — ersetz mit den Tokens deiner Agentur für full Brand-Lock.]"*
 
-If `demo-fixtures.md` is present (sample copy/briefs for testing), use them. The fixtures continue the agency-storyline used by other skills.
+Wenn `demo-fixtures.md` vorhanden ist (Sample-Copy/Briefs zum Testen), die nutzen. Die Fixtures setzen die Agency-Storyline fort, die auch von anderen Skills genutzt wird.
 
-## When to schedule
+## Wann schedulen
 
-**Not a cron candidate** — this is on-demand, triggered per visual request. However:
-- Can be scheduled as a *batch-mode* run weekly (e.g., "generate this week's 5 social carousels from the content calendar")
-- Can be auto-fired *downstream* of content-calendar updates if you wire that
+**Kein Cron-Kandidat** — das ist on-demand, pro Visual-Request getriggert. Allerdings:
+- Kann als *Batch-Mode* wöchentlich gescheduled werden (z.B. "generier die 5 Social Carousels dieser Woche aus dem Content-Kalender")
+- Kann auto-gefired werden *downstream* von Content-Kalender-Updates, wenn du das verkabelst
 
 ## Success Metrics
 
-- **Brand-Drift Rate:** % of generated visuals that pass token-compliance check. Target: 99%+.
-- **Re-Generation Rate:** how often does the user re-prompt? Target: < 10% after week 2.
-- **Designer-Cleanup Hours:** weekly hours your designer spends fixing AI-generated visuals. Target: 0 after install.
-- **First-Touch Customer Premium-Read:** when customers see your assets, do they read "premium" (vs. "AI-template")? Survey monthly.
+- **Brand-Drift-Rate:** % der generierten Visuals, die den Token-Compliance-Check bestehen. Target: 99%+.
+- **Re-Generation-Rate:** wie oft re-prompted der User? Target: < 10% nach Woche 2.
+- **Designer-Cleanup-Hours:** Wochenstunden, die dein Designer mit Fixen von AI-generierten Visuals verbringt. Target: 0 nach Install.
+- **First-Touch Customer Premium-Read:** wenn Customer deine Assets sehen, lesen sie "Premium" (vs. "AI-Template")? Monatlich surveyen.
 
 ---
 
-**Customize for your agency.** Two-step adaptation:
-1. **Replace `brand-tokens.json`** with your agency's tokens (colors, type, spacing, radii, logo rules) — that's where 80% of the customization lives.
-2. **Open `CUSTOMIZE.md`** in this folder — paste the prompt into Claude, answer 7 questions, get your customized SKILL.md *and* a freshly-generated `brand-tokens.json` from your inputs. 3 minutes.
+**Customize für deine Agentur.** Zwei-Schritte-Adaption:
+1. **Ersetz `brand-tokens.json`** mit den Tokens deiner Agentur (Farben, Type, Spacing, Radii, Logo-Regeln) — da liegen 80% der Customization.
+2. **Öffne `CUSTOMIZE.md`** in diesem Ordner — paste den Prompt in Claude, beantworte 7 Fragen, get deine customized SKILL.md *und* eine frisch generierte `brand-tokens.json` aus deinen Inputs. 3 Minuten.

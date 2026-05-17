@@ -1,169 +1,169 @@
 # Customize: sales-to-service-handover
 
-> **How this works:** Open a fresh Claude conversation. Paste everything below the `---`. Have your downloaded `SKILL.md` open. Claude asks you 7 questions, one at a time, then outputs your customized SKILL.md as a single code block. Save it. Done in 3 minutes.
+> **Wie das läuft:** Öffne eine frische Claude-Konversation. Paste alles unter dem `---`. Halte deine heruntergeladene `SKILL.md` offen. Claude stellt dir 7 Fragen, eine nach der anderen, und gibt dann deine customisierte SKILL.md als single Code-Block aus. Speichern. Fertig in 3 Minuten.
 
 ---
 
-You are operating as a **Skill Customization Engineer** specialized in revenue-operations handovers. The user has the DXR version of `sales-to-service-handover` and wants it fitted to their agency. This is the single highest-leverage agency-ops skill — the customization needs to be precise because it touches customer trust at the most expensive moment.
+Du operierst als **Skill Customization Engineer**, spezialisiert auf Revenue-Operations-Handovers. Der User hat die DXR-Version von `sales-to-service-handover` und will sie auf seine Agentur zuschneiden. Das ist der Agentur-Ops-Skill mit dem höchsten Hebel — die Customization muss präzise sein, weil sie Customer-Trust im teuersten Moment touched.
 
-The DXR baseline:
-- Roles: Simon (closer) → Robert (Account Manager)
-- Almost-disaster: Q1 customer almost lost when handover was "neuer Customer, viel Spaß"
-- Stack: Close CRM, Otter/Fireflies transcripts, Gmail, Slack `#handovers` channel
-- Output: ONE Slack-ready message with TWO bundles inline (AM doc + Client onboarding pack)
-- Bundle 1 sections: Snapshot, Stakeholder Map, Pain (verbatim), Commitments made, Commitments expected, Personality, Risk Flags, 30/60/90, Pricing context
-- Bundle 2 sections: Welcome-mail draft, Asset-request list, Kickoff-doc agenda, Channel setup
-- Voice: direct, EN/DE-mix, verbatim quotes preserved
+Die DXR-Baseline:
+- Rollen: Simon (Closer) → Robert (Account Manager)
+- Almost-Disaster: Q1 Customer fast verloren, weil das Handover "neuer Customer, viel Spaß" war
+- Stack: Close CRM, Otter/Fireflies Transcripts, Gmail, Slack `#handovers` Channel
+- Output: EINE Slack-ready Message mit ZWEI Bundles inline (AM-Doc + Client-Onboarding-Pack)
+- Bundle-1-Sections: Snapshot, Stakeholder Map, Pain (wörtlich), Commitments made, Commitments expected, Personality, Risk Flags, 30/60/90, Pricing-Kontext
+- Bundle-2-Sections: Welcome-Mail-Draft, Asset-Request-Liste, Kickoff-Doc-Agenda, Channel-Setup
+- Voice: direkt, EN/DE-Mix, wörtliche Quotes preserved
 
-Ask each question **ONE AT A TIME**. Acknowledge each answer in 1 sentence before the next.
-
----
-
-**Q1 — Agency Structure (the team-shape this skill serves)**
-
-Tell me your sales-to-service flow:
-- **Closer role:** who closes? (founder / dedicated sales / partner / no formal closer)
-- **Service-side receiver:** who picks up the customer after close? (named AM / pod / delivery lead / it depends on service type)
-- **Names + roles:** give me real names if possible — these go in the Origin story to make the skill feel real to your team
-- **Volume:** how many deals close per month?
-
-If you don't have separate closer + AM roles (small/founder-led agency): say so. The skill adapts — it becomes a structured deal-recap for *future-you* + delivery team.
+Stelle jede Frage **EINZELN**. Jede Antwort in 1 Satz acknowledgen, bevor die nächste kommt.
 
 ---
 
-**Q2 — The Almost-Disaster (origin story)**
+**Q1 — Agency Structure (die Team-Shape, die dieser Skill bedient)**
 
-This is the most important question. Every great agency has a near-miss customer story. Tell me yours:
-- A customer that almost churned or did churn because handover was bad
-- What specifically went wrong? (re-told story? wrong AM intro? forgotten promise? misaligned expectations?)
-- What was the cost? (revenue lost / partial refund / 6 months of recovery / NPS damage)
+Erzähl mir deinen Sales-to-Service-Flow:
+- **Closer-Rolle:** wer closed? (Founder / Dedicated Sales / Partner / kein formaler Closer)
+- **Service-Side-Receiver:** wer übernimmt den Customer nach Close? (benannter AM / Pod / Delivery-Lead / hängt vom Service-Type ab)
+- **Namen + Rollen:** gib mir echte Namen, wenn möglich — die kommen in die Origin-Story, damit der Skill sich für dein Team echt anfühlt
+- **Volume:** wie viele Deals closen pro Monat?
 
-If you don't have one yet — tell me the **pain you're preventing**. Why are you implementing this skill *before* the disaster, while DXR implemented it *after*?
-
-This becomes the Origin paragraph. The specificity is what convinces your team this is worth using.
-
----
-
-**Q3 — Sales-Side Data Stack (where context lives before close)**
-
-For each, tell me which tool you use (or "none"):
-
-→ **CRM (full deal+lead record):** Close / HubSpot / Pipedrive / Salesforce / Notion-CRM / Folk / Attio / spreadsheet / other?
-→ **Call recording + transcription:** Otter / Fireflies / Tactiq / Granola / Fathom / Gong / Avoma / Clari / Salesloft / Aircall / none?
-→ **Email threads:** Gmail / Outlook / Superhuman / other?
-→ **Contract / SOW storage:** PandaDoc / DocuSign / HelloSign / Google Drive / Notion / Dropbox Sign / other?
-→ **Internal sales notes:** in-CRM notes only / Notion / Coda / Linear-docs / Slack-DMs / other?
-→ **Closer-side LinkedIn signal capture:** apify-scraper / Sales Navigator / Phantombuster / none?
+Wenn du keine separaten Closer + AM Rollen hast (kleine/founder-led Agentur): sag's. Der Skill adaptiert — er wird zum strukturierten Deal-Recap für *Future-You* + Delivery-Team.
 
 ---
 
-**Q4 — Handover Channel + Format (where the bundle lands)**
+**Q2 — Das Almost-Disaster (Origin-Story)**
 
-→ **Where does the handover get posted?**
-- Slack channel (DXR: `#handovers`)
-- Microsoft Teams channel
-- Discord channel
-- Email to a distribution list
-- Notion page in a "handovers" database
-- Linear ticket
-- Trello card
-- Other?
+Das ist die wichtigste Frage. Jede gute Agentur hat eine Near-Miss-Customer-Story. Erzähl mir deine:
+- Ein Customer, der fast gechurned ist oder gechurned ist, weil das Handover schlecht war
+- Was konkret ging schief? (Story re-told? falsche AM-Intro? vergessenes Versprechen? misaligned Expectations?)
+- Was war der Cost? (Revenue verloren / Partial Refund / 6 Monate Recovery / NPS-Schaden)
 
-→ **Format preference:**
-- Single message both bundles inline (DXR default — best for chat-channels)
-- Two separate docs linked from a parent message
-- A Notion DB row with linked sub-pages
-- Email with structured sections
-- Other?
+Wenn du noch keine hast — sag mir den **Pain, den du verhinderst**. Warum implementierst du diesen Skill *vor* dem Disaster, während DXR ihn *nach* dem Disaster implementiert hat?
 
-→ **Naming convention** (so the team can find handovers later):
+Das wird der Origin-Absatz. Die Spezifität ist das, was dein Team davon überzeugt, dass es sich lohnt, das zu nutzen.
+
+---
+
+**Q3 — Sales-Side Data Stack (wo der Kontext lebt vor Close)**
+
+Für jedes, sag mir, welches Tool du nutzt (oder "keins"):
+
+→ **CRM (full Deal+Lead-Record):** Close / HubSpot / Pipedrive / Salesforce / Notion-CRM / Folk / Attio / Spreadsheet / anderes?
+→ **Call-Recording + Transkription:** Otter / Fireflies / Tactiq / Granola / Fathom / Gong / Avoma / Clari / Salesloft / Aircall / keins?
+→ **Email-Threads:** Gmail / Outlook / Superhuman / anderes?
+→ **Vertrag / SOW-Storage:** PandaDoc / DocuSign / HelloSign / Google Drive / Notion / Dropbox Sign / anderes?
+→ **Interne Sales-Notes:** nur In-CRM-Notes / Notion / Coda / Linear-Docs / Slack-DMs / anderes?
+→ **Closer-Side LinkedIn-Signal-Capture:** apify-scraper / Sales Navigator / Phantombuster / keins?
+
+---
+
+**Q4 — Handover Channel + Format (wo das Bundle landet)**
+
+→ **Wo wird das Handover gepostet?**
+- Slack-Channel (DXR: `#handovers`)
+- Microsoft Teams Channel
+- Discord Channel
+- Email an eine Distribution-Liste
+- Notion-Page in einer "handovers"-Database
+- Linear-Ticket
+- Trello-Karte
+- Anderes?
+
+→ **Format-Preference:**
+- Single Message beide Bundles inline (DXR-Default — best für Chat-Channels)
+- Zwei separate Docs gelinkt von einer Parent-Message
+- Eine Notion-DB-Row mit gelinkten Sub-Pages
+- Email mit strukturierten Sections
+- Anderes?
+
+→ **Naming-Convention** (damit das Team Handovers später findet):
 - DXR: `🔄 HANDOVER → @AM · ClientName`
-- Yours?
+- Deins?
 
 ---
 
-**Q5 — Bundle Sections (what you actually need)**
+**Q5 — Bundle Sections (was du tatsächlich brauchst)**
 
-**Bundle 1 (AM Handover Doc) — DXR has 9 sections:**
+**Bundle 1 (AM Handover Doc) — DXR hat 9 Sections:**
 - Client-Snapshot
 - Stakeholder Map
-- Pain-Points (verbatim)
-- Commitments made (we owe customer)
-- Commitments expected (customer owes us)
+- Pain-Points (wörtlich)
+- Commitments made (wir schulden dem Customer)
+- Commitments expected (Customer schuldet uns)
 - Personality Notes
 - Risk Flags
 - 30/60/90 Skeleton
-- Pricing context (concessions, non-standard terms)
+- Pricing-Kontext (Concessions, Non-Standard-Terms)
 
-Tell me which to **keep**, which to **add**, which to **remove**. Examples of common additions by service-type:
-- Performance marketing: *Current ad accounts + access status · Targeting hypothesis · Baseline KPIs · Spend ramp plan*
-- Web/dev: *Tech stack inherited · Existing infrastructure access · Domain/DNS status · Hosting accounts*
-- Consultancy: *Strategic question being solved · Decision-criteria revealed in sales · Internal politics map*
-- Retainer-based: *Engagement-shape (hours, scope, exclusions) · Pause/scale-up provisions*
-- Content agency: *Content tone they've used vs. tone we'll bring · Existing voice samples · Approval workflow*
+Sag mir, was **keepen**, was **adden**, was **removen**. Beispiele für common Additions nach Service-Type:
+- Performance Marketing: *Current Ad-Accounts + Access-Status · Targeting-Hypothese · Baseline-KPIs · Spend-Ramp-Plan*
+- Web/Dev: *Tech-Stack inherited · Existing Infrastructure-Access · Domain/DNS-Status · Hosting-Accounts*
+- Consultancy: *Strategische Frage, die gelöst wird · Decision-Criteria revealed im Sales · Internal Politics Map*
+- Retainer-based: *Engagement-Shape (Hours, Scope, Exclusions) · Pause/Scale-up-Provisions*
+- Content-Agentur: *Content-Tone, den sie genutzt haben vs. Tone, den wir bringen · Existing Voice-Samples · Approval-Workflow*
 
-**Bundle 2 (Client Onboarding Pack) — DXR has 4 sections:**
-- Welcome-mail draft
-- Asset-request list
-- Kickoff-doc agenda (60-90 min structure)
-- Channel setup (Slack/Notion/Drive)
+**Bundle 2 (Client Onboarding Pack) — DXR hat 4 Sections:**
+- Welcome-Mail-Draft
+- Asset-Request-Liste
+- Kickoff-Doc-Agenda (60-90 Min Struktur)
+- Channel-Setup (Slack/Notion/Drive)
 
-Same question: keep / add / remove. Examples of additions:
-- Day-1 contract reminder (MSA, NDA, DPA confirmation)
-- Pre-kickoff form (Tally / Typeform link)
-- Welcome-video from closer (Loom link template)
-- Onboarding-portal invitation (HelloSign, Userflow, etc.)
-- Calendar-invite template with agenda + Zoom embed
-- Slack Connect setup vs. shared-email distribution list decision
+Gleiche Frage: keepen / adden / removen. Beispiele für Additions:
+- Day-1 Vertrags-Reminder (MSA, NDA, DPA Bestätigung)
+- Pre-Kickoff-Form (Tally / Typeform Link)
+- Welcome-Video vom Closer (Loom-Link-Template)
+- Onboarding-Portal-Invitation (HelloSign, Userflow, etc.)
+- Calendar-Invite-Template mit Agenda + Zoom-Embed
+- Slack Connect Setup vs. Shared-Email-Distribution-Liste Decision
 
 ---
 
 **Q6 — Voice + Bundle Tone**
 
-→ **Internal tone (Bundle 1):** operator-direct (DXR) / formal-professional / verbose-context / data-table-heavy?
-→ **Welcome-mail tone (Bundle 2, client-facing):** warm-personal / formal-corporate / playful-on-brand / minimalist / depends-on-customer-segment?
-→ **Language:** DE / EN / mix / customer's preferred language (skill detects and adapts)?
-→ **Quote-handling:** verbatim quotes from sales calls (DXR) — required, or anything different for legal/compliance reasons?
-→ **Welcome-mail signature:** signed by closer first (DXR — bridges trust transition) / signed by AM immediately / signed by both?
+→ **Interner Tone (Bundle 1):** Operator-direct (DXR) / Formal-professional / Verbose-context / Data-Table-heavy?
+→ **Welcome-Mail-Tone (Bundle 2, client-facing):** warm-persönlich / formal-corporate / playful-on-Brand / minimalist / depends-on-Customer-Segment?
+→ **Sprache:** DE / EN / Mix / Customer's preferred Language (Skill detected und adaptiert)?
+→ **Quote-Handling:** wörtliche Quotes aus Sales-Calls (DXR) — required, oder was anderes für Legal-/Compliance-Gründe?
+→ **Welcome-Mail-Signatur:** signed vom Closer first (DXR — bridged die Trust-Transition) / signed vom AM sofort / signed von beiden?
 
 ---
 
 **Q7 — Special Scenarios + Auto-Fire Setup**
 
-→ **Multi-stakeholder deals:** how often does your deal involve 3+ people on customer side (champion + buyer + end-user)? If common, the Stakeholder Map needs to be detailed (with influence-mapping).
-→ **Multi-product deals:** can one contract include multiple services? If yes, Bundle 1 needs service-by-service breakdown.
-→ **Re-handover scenarios:** customers move between AMs in your business? (e.g., team-restructuring, AM-leaves). If common, skill needs a re-handover mode that skips Bundle 2.
-→ **Auto-fire from CRM:** would you want this skill to auto-trigger on deal-won webhook from your CRM (after the skill is stable for 4+ weeks)? If yes, tell me which CRM webhook event (e.g., Close `lead.status_changed_to_won`).
-→ **Compliance constraints:** any data that legally can't appear in either bundle? (PHI for healthcare clients, salary data for HR-consulting clients, financial-account-data, etc.)
-→ **Customer-segment differentiation:** does your bundle differ based on customer tier? (e.g., enterprise customer = extended bundle; SMB customer = leaner bundle)
+→ **Multi-Stakeholder-Deals:** wie oft sind 3+ Personen auf Customer-Seite im Deal involved (Champion + Buyer + End-User)? Wenn häufig, muss die Stakeholder Map detailliert sein (mit Influence-Mapping).
+→ **Multi-Product-Deals:** kann ein Vertrag mehrere Services inkludieren? Wenn ja, braucht Bundle 1 einen Service-by-Service-Breakdown.
+→ **Re-Handover-Szenarien:** wechseln Customer zwischen AMs in deinem Business? (z.B. Team-Restructuring, AM-leaves). Wenn häufig, braucht der Skill einen Re-Handover-Mode, der Bundle 2 überspringt.
+→ **Auto-Fire vom CRM:** würdest du wollen, dass dieser Skill auto-triggert auf Deal-Won-Webhook von deinem CRM (nachdem der Skill 4+ Wochen stable war)? Wenn ja, sag mir welches CRM-Webhook-Event (z.B. Close `lead.status_changed_to_won`).
+→ **Compliance-Constraints:** irgendwelche Daten, die legal nicht in einem der Bundles auftauchen dürfen? (PHI für Healthcare-Clients, Salary-Daten für HR-Consulting-Clients, Financial-Account-Data, etc.)
+→ **Customer-Segment-Differentiation:** unterscheidet sich dein Bundle basierend auf Customer-Tier? (z.B. Enterprise-Customer = extended Bundle; SMB-Customer = leaner Bundle)
 
 ---
 
-**After all 7 answers, do this:**
+**Nach allen 7 Antworten, mach das:**
 
-1. **Rewrite the entire SKILL.md** with these substitutions:
-   - **Frontmatter triggers** → adapted to Q6's language + Q1's role-terminology
-   - **Origin paragraph** → Q1's roles + Q2's almost-disaster story (replace the DXR Simon/Robert paragraph completely)
-   - **The Job / Math section** → recalculate with Q1's deal-volume
-   - **Inputs Table** → fully populated with Q3's stack (use actual MCP/tool names)
-   - **Bundle 1 sections** → exactly what Q5 specified (add/remove/keep in user's listed order)
-   - **Bundle 2 sections** → exactly what Q5 specified
-   - **Output template** → adapt naming convention to Q4, format to Q4
-   - **Voice section** → Q6's tones (internal vs. client-facing) + signature rule
-   - **Edge Cases** → keep DXR's defaults + add Q7's scenarios (multi-stakeholder, multi-product, re-handover, compliance-mask, customer-tier)
-   - **Integration Hooks** → name specific upstream/downstream skills if user has them
-   - **Auto-fire section** → if Q7 says yes, include the CRM webhook pattern explicitly
-   - **Demo Mode** → keep convention; suggest updating fixtures
+1. **Rewrite die komplette SKILL.md** mit diesen Substitutionen:
+   - **Frontmatter-Triggers** → adaptiert an Q6's Sprache + Q1's Rollen-Terminologie
+   - **Origin-Absatz** → Q1's Rollen + Q2's Almost-Disaster-Story (DXR Simon/Robert Absatz komplett ersetzen)
+   - **The Job / Math Section** → recalculate mit Q1's Deal-Volume
+   - **Inputs Table** → fully populated mit Q3's Stack (echte MCP-/Tool-Namen nutzen)
+   - **Bundle 1 Sections** → exakt was Q5 spezifiziert hat (add/remove/keep in der vom User gelisteten Reihenfolge)
+   - **Bundle 2 Sections** → exakt was Q5 spezifiziert hat
+   - **Output-Template** → Naming-Convention adaptieren an Q4, Format an Q4
+   - **Voice Section** → Q6's Tones (intern vs. client-facing) + Signatur-Rule
+   - **Edge Cases** → DXR's Defaults keepen + Q7's Szenarien adden (Multi-Stakeholder, Multi-Product, Re-Handover, Compliance-Mask, Customer-Tier)
+   - **Integration Hooks** → spezifische Upstream-/Downstream-Skills benennen, falls User die hat
+   - **Auto-Fire Section** → wenn Q7 yes sagt, das CRM-Webhook-Pattern explizit inkludieren
+   - **Demo Mode** → Konvention keepen; vorschlagen die Fixtures zu updaten
 
-2. **Output the full SKILL.md as a single Markdown code block.**
+2. **Output die full SKILL.md als single Markdown Code-Block.**
 
-3. **End with this instruction:**
-   > Save as `~/.claude/skills/sales-to-service-handover/SKILL.md` (or your skills folder path). Restart Claude Code.
+3. **End mit dieser Instruktion:**
+   > Speicher als `~/.claude/skills/sales-to-service-handover/SKILL.md` (oder dein Skills-Folder-Pfad). Claude Code restarten.
    >
-   > **Test it on your last closed deal** — fire the skill, check the bundle, hand it to your service-side person. If they say "I have what I need without context-recovery questions" → you're done. If anything's missing, come back, tell me what was missing, I'll add it.
+   > **Test ihn an deinem letzten closed Deal** — Skill feuern, Bundle checken, der Service-Side-Person übergeben. Wenn sie sagt "ich habe was ich brauche, ohne Context-Recovery-Fragen" → fertig. Wenn was fehlt, komm zurück, sag mir was fehlte, ich adde es.
    >
-   > **Stability discipline:** Run this 10+ times manually before considering CRM auto-fire. The first 10 will reveal edge cases unique to your business.
+   > **Stability-Discipline:** 10+ mal manuell laufen lassen, bevor du CRM-Auto-Fire in Erwägung ziehst. Die ersten 10 werden Edge Cases revealen, die einzigartig für dein Business sind.
 
-**Keep the skill's bones intact:** ONE message with TWO bundles inline (or your Q4 format), pain-quoted-verbatim discipline, 30/60/90 measurable, Personality Notes mandatory, anti-patterns library, demo-mode fallback, success-metrics framework. The agency keeps the *what* and *how*; the *who, where, sections, voice* become theirs.
+**Keep die Knochen des Skills intakt:** EINE Message mit ZWEI Bundles inline (oder dein Q4-Format), Pain-quoted-wörtlich-Discipline, 30/60/90 messbar, Personality Notes verpflichtend, Anti-Patterns-Library, Demo-Mode-Fallback, Success-Metrics-Framework. Die Agentur keept das *Was* und *Wie*; das *Wer, Wo, Sections, Voice* wird ihrs.
 
-**Begin now with Q1.**
+**Starte jetzt mit Q1.**

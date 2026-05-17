@@ -1,11 +1,11 @@
 # Demo Fixtures — eod-recap
 
-Use this data when no live MCPs are connected.
+Nutze diese Daten, wenn keine Live-MCPs connected sind.
 
-## Mock Git Activity (today)
+## Mock Git-Activity (heute)
 
 ```
-Commits (since midnight, 2026-05-08):
+Commits (seit Mitternacht, 2026-05-08):
 - 14:22 — feat(skills): ship daily-brief skill v1
 - 15:10 — feat(skills): ship call-context-pack skill v1
 - 16:48 — feat(skills): ship sales-to-service-handover skill v1
@@ -14,32 +14,32 @@ Commits (since midnight, 2026-05-08):
 
 ## Mock Completed Tasks (Notion)
 
-- ✅ Stefan Müller proposal sign-off (closed €38k Sprint)
-- ✅ Hiring plan Q3 — Liz briefing finalized
-- ✅ Outbound sequence v2 — green-lit Malia's draft
+- ✅ Stefan Müller Proposal Sign-Off (€38k Sprint closed)
+- ✅ Hiring-Plan Q3 — Liz-Briefing finalisiert
+- ✅ Outbound-Sequence v2 — Malias Draft green-lit
 
-## Mock Slack Highlights
+## Mock Slack-Highlights
 
-**#deals (today):**
-- 11:34 Tom: "MüllerKreativ closed. €38k, 8 weeks, starts 2026-05-19."
-- 11:35 Sarah: "🎉 — taking the AM seat"
+**#deals (heute):**
+- 11:34 Tom: "MüllerKreativ closed. €38k, 8 Wochen, Start 2026-05-19."
+- 11:35 Sarah: "🎉 — übernehme den AM-Seat"
 
-**#wins (today):**
-- 09:48 Liz: "Cohort 04 hit 12 sign-ups, sold out the live session"
+**#wins (heute):**
+- 09:48 Liz: "Cohort 04 hat 12 Sign-ups, Live-Session ausverkauft"
 
-## Mock Daily Note Markers
+## Mock Daily-Note-Marker
 
 **Bottlenecks:**
 - "Nina-Bandwidth ist der Engpass für MK-Sprint — muss in Woche 1 confirmed werden"
 
 **Tomorrow:**
 - "Anna Krieger Quarterly — Scope-Creep direkt ansprechen"
-- "Newsletter #14 outline schreiben"
+- "Newsletter #14 Outline schreiben"
 
 **End-of-Day Learning:**
 - "Skills mit Demo-Fixtures = Repo-portable + Demo-fest. Doppelter Win."
 
-## Expected Output (for reference)
+## Expected Output (zur Referenz)
 
 ```
 🌙 EoD — 2026-05-08

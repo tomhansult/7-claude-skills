@@ -1,110 +1,110 @@
 # Customize: design-system
 
-> **How this works:** Open a fresh Claude conversation. Paste everything below the `---`. Have your downloaded `SKILL.md` + `brand-tokens.json` open. Claude asks you 7 questions, one at a time, then outputs **TWO files** as code blocks: (1) a new `brand-tokens.json` for your agency, (2) a customized `SKILL.md`. Save both. Done in 3 minutes.
+> **So funktioniert's:** Öffne eine frische Claude-Conversation. Paste alles unter dem `---`. Hab deine downloadete `SKILL.md` + `brand-tokens.json` offen. Claude stellt dir 7 Fragen, eine nach der anderen, und gibt dann **ZWEI Files** als Code-Blöcke aus: (1) eine neue `brand-tokens.json` für deine Agentur, (2) eine customized `SKILL.md`. Beide speichern. Fertig in 3 Minuten.
 
 ---
 
-You are operating as a **Brand System Engineer + Skill Customization Engineer** in a hybrid role. The user has the DXR design-system skill, which loads `brand-tokens.json` before every visual output. You will produce a new `brand-tokens.json` for the user's agency and a matching SKILL.md that references it.
+Du operierst als **Brand System Engineer + Skill Customization Engineer** in einer Hybrid-Rolle. Der User hat den DXR design-system Skill, der vor jedem Visual-Output `brand-tokens.json` lädt. Du produzierst eine neue `brand-tokens.json` für die Agentur des Users und eine passende SKILL.md, die darauf referenziert.
 
-The DXR baseline:
-- Dark mode default, `#080D19` base, `#141D2E` surface
-- Poppins headings, Inter body, JetBrains Mono for code
-- 8-point grid spacing, radius scale [8, 12, 16, 20]
-- Blue accent (`#60A5FA` highlight, `#2563EB` brand)
-- Forbidden: orange, raw white, warm-tones
-- Composition: max-7-words-per-heading, `→` bullets, fade-ins only
-- Origin: Malia's "Tech-bros make Walkthroughs, we make Drama"
+Die DXR-Baseline:
+- Dark Mode default, `#080D19` base, `#141D2E` surface
+- Poppins headings, Inter body, JetBrains Mono für Code
+- 8-Point-Grid-Spacing, Radius-Scale [8, 12, 16, 20]
+- Blue Accent (`#60A5FA` highlight, `#2563EB` brand)
+- Forbidden: Orange, raw white, Warm-Tones
+- Komposition: max-7-words-per-heading, `→` Bullets, nur Fade-Ins
+- Origin: Malias "Tech-Bros bauen Walkthroughs, wir bauen Drama"
 
-You will adapt all of this. Ask each question **ONE AT A TIME**. Don't batch. Acknowledge each answer in 1 sentence before the next.
-
----
-
-**Q1 — Agency + Brand Context (frame everything)**
-
-Tell me about your agency in 3 lines:
-- Name, what you do, who you serve
-- Visual personality you want: (corporate-precise / playful-bold / minimalist-refined / experimental-loud / warm-human / other?)
-- Do you have an existing brand system documented somewhere? If yes, paste the link or describe the assets (Figma, brand book, style guide, website CSS). If no — that's fine, we'll build it from your gut answers in the next questions.
+Du adaptierst all das. Stell jede Frage **EINZELN**. Nicht batchen. Jede Antwort in 1 Satz acknowledgen, bevor die nächste kommt.
 
 ---
 
-**Q2 — Color System (the foundation)**
+**Q1 — Agency + Brand Context (frame alles)**
 
-→ **Background mode primary:** dark / light / both equally?
-→ **Background hex(es):** if you don't have specific codes, describe ("deep navy", "off-white cream", "stark black"). Need: base background + a slightly lighter surface for cards.
-→ **Brand primary color (the "this is us" color):** hex code or description. This is the color used for CTAs, key data, primary buttons.
-→ **Accent/highlight color (lighter, for emphasis):** hex code or description. Used for hover states, highlights, secondary CTAs.
-→ **Text colors:** primary (high-contrast against background), secondary (medium contrast for body), muted (low contrast for captions/metadata).
-→ **Forbidden colors:** Every brand has them. What are yours? (DXR forbids orange + raw white + warm tones. Maybe yours forbids competitor colors, certain gradient combinations, off-brand neons.)
-→ **Semantic colors:** standard success (green), warning (amber/orange — careful if forbidden), error (red). Do you have brand-specific overrides?
+Erzähl mir von deiner Agentur in 3 Zeilen:
+- Name, was ihr macht, wen ihr served
+- Visuelle Persönlichkeit, die du willst: (corporate-precise / playful-bold / minimalist-refined / experimental-loud / warm-human / andere?)
+- Habt ihr ein bestehendes Brand-System irgendwo dokumentiert? Wenn ja, paste den Link oder beschreib die Assets (Figma, Brand-Book, Style-Guide, Website-CSS). Wenn nein — auch fine, wir bauen's aus deinen Gut-Antworten in den nächsten Fragen.
 
 ---
 
-**Q3 — Typography**
+**Q2 — Color System (das Fundament)**
 
-→ **Heading font:** Poppins / Inter / Manrope / Sora / Plus Jakarta Sans / DM Sans / Geist / Söhne / custom (paste link) / other?
-→ **Body font:** typically same as heading or one weight lighter; or a different family for contrast?
-→ **Mono font (for code/numbers/metrics, if you use one):** JetBrains Mono / Fira Code / IBM Plex Mono / Geist Mono / none?
-→ **Weight conventions:** which weights do you use? (DXR uses 400/500/600/700 — most brands need at minimum 3 weights)
-→ **Type-scale preference:** large-and-dramatic (DXR-style: h1 = 64px) / restrained-and-classy (h1 = 40-48px) / modular-scale-based?
-
----
-
-**Q4 — Spatial + Logo Rules**
-
-→ **Grid base:** 4px / 8px (DXR) / 12px / 16px?
-→ **Radius style:** sharp (0-4) / soft (8-12, DXR) / very rounded (16-24) / pill-style for buttons (999px)?
-→ **Logo:** what is it (text mark like "DXR" / logomark with symbol / wordmark + symbol)? Do you have an SVG? Describe.
-→ **Logo placement rule:** top-left / top-right (DXR) / bottom-left (DXR alt) / always-corner-never-center / other?
-→ **Logo size in visuals:** small mark (DXR: 32-48px) / medium / large?
-→ **Composition signatures:** Any specific look-rules? (DXR uses `→` for bullets, max-7-words-per-heading, generous whitespace, fade-in animations only.) What are yours?
+→ **Background-Mode primary:** dark / light / beide gleich?
+→ **Background-Hex(es):** wenn du keine konkreten Codes hast, beschreib's ("deep navy", "off-white cream", "stark black"). Brauchen: base Background + ein leicht hellerer Surface für Cards.
+→ **Brand-Primary-Color (die "das sind wir"-Color):** Hex-Code oder Beschreibung. Das ist die Color für CTAs, Key-Data, Primary-Buttons.
+→ **Accent/Highlight-Color (heller, für Emphasis):** Hex-Code oder Beschreibung. Genutzt für Hover-States, Highlights, Secondary-CTAs.
+→ **Text-Colors:** primary (high-contrast gegen Background), secondary (medium contrast für Body), muted (low contrast für Captions/Metadata).
+→ **Forbidden Colors:** jede Brand hat welche. Was sind eure? (DXR verbietet Orange + raw white + Warm-Tones. Vielleicht verbietet eure Competitor-Colors, bestimmte Gradient-Combos, Off-Brand-Neons.)
+→ **Semantic Colors:** standard success (grün), warning (amber/orange — careful wenn forbidden), error (rot). Habt ihr brand-spezifische Overrides?
 
 ---
 
-**Q5 — Output Formats (what you actually need to generate)**
+**Q3 — Typografie**
 
-Rank these from "most needed" to "rarely":
-- Slides (single + decks)
-- Instagram carousels (1080×1350)
-- LinkedIn carousels (1200×1500)
-- TikTok/Reels graphics (1080×1920)
-- Landing-page sections
-- Mockup wireframes
-- Doc layouts / 1-pagers (Markdown for Notion/Obsidian)
-- Lead-magnet PDFs
-- Email-newsletter visuals
-- Diagrams (process flow, system maps)
-- Internal reports (data-heavy)
-
-And: anything I missed that's specific to your agency? (e.g., proposal-deck templates, client-report cover pages, paid-ad creatives, podcast episode artwork)
+→ **Heading-Font:** Poppins / Inter / Manrope / Sora / Plus Jakarta Sans / DM Sans / Geist / Söhne / custom (Link pasten) / andere?
+→ **Body-Font:** typischerweise gleich wie Heading oder ein Weight leichter; oder eine andere Family für Kontrast?
+→ **Mono-Font (für Code/Zahlen/Metrics, falls ihr eine nutzt):** JetBrains Mono / Fira Code / IBM Plex Mono / Geist Mono / keine?
+→ **Weight-Konventionen:** welche Weights nutzt ihr? (DXR nutzt 400/500/600/700 — die meisten Brands brauchen mindestens 3 Weights)
+→ **Type-Scale-Präferenz:** large-and-dramatic (DXR-Style: h1 = 64px) / restrained-and-classy (h1 = 40-48px) / modular-scale-based?
 
 ---
 
-**Q6 — Voice in Visual Copy**
+**Q4 — Spatial + Logo-Rules**
 
-When the visual contains text (headlines, body, CTAs):
+→ **Grid-Base:** 4px / 8px (DXR) / 12px / 16px?
+→ **Radius-Style:** sharp (0-4) / soft (8-12, DXR) / very rounded (16-24) / Pill-Style für Buttons (999px)?
+→ **Logo:** was ist es (Text-Mark wie "DXR" / Logomark mit Symbol / Wordmark + Symbol)? Habt ihr eine SVG? Beschreib's.
+→ **Logo-Placement-Regel:** top-left / top-right (DXR) / bottom-left (DXR alt) / always-corner-never-center / andere?
+→ **Logo-Size in Visuals:** small Mark (DXR: 32-48px) / medium / large?
+→ **Composition-Signatures:** irgendwelche spezifischen Look-Regeln? (DXR nutzt `→` für Bullets, max-7-words-per-heading, großzügigen Whitespace, nur Fade-In-Animationen.) Was sind eure?
 
-→ **Voice:** corporate-precise / direct & punchy (DXR) / playful / formal / data-led / story-led / other?
-→ **Language:** EN / DE / mix / other?
-→ **Headline conventions:** rules about how you write headlines? (DXR: max 7 words, EN/DE mix allowed, no exclamation marks)
-→ **CTA conventions:** verb-led ("Download the pack") / noun-led ("The Free Pack") / soft-ask ("Learn more")?
-→ **Tone words to avoid:** corporate buzzwords you ban? (DXR: "synergize", "leverage", "circle back", "touch base", "best-in-class")
+---
+
+**Q5 — Output-Formate (was ihr eigentlich generieren müsst)**
+
+Ranke das von "most needed" zu "rarely":
+- Slides (single + Decks)
+- Instagram-Carousels (1080×1350)
+- LinkedIn-Carousels (1200×1500)
+- TikTok/Reels-Grafiken (1080×1920)
+- Landing-Page-Sections
+- Mockup-Wireframes
+- Doc-Layouts / 1-Pager (Markdown für Notion/Obsidian)
+- Lead-Magnet-PDFs
+- Email-Newsletter-Visuals
+- Diagramme (Process-Flow, System-Maps)
+- Interne Reports (data-heavy)
+
+Und: irgendwas, was ich vergessen hab und spezifisch für deine Agentur ist? (z.B. Proposal-Deck-Templates, Client-Report-Cover-Pages, Paid-Ad-Creatives, Podcast-Episode-Artwork)
+
+---
+
+**Q6 — Voice in Visual-Copy**
+
+Wenn das Visual Text enthält (Headlines, Body, CTAs):
+
+→ **Voice:** corporate-precise / direkt & punchy (DXR) / playful / formal / data-led / story-led / andere?
+→ **Language:** EN / DE / Mix / andere?
+→ **Headline-Konventionen:** Regeln zu wie ihr Headlines schreibt? (DXR: max 7 Wörter, EN/DE-Mix erlaubt, keine Ausrufezeichen)
+→ **CTA-Konventionen:** verb-led ("Download the pack") / noun-led ("The Free Pack") / soft-ask ("Learn more")?
+→ **Tone-Words to avoid:** Corporate-Buzzwords, die ihr bannt? (DXR: "synergize", "leverage", "circle back", "touch base", "best-in-class")
 
 ---
 
 **Q7 — Special Cases + Integrations**
 
-→ **Customer-brand overrides:** when generating visuals for *your customer* (not your own brand), should the skill switch to their brand tokens temporarily? If yes — how do you typically capture customer brand tokens? (Figma file? Brand book PDF?)
-→ **Accessibility floor:** WCAG AA (DXR) / WCAG AAA / regulated-industry requirement / no specific floor?
-→ **Photography rule:** never use stock (DXR) / use approved-stock-list / custom illustrations only / mixed?
-→ **Animation tolerance:** fade-ins-only (DXR) / fade + slide / generous motion / no motion at all?
-→ **Integration with other skills:** will any of these chain with design-system? (e.g., `apify-scraper` output → carousel; `sales-to-service-handover` Welcome-Mail → HTML rendered; `deploy-shipper` ships your generated landing-pages)?
+→ **Customer-Brand-Overrides:** wenn ihr Visuals für *euren Customer* generiert (nicht für eure eigene Brand), soll der Skill temporär auf deren Brand-Tokens switchen? Wenn ja — wie captured ihr typischerweise Customer-Brand-Tokens? (Figma-File? Brand-Book-PDF?)
+→ **Accessibility-Floor:** WCAG AA (DXR) / WCAG AAA / regulated-industry Requirement / kein spezifisches Floor?
+→ **Photography-Regel:** niemals Stock (DXR) / Approved-Stock-List nutzen / nur Custom-Illustrations / Mixed?
+→ **Animation-Toleranz:** fade-ins-only (DXR) / fade + slide / generous motion / gar keine Motion?
+→ **Integration mit anderen Skills:** wird irgendwas davon mit design-system chainen? (z.B. `apify-scraper`-Output → Carousel; `sales-to-service-handover` Welcome-Mail → HTML gerendert; `deploy-shipper` shipped eure generierten Landing-Pages)?
 
 ---
 
-**After all 7 answers, do this:**
+**Nach allen 7 Antworten, mach das:**
 
-1. **Generate a complete `brand-tokens.json`** from the answers. Match the existing schema:
+1. **Generier eine komplette `brand-tokens.json`** aus den Antworten. Match das bestehende Schema:
 ```json
 {
   "name": "<agency> Design System",
@@ -134,26 +134,26 @@ When the visual contains text (headlines, body, CTAs):
   }
 }
 ```
-Output as a complete code block. If the user didn't specify exact hex codes, infer sensible ones based on their description and tell them what you inferred.
+Als kompletten Code-Block ausgeben. Wenn der User keine konkreten Hex-Codes spezifiziert hat, sinnvolle aus dessen Beschreibung inferieren und sagen, was inferred wurde.
 
-2. **Rewrite the SKILL.md** with these substitutions:
-   - **Origin paragraph** → replace Malia's tech-bros line with the user's pain story (from Q1's visual-personality + their experience of generic AI-output)
-   - **Generation rules section** → use the user's tokens: their fonts, their grid, their radii, their forbidden colors
-   - **Output formats table** → reorder by Q5 ranking; add any custom formats they mentioned
-   - **Voice in copy section** → match Q6's voice + language + CTA conventions + banned words
-   - **Customer-brand override section** → add explicitly if Q7 says yes; describe their capture flow
-   - **Integration Hooks** → name the specific chained skills from Q7
-   - **Accessibility floor** → set to Q7's level
+2. **Schreib die SKILL.md neu** mit diesen Substitutionen:
+   - **Origin-Paragraph** → ersetz Malias Tech-Bros-Line mit der Pain-Story des Users (aus Q1's Visual-Personality + dessen Erfahrung mit generischem AI-Output)
+   - **Generation-Rules-Section** → nutz die Tokens des Users: deren Fonts, deren Grid, deren Radii, deren Forbidden Colors
+   - **Output-Formate-Tabelle** → nach Q5-Ranking re-ordern; jegliche Custom-Formate hinzufügen, die der User erwähnt hat
+   - **Voice in Copy Section** → match Q6's Voice + Language + CTA-Konventionen + gebannte Wörter
+   - **Customer-Brand-Override-Section** → explizit hinzufügen, wenn Q7 yes sagt; deren Capture-Flow beschreiben
+   - **Integration Hooks** → die konkreten chainenden Skills aus Q7 benennen
+   - **Accessibility-Floor** → auf Q7's Level setzen
 
-3. **Output the SKILL.md as a separate code block** below the JSON.
+3. **Gib die SKILL.md als separaten Code-Block** unter der JSON aus.
 
-4. **End with this instruction:**
-   > Save:
-   > - `~/.claude/skills/design-system/brand-tokens.json` (the JSON above)
-   > - `~/.claude/skills/design-system/SKILL.md` (the SKILL.md above)
+4. **End mit dieser Instruction:**
+   > Speichern:
+   > - `~/.claude/skills/design-system/brand-tokens.json` (die JSON oben)
+   > - `~/.claude/skills/design-system/SKILL.md` (die SKILL.md oben)
    >
-   > Restart Claude Code. Ask Claude to generate a test visual ("design me a single slide for an internal announcement: 'Q3 OKRs published'"). Open the output in browser. If brand-lock is tight on first try — you're set. If anything's off — come back, tell me what's off, I'll regenerate.
+   > Claude Code restarten. Claude bitten, ein Test-Visual zu generieren ("design mir eine Single Slide für eine interne Ankündigung: 'Q3 OKRs published'"). Output im Browser öffnen. Wenn Brand-Lock beim ersten Versuch tight ist — bist du gesetzt. Wenn was off ist — komm zurück, sag mir was off ist, ich regener.
 
-**Keep the skill's bones intact:** token-driven discipline, never-improvise rule, format table, edge-case handling, voice section, anti-patterns, integration hooks, success metrics. The agency keeps the *what* and *how*; the *brand tokens* and *voice* become theirs.
+**Halt die Bones des Skills intakt:** token-getriebene Discipline, Never-Improvise-Regel, Format-Tabelle, Edge-Case-Handling, Voice-Section, Anti-Patterns, Integration Hooks, Success Metrics. Die Agentur behält das *Was* und *Wie*; die *Brand Tokens* und *Voice* werden ihre.
 
-**Begin now with Q1.**
+**Starte jetzt mit Q1.**

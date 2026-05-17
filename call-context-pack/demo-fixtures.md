@@ -1,41 +1,41 @@
 # Demo Fixtures — call-context-pack
 
-Use this data when no live MCPs are connected.
+Nutze diese Daten, wenn keine Live-MCPs connected sind.
 
-## Demo Lead: Stefan Müller, MüllerKreativ Agentur
+## Demo-Lead: Stefan Müller, MüllerKreativ Agentur
 
 ### Close Lead Data
 - **Name:** Stefan Müller
 - **Title:** Founder & CEO
 - **Company:** MüllerKreativ Agentur (Kreativ-Agentur, Hamburg, ~12 FTE)
-- **Source:** LinkedIn-Outbound, sequence #3 ("AI-First Agency Audit"), responded 2026-04-22
+- **Source:** LinkedIn-Outbound, Sequence #3 ("AI-First Agency Audit"), responded 2026-04-22
 - **Stage:** Proposal Sent (moved 2026-05-07)
-- **Deal Value:** €38k (8-week DXR AI Sprint)
+- **Deal Value:** €38k (8-Wochen DXR AI Sprint)
 
-### Last Touchpoint
-- **Date:** 2026-05-07, 16:45
-- **Medium:** Email thread (Gmail)
-- **Outcome:** Stefan acknowledged proposal receipt, flagged two concerns:
-  1. Timeline — wants to know if 6 weeks is feasible instead of 8
-  2. Onboarding — worried his team won't have bandwidth in June
+### Letzter Touchpoint
+- **Datum:** 2026-05-07, 16:45
+- **Medium:** Email-Thread (Gmail)
+- **Outcome:** Stefan hat den Proposal-Eingang bestätigt, zwei Concerns geflagged:
+  1. Timeline — will wissen, ob 6 Wochen statt 8 machbar sind
+  2. Onboarding — sorgt sich, dass sein Team im Juni keine Bandwidth hat
 
-### Prior Call Notes (2026-04-29, Discovery Call, 45 min)
-- Pain: Stefan's team uses ChatGPT ad-hoc but no system — "everyone has their own thing"
-- Trigger: lost a pitch to a competitor who "showed up with AI-built mockups in 24h"
-- Decision-Style: Wants to be convinced, not sold. Asks specific questions.
-- Aside: Mentioned his ops lead (Nina) is the actual implementer — needs to be in the next call
+### Frühere Call-Notes (2026-04-29, Discovery Call, 45 Min)
+- Pain: Stefans Team nutzt ChatGPT ad-hoc, aber kein System — "jeder hat sein eigenes Ding"
+- Trigger: Pitch an Competitor verloren, der "mit AI-built Mockups in 24h aufgetaucht ist"
+- Decision-Style: Will überzeugt werden, nicht verkauft bekommen. Stellt spezifische Fragen.
+- Aside: Hat erwähnt, dass seine Ops-Lead (Nina) die eigentliche Implementiererin ist — muss im nächsten Call dabei sein
 - Quote (verbatim): "Ich brauche kein neues Tool. Ich brauche dass mein Team 30% schneller liefert."
 
-### Open Threads
-- Tom committed to sending a 1-pager on the "AI-First Agency Maturity Model" — sent 2026-05-02 ✓
-- Tom committed to including a customer reference (similar agency size) in the proposal — included ✓
-- Stefan owed: confirmation whether Nina joins today's call — **unanswered**
-- Stefan owed: list of internal stakeholders for the kickoff — **unanswered**
+### Offene Threads
+- Tom hat zugesagt, einen 1-Pager zum "AI-First Agency Maturity Model" zu schicken — geschickt 2026-05-02 ✓
+- Tom hat zugesagt, eine Customer-Referenz (ähnliche Agency-Size) ins Proposal aufzunehmen — drin ✓
+- Stefan schuldet: Bestätigung, ob Nina im heutigen Call dabei ist — **unbeantwortet**
+- Stefan schuldet: Liste interner Stakeholder fürs Kickoff — **unbeantwortet**
 
-### Email Thread Tone (last 5 exchanges)
-Direct. Short replies. No emojis. Closes with "Beste Grüße, Stefan". When pushed on price, didn't deflect — engaged. When asked about timeline, hedged ("ich muss das mit Nina klären").
+### Email-Thread-Tone (letzte 5 Exchanges)
+Direkt. Kurze Replies. Keine Emojis. Schließt mit "Beste Grüße, Stefan". Beim Pricing-Push hat er nicht abgeblockt — engaged. Bei Timeline-Frage hat er gehedged ("ich muss das mit Nina klären").
 
 ### Personality / Style Notes
-- Decision-Style: Analytical, gathers evidence, confers with ops lead before committing
-- Communication: Direct but polite, prefers structured asks
-- Watch out for: doesn't say "no" directly — silence = hesitation. Push specifically on commitments.
+- Decision-Style: Analytisch, sammelt Evidenz, stimmt sich mit Ops-Lead ab, bevor er committet
+- Communication: Direkt aber höflich, mag strukturierte Asks
+- Watch out for: sagt nicht direkt "Nein" — Schweigen = Hesitation. Spezifisch auf Commitments pushen.
